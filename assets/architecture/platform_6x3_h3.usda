@@ -1,0 +1,214 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Steel platform module with grating deck; origin at floor centre"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-3, -1.5882, 0), (3, 1.5882, 3.025)]
+    custom string rehearse:assetName = "platform_6x3_h3"
+    custom string rehearse:assetType = "platform"
+    custom string rehearse:category = "architecture"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "deck_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (6, 3, 0.05)
+            double3 xformOp:translate = (0, 0, 3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "galvanised"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/galvanised/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.68, 0.7, 0.69)
+                    float inputs:metallic = 0.7
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "steel_dark"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/steel_dark/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.27, 0.29, 0.31)
+                    float inputs:metallic = 0.8
+                    float inputs:roughness = 0.55
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "beam_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.2, 3, 0.25)
+            double3 xformOp:translate = (-2.9, 0, 2.85)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "post_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.16, 0.16, 2.73)
+            double3 xformOp:translate = (-2.9, -1.4, 1.365)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "post_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.16, 0.16, 2.73)
+            double3 xformOp:translate = (-2.9, 1.4, 1.365)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "beam_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.2, 3, 0.25)
+            double3 xformOp:translate = (2.9, 0, 2.85)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "post_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.16, 0.16, 2.73)
+            double3 xformOp:translate = (2.9, -1.4, 1.365)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "post_007" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.16, 0.16, 2.73)
+            double3 xformOp:translate = (2.9, 1.4, 1.365)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "beam_008" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (6, 0.12, 0.2)
+            double3 xformOp:translate = (0, -1.4, 2.87)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "beam_009" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (6, 0.12, 0.2)
+            double3 xformOp:translate = (0, 1.4, 2.87)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "brace_010" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (28.17859, 0, 0)
+            float3 xformOp:scale = (0.06, 3.176476, 0.06)
+            double3 xformOp:translate = (-2.9, 0, 2.0999999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "brace_011" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (28.17859, 0, 0)
+            float3 xformOp:scale = (0.06, 3.176476, 0.06)
+            double3 xformOp:translate = (2.9, 0, 2.0999999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (6, 3.1764, 3.025)
+            double3 xformOp:translate = (0, 0, 1.5125)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

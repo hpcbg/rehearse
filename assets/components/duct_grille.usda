@@ -1,0 +1,147 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Supply grille below a duct"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.3, -0.3, -0.03), (0.3, 0.3, 0.03)]
+    custom string rehearse:assetName = "duct_grille"
+    custom string rehearse:assetType = "duct_grille"
+    custom string rehearse:category = "components"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "box_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/white>
+            color3f[] primvars:displayColor = [(0.9, 0.9, 0.88)]
+            double size = 1
+            float3 xformOp:scale = (0.6, 0.6, 0.05)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "white"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/white/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.9, 0.9, 0.88)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+
+            def Material "galvanised"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/galvanised/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.68, 0.7, 0.69)
+                    float inputs:metallic = 0.7
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "vane_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (0.56, 0.02, 0.06)
+            double3 xformOp:translate = (0, -0.24, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "vane_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (0.56, 0.02, 0.06)
+            double3 xformOp:translate = (0, -0.12, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "vane_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (0.56, 0.02, 0.06)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "vane_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (0.56, 0.02, 0.06)
+            double3 xformOp:translate = (0, 0.12, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "vane_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (0.56, 0.02, 0.06)
+            double3 xformOp:translate = (0, 0.24, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.6, 0.6, 0.06)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

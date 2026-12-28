@@ -1,0 +1,290 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Cable tray with cables, axis along +X from the origin"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(0, -0.303, -0.003), (3, 0.303, 0.08)]
+    custom string rehearse:assetName = "cable_tray_60_l3"
+    custom string rehearse:assetType = "cable_tray"
+    custom string rehearse:category = "components"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "box_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (3, 0.6, 0.006)
+            double3 xformOp:translate = (1.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "galvanised"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/galvanised/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.68, 0.7, 0.69)
+                    float inputs:metallic = 0.7
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "black"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/black/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.06, 0.06, 0.07)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+
+            def Material "rubber"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/rubber/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.1, 0.1, 0.1)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.95
+                    token outputs:surface
+                }
+            }
+
+            def Material "blue"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/blue/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.33, 0.62)
+                    float inputs:metallic = 0.1
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "orange"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/orange/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.9, 0.42, 0.1)
+                    float inputs:metallic = 0.1
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "box_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (3, 0.006, 0.08)
+            double3 xformOp:translate = (1.5, -0.3, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "box_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (3, 0.006, 0.08)
+            double3 xformOp:translate = (1.5, 0.3, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "cable_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, -0.26, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/rubber>
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.1)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, -0.20222222222222222, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/blue>
+            color3f[] primvars:displayColor = [(0.12, 0.33, 0.62)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, -0.14444444444444443, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_007" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/orange>
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.1)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, -0.08666666666666667, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_008" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, -0.02888888888888888, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_009" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/rubber>
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.1)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, 0.02888888888888891, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_010" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/blue>
+            color3f[] primvars:displayColor = [(0.12, 0.33, 0.62)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, 0.08666666666666667, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_011" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/orange>
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.1)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, 0.14444444444444443, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_012" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, 0.20222222222222225, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "cable_013" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.018, -0.018), (1.5, 0.018, 0.018)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/rubber>
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.1)]
+            double radius = 0.018
+            double3 xformOp:translate = (1.5, 0.26, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (3, 0.606, 0.083)
+            double3 xformOp:translate = (1.5, 0, 0.0385)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

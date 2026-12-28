@@ -1,0 +1,799 @@
+#usda 1.0
+(
+    defaultPrim = "Facility"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Facility" (
+    kind = "assembly"
+    variants = {
+        string view = "full"
+    }
+    prepend variantSets = "view"
+)
+{
+    custom int rehearse:areas = 50
+    custom string rehearse:generator = "scripts/build_facility.py"
+    custom string rehearse:name = "REHEARSE representative facility"
+
+    def Xform "Areas"
+    {
+        def Xform "area_001" (
+            prepend references = @../areas/area_001.usda@
+        )
+        {
+        }
+
+        def Xform "area_002" (
+            prepend references = @../areas/area_002.usda@
+        )
+        {
+        }
+
+        def Xform "area_003" (
+            prepend references = @../areas/area_003.usda@
+        )
+        {
+        }
+
+        def Xform "area_004" (
+            prepend references = @../areas/area_004.usda@
+        )
+        {
+        }
+
+        def Xform "area_005" (
+            prepend references = @../areas/area_005.usda@
+        )
+        {
+        }
+
+        def Xform "area_006" (
+            prepend references = @../areas/area_006.usda@
+        )
+        {
+        }
+
+        def Xform "area_007" (
+            prepend references = @../areas/area_007.usda@
+        )
+        {
+        }
+
+        def Xform "area_008" (
+            prepend references = @../areas/area_008.usda@
+        )
+        {
+        }
+
+        def Xform "area_009" (
+            prepend references = @../areas/area_009.usda@
+        )
+        {
+        }
+
+        def Xform "area_010" (
+            prepend references = @../areas/area_010.usda@
+        )
+        {
+        }
+
+        def Xform "area_011" (
+            prepend references = @../areas/area_011.usda@
+        )
+        {
+        }
+
+        def Xform "area_012" (
+            prepend references = @../areas/area_012.usda@
+        )
+        {
+        }
+
+        def Xform "area_013" (
+            prepend references = @../areas/area_013.usda@
+        )
+        {
+        }
+
+        def Xform "area_014" (
+            prepend references = @../areas/area_014.usda@
+        )
+        {
+        }
+
+        def Xform "area_015" (
+            prepend references = @../areas/area_015.usda@
+        )
+        {
+        }
+
+        def Xform "area_016" (
+            prepend references = @../areas/area_016.usda@
+        )
+        {
+        }
+
+        def Xform "area_017" (
+            prepend references = @../areas/area_017.usda@
+        )
+        {
+        }
+
+        def Xform "area_018" (
+            prepend references = @../areas/area_018.usda@
+        )
+        {
+        }
+
+        def Xform "area_019" (
+            prepend references = @../areas/area_019.usda@
+        )
+        {
+        }
+
+        def Xform "area_020" (
+            prepend references = @../areas/area_020.usda@
+        )
+        {
+        }
+
+        def Xform "area_021" (
+            prepend references = @../areas/area_021.usda@
+        )
+        {
+        }
+
+        def Xform "area_022" (
+            prepend references = @../areas/area_022.usda@
+        )
+        {
+        }
+
+        def Xform "area_023" (
+            prepend references = @../areas/area_023.usda@
+        )
+        {
+        }
+
+        def Xform "area_024" (
+            prepend references = @../areas/area_024.usda@
+        )
+        {
+        }
+
+        def Xform "area_025" (
+            prepend references = @../areas/area_025.usda@
+        )
+        {
+        }
+
+        def Xform "area_026" (
+            prepend references = @../areas/area_026.usda@
+        )
+        {
+        }
+
+        def Xform "area_027" (
+            prepend references = @../areas/area_027.usda@
+        )
+        {
+        }
+
+        def Xform "area_028" (
+            prepend references = @../areas/area_028.usda@
+        )
+        {
+        }
+
+        def Xform "area_029" (
+            prepend references = @../areas/area_029.usda@
+        )
+        {
+        }
+
+        def Xform "area_030" (
+            prepend references = @../areas/area_030.usda@
+        )
+        {
+        }
+
+        def Xform "area_031" (
+            prepend references = @../areas/area_031.usda@
+        )
+        {
+        }
+
+        def Xform "area_032" (
+            prepend references = @../areas/area_032.usda@
+        )
+        {
+        }
+
+        def Xform "area_033" (
+            prepend references = @../areas/area_033.usda@
+        )
+        {
+        }
+
+        def Xform "area_034" (
+            prepend references = @../areas/area_034.usda@
+        )
+        {
+        }
+
+        def Xform "area_035" (
+            prepend references = @../areas/area_035.usda@
+        )
+        {
+        }
+
+        def Xform "area_036" (
+            prepend references = @../areas/area_036.usda@
+        )
+        {
+        }
+
+        def Xform "area_037" (
+            prepend references = @../areas/area_037.usda@
+        )
+        {
+        }
+
+        def Xform "area_038" (
+            prepend references = @../areas/area_038.usda@
+        )
+        {
+        }
+
+        def Xform "area_039" (
+            prepend references = @../areas/area_039.usda@
+        )
+        {
+        }
+
+        def Xform "area_040" (
+            prepend references = @../areas/area_040.usda@
+        )
+        {
+        }
+
+        def Xform "area_041" (
+            prepend references = @../areas/area_041.usda@
+        )
+        {
+        }
+
+        def Xform "area_042" (
+            prepend references = @../areas/area_042.usda@
+        )
+        {
+        }
+
+        def Xform "area_043" (
+            prepend references = @../areas/area_043.usda@
+        )
+        {
+        }
+
+        def Xform "area_044" (
+            prepend references = @../areas/area_044.usda@
+        )
+        {
+        }
+
+        def Xform "area_045" (
+            prepend references = @../areas/area_045.usda@
+        )
+        {
+        }
+
+        def Xform "area_046" (
+            prepend references = @../areas/area_046.usda@
+        )
+        {
+        }
+
+        def Xform "area_047" (
+            prepend references = @../areas/area_047.usda@
+        )
+        {
+        }
+
+        def Xform "area_048" (
+            prepend references = @../areas/area_048.usda@
+        )
+        {
+        }
+
+        def Xform "area_049" (
+            prepend references = @../areas/area_049.usda@
+        )
+        {
+        }
+
+        def Xform "area_050" (
+            prepend references = @../areas/area_050.usda@
+        )
+        {
+        }
+    }
+
+    def Xform "Environment"
+    {
+        def Cube "ground_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Facility/Environment/Looks/asphalt>
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.18)]
+            double size = 1
+            float3 xformOp:scale = (520, 440, 0.2)
+            double3 xformOp:translate = (66, 46, -0.42)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "asphalt"
+            {
+                token outputs:surface.connect = </Facility/Environment/Looks/asphalt/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.16, 0.17, 0.18)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.95
+                    token outputs:surface
+                }
+            }
+        }
+
+        def DomeLight "Sky"
+        {
+            color3f inputs:color = (0.8, 0.88, 1)
+            float inputs:intensity = 260
+        }
+
+        def DistantLight "Sun"
+        {
+            float inputs:angle = 1.2
+            color3f inputs:color = (1, 0.95, 0.86)
+            float inputs:intensity = 1100
+            float3 xformOp:rotateXYZ = (52, 0, 35)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def Xform "Workcells"
+    {
+        def Xform "workcell_wisepack_01" (
+            prepend references = @../workcells/wisepack_cell.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_024"
+            custom string rehearse:id = "workcell_wisepack_01"
+            custom string rehearse:state = "in_service"
+            custom string rehearse:workcellType = "wisepack_packaging_cell"
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (114, 33, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "facility_overview"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 26
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.6414206393395097, -0.7671893921511783, 0, 0), (0.27868213441325995, 0.23299653860780747, 0.9316914086518399, 0), (-0.7147837654760802, -0.5976060990045916, 0.36325076606161455, 0), (-61.999999999999986, -61.99999999999999, 61.999999999999986, 0.9999999999999998) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "facility_isometric"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 30
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.6539536501319351, 0.7565346148585133, 0, 0), (-0.33837706218202074, 0.29249542663191624, 0.8943977801786398, -0), (0.6766428801577562, -0.5848946930177216, 0.44727241230766945, 0), (190.00000000000003, -62.00000000000001, 80.00000000000001, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "facility_floorplan"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 46
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, -0, 1, 0), (66, 46, 260, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "industrial_hall"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 16
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.26592899812581344, -0.9639926182060735, 6.938893903907225e-18, 0), (0.1374396531620692, 0.03791438707919151, 0.9897842396154319, 0), (-0.9541447006059882, -0.26321233120165194, 0.14257334606756147, 0), (2.5000000000000004, 27.999999999999993, 9.5, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "detailed_work_area"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 18
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.7633862853691145, -0.6459422414661738, -1.3877787807814457e-17, 0), (0.14067807800318666, 0.1662559103674024, 0.9759962349503382, 0), (-0.630437195666368, -0.7450621403329802, 0.21778739486656343, 0), (50.00000000000001, 27.000000000000007, 5, 1.0000000000000002) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "wisepack_integration"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 20
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.6283371070876224, 0.7779411802037204, -2.7755575615628907e-17, 0), (-0.25311618883800413, 0.20443999867685012, 0.9455879027827784, -0), (0.7356117690771958, -0.594147967331583, 0.32536674401491417, 0), (116.6, 31, 1.8999999999999981, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "component_staging"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 16
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.8944271909999156, -0.4472135954999578, 0, 0), (0.15064871543094185, 0.3012974308618837, 0.9415544714433866, 0), (-0.4210759605332595, -0.842151921066519, 0.33686076842660756, 0), (85.49999999999999, 26.000000000000004, 6.500000000000001, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "container_area"
+        {
+            float2 clippingRange = (0.1, 2000)
+            float focalLength = 16
+            float horizontalAperture = 36
+            float verticalAperture = 20.25
+            matrix4d xformOp:transform = ( (0.7445694406464904, -0.6675450157520258, 0, 0), (0.18143300514779484, 0.20236758266484806, 0.962356184647569, 0), (-0.642416074439621, -0.7165410061057311, 0.27179141610907037, 0), (97, 61.500000000000014, 6.499999999999998, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+    variantSet "view" = {
+        "cutaway" {
+            over "Areas"
+            {
+                over "area_001"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_002"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_003"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_004"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_005"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_006"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_007"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_008"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_009"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_010"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_011"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_012"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_013"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_014"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_015"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_016"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_017"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_018"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_019"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_020"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_021"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_022"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_023"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_024"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_025"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_026"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_027"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_028"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_029"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_030"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_031"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_032"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_033"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_034"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_035"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_036"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_037"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_038"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+
+                over "area_039"
+                {
+                    over "Roof"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
+            }
+
+        }
+        "full" {
+
+        }
+    }
+}
+

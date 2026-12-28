@@ -1,0 +1,1385 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaType = "container_storage"
+    custom double rehearse:height = 8
+    custom string rehearse:id = "area_037"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Container store 1"
+    custom bool rehearse:outdoor = 0
+    custom string rehearse:rect = "[96, 60, 108, 84]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "floor_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/floor_epoxy>
+                color3f[] primvars:displayColor = [(0.36, 0.42, 0.4)]
+                double size = 1
+                float3 xformOp:scale = (12, 24, 0.3)
+                double3 xformOp:translate = (102, 72, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "floor_epoxy"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/floor_epoxy/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.36, 0.42, 0.4)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.4
+                        token outputs:surface
+                    }
+                }
+
+                def Material "wall_panel"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/wall_panel/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.7, 0.71, 0.69)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.8
+                        token outputs:surface
+                    }
+                }
+            }
+
+            def Cube "wall_002" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/wall_panel>
+                color3f[] primvars:displayColor = [(0.7, 0.71, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (12, 0.25, 8)
+                double3 xformOp:translate = (102, 84, 4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_003" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/wall_panel>
+                color3f[] primvars:displayColor = [(0.7, 0.71, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (4, 0.25, 8)
+                double3 xformOp:translate = (98, 60, 4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_004" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/wall_panel>
+                color3f[] primvars:displayColor = [(0.7, 0.71, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (4, 0.25, 4)
+                double3 xformOp:translate = (102, 60, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_005" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/wall_panel>
+                color3f[] primvars:displayColor = [(0.7, 0.71, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (4, 0.25, 8)
+                double3 xformOp:translate = (106, 60, 4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_006" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/wall_panel>
+                color3f[] primvars:displayColor = [(0.7, 0.71, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (0.25, 24, 8)
+                double3 xformOp:translate = (108, 72, 4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "Fixtures"
+        {
+            def Xform "equipment_00710" (
+                instanceable = true
+                prepend references = @../../assets/equipment/strip_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "strip_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_00710"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (99.6, 66.72, 7.85)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_00711" (
+                instanceable = true
+                prepend references = @../../assets/equipment/strip_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "strip_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_00711"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (99.6, 77.28, 7.85)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_00712" (
+                instanceable = true
+                prepend references = @../../assets/equipment/strip_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "strip_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_00712"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (104.4, 66.72, 7.85)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_00713" (
+                instanceable = true
+                prepend references = @../../assets/equipment/strip_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "strip_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_00713"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (104.4, 77.28, 7.85)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+        def Cube "roof_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Roof/Looks/roof>
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.54)]
+            double size = 1
+            float3 xformOp:scale = (12, 24, 0.25)
+            double3 xformOp:translate = (102, 72, 8.125)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "roof"
+            {
+                token outputs:surface.connect = </Area/Roof/Looks/roof/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.5, 0.52, 0.54)
+                    float inputs:metallic = 0.4
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def RectLight "light_001"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 0.6
+            float inputs:intensity = 6400
+            float inputs:width = 2.4
+            double3 xformOp:translate = (99.6, 66.72, 7.6)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "light_002"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 0.6
+            float inputs:intensity = 6400
+            float inputs:width = 2.4
+            double3 xformOp:translate = (99.6, 77.28, 7.6)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "light_003"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 0.6
+            float inputs:intensity = 6400
+            float inputs:width = 2.4
+            double3 xformOp:translate = (104.4, 66.72, 7.6)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "light_004"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 0.6
+            float inputs:intensity = 6400
+            float inputs:width = 2.4
+            double3 xformOp:translate = (104.4, 77.28, 7.6)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Equipment"
+    {
+        def Xform "equipment_00714" (
+            instanceable = true
+            prepend references = @../../assets/equipment/wall_extinguisher.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "wall_extinguisher"
+            custom string rehearse:assetType = "fire_extinguisher"
+            custom string rehearse:id = "equipment_00714"
+            custom string rehearse:mobility = "fixed"
+            custom string rehearse:state = "installed"
+            double3 xformOp:translate = (96.6, 60.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Containers"
+    {
+        def Xform "container_00258" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00258"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 66.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00259" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00259"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 68.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00260" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00260"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 70, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00261" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00261"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 70, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00262" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00262"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 2
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 70, 2.32)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00263" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00263"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 71.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00264" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00264"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 71.75, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00265" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00265"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 73.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00266" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00266"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 73.5, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00267" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00267"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 75.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00268" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00268"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 77, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00269" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00269"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 77, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00270" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00270"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 78.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00271" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00271"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.6, 78.75, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00272" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00272"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 66.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00273" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00273"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 68.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00274" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00274"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 68.25, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00275" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00275"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 2
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 68.25, 2.32)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00276" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00276"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 70, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00277" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00277"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 70, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00278" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00278"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 71.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00279" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00279"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 73.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00280" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00280"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 73.5, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00281" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00281"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 75.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00282" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00282"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 77, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00283" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00283"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 78.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00284" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00284"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 78.75, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00285" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00285"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 2
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 78.75, 2.92)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00286" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00286"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 66.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00287" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00287"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 68.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00288" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00288"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 68.25, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00289" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00289"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 70, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00290" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00290"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 70, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00291" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00291"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 71.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00292" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00292"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 73.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00293" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00293"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 73.5, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00294" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00294"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 75.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00295" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00295"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 77, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00296" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00296"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 77, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00297" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00297"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 2
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 77, 2.92)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00298" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00298"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 78.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00299" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00299"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (103.39999999999999, 78.75, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00300" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00300"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 66.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00301" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00301"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 68.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00302" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00302"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 68.25, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00303" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00303"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 70, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00304" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00304"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 70, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00305" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00305"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 71.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00306" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00306"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 71.75, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00307" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00307"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 73.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00308" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_12x08.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_12x08"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00308"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 73.5, 1.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00309" (
+            instanceable = true
+            prepend references = @../../assets/containers/waste_container_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "waste_container_17x13"
+            custom string rehearse:assetType = "waste_container"
+            custom string rehearse:id = "container_00309"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 75.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00310" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00310"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 77, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00311" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00311"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 77, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00312" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00312"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 0
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 78.75, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00313" (
+            instanceable = true
+            prepend references = @../../assets/containers/container_lidded_17x13.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "container_lidded_17x13"
+            custom string rehearse:assetType = "lidded_container"
+            custom string rehearse:id = "container_00313"
+            custom string rehearse:mobility = "movable"
+            custom int rehearse:stack_level = 1
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (106.3, 78.75, 1.46)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00314" (
+            instanceable = true
+            prepend references = @../../assets/containers/drum_pallet.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "drum_pallet"
+            custom string rehearse:assetType = "drum_pallet"
+            custom string rehearse:id = "container_00314"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (97.5, 63.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00315" (
+            instanceable = true
+            prepend references = @../../assets/containers/drum_pallet.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "drum_pallet"
+            custom string rehearse:assetType = "drum_pallet"
+            custom string rehearse:id = "container_00315"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (99, 63.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_00316" (
+            instanceable = true
+            prepend references = @../../assets/containers/drum_pallet.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "drum_pallet"
+            custom string rehearse:assetType = "drum_pallet"
+            custom string rehearse:id = "container_00316"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:state = "stored"
+            double3 xformOp:translate = (100.5, 63.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Robots"
+    {
+        def Xform "robot_00047" (
+            instanceable = true
+            prepend references = @../../assets/robots/pallet_truck.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_037"
+            custom string rehearse:assetName = "pallet_truck"
+            custom string rehearse:assetType = "material_handling_vehicle"
+            custom string rehearse:id = "robot_00047"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:state = "installed"
+            float xformOp:rotateZ = 140
+            double3 xformOp:translate = (106, 63, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+
+    def "Components"
+    {
+        def "Services"
+        {
+            def Xform "component_14551" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_14551"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (96, 83.4, 7.1)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "component_14553" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_14553"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (99, 83.4, 7.1)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "component_14555" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_14555"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (102, 83.4, 7.1)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "component_14557" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_14557"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (105, 83.4, 7.1)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def "Supports"
+        {
+            def Xform "component_14552" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_14552"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (97.5, 83.4, 7.069999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "component_14554" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_14554"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (100.5, 83.4, 7.069999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "component_14556" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_14556"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (103.5, 83.4, 7.069999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "component_14558" (
+                instanceable = true
+                prepend references = @../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_037"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_14558"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (106.5, 83.4, 7.069999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}
+

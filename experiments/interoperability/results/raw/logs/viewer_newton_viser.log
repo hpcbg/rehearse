@@ -1,0 +1,26 @@
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     <repo>/experiments/interoperability/.envs/.warp-cache/1.20.1
+Module newton._src.geometry.inertia 05b0324 load on device 'cuda:0' took 0.43 ms  (cached)
+Module newton._src.geometry.utils 3ea01ae load on device 'cuda:0' took 0.34 ms  (cached)
+Module validate_and_correct_inertia_kernel_2b7d4fc4 2b7d4fc load on device 'cuda:0' took 312.67 ms  (compiled)
+Module compute_body_inverses_kernel_965d2aff 965d2af load on device 'cuda:0' took 65.36 ms  (compiled)
+Module newton._src.geometry.bvh 941259d load on device 'cuda:0' took 523.68 ms  (compiled)
+Module newton._src.sim.articulation 77cc978 load on device 'cuda:0' took 7387.69 ms  (compiled)
+╭──────────────── viser ────────────────╮
+│             ╷                         │
+│   HTTP      │ http://127.0.0.1:8090   │
+│   Websocket │ ws://127.0.0.1:8090     │
+│             ╵                         │
+╰───────────────────────────────────────╯
+Module newton._src.viewer.kernels 98db1aa load on device 'cuda:0' took 2600.08 ms  (compiled)
+Module newton._src.geometry.raycast 762f281 load on device 'cuda:0' took 1835.22 ms  (compiled)
+Module newton._src.viewer.viewer_viser_kernels 692a220 load on device 'cuda:0' took 94.88 ms  (compiled)
+[viser] serving http://127.0.0.1:8090 after 4.7 s; bodies 15, shapes 47
+[viser] HTTP 200, 818656 bytes, page title present: True
+(viser) Server stopped
+[viser] stopped

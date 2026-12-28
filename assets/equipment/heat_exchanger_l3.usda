@@ -1,0 +1,207 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Shell-and-tube heat exchanger, axis along X"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-1.8, -0.455, 0), (1.8, 0.455, 1.625)]
+    custom string rehearse:assetName = "heat_exchanger_l3"
+    custom string rehearse:assetType = "heat_exchanger"
+    custom string rehearse:category = "equipment"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cylinder "cyl_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-1.5, -0.35, -0.35), (1.5, 0.35, 0.35)]
+            double height = 3
+            rel material:binding = </Asset/Geometry/Looks/green>
+            color3f[] primvars:displayColor = [(0.16, 0.47, 0.3)]
+            double radius = 0.35
+            double3 xformOp:translate = (0, 0, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "green"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/green/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.16, 0.47, 0.3)
+                    float inputs:metallic = 0.1
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "steel_dark"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/steel_dark/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.27, 0.29, 0.31)
+                    float inputs:metallic = 0.8
+                    float inputs:roughness = 0.55
+                    token outputs:surface
+                }
+            }
+
+            def Material "steel"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/steel/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.56, 0.58, 0.6)
+                    float inputs:metallic = 0.9
+                    float inputs:roughness = 0.45
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cylinder "head_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-0.15, -0.3675, -0.3675), (0.15, 0.3675, 0.3675)]
+            double height = 0.3
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double radius = 0.3675
+            double3 xformOp:translate = (-1.65, 0, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "head_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-0.15, -0.3675, -0.3675), (0.15, 0.3675, 0.3675)]
+            double height = 0.3
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double radius = 0.3675
+            double3 xformOp:translate = (1.65, 0, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "flange_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-0.025, -0.455, -0.455), (0.025, 0.455, 0.455)]
+            double height = 0.05
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double radius = 0.45499999999999996
+            double3 xformOp:translate = (-1.5, 0, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "flange_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            float3[] extent = [(-0.025, -0.455, -0.455), (0.025, 0.455, 0.455)]
+            double height = 0.05
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double radius = 0.45499999999999996
+            double3 xformOp:translate = (1.5, 0, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "saddle_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.2, 0.49, 0.6)
+            double3 xformOp:translate = (-1, 0, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "nozzle_007" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.09, -0.09, -0.175), (0.09, 0.09, 0.175)]
+            double height = 0.35
+            rel material:binding = </Asset/Geometry/Looks/steel>
+            color3f[] primvars:displayColor = [(0.56, 0.58, 0.6)]
+            double radius = 0.09
+            double3 xformOp:translate = (-1, 0, 1.4499999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "saddle_008" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (0.2, 0.49, 0.6)
+            double3 xformOp:translate = (1, 0, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "nozzle_009" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.09, -0.09, -0.175), (0.09, 0.09, 0.175)]
+            double height = 0.35
+            rel material:binding = </Asset/Geometry/Looks/steel>
+            color3f[] primvars:displayColor = [(0.56, 0.58, 0.6)]
+            double radius = 0.09
+            double3 xformOp:translate = (1, 0, 1.4499999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (3.6, 0.91, 1.625)
+            double3 xformOp:translate = (0, 0, 0.8125)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

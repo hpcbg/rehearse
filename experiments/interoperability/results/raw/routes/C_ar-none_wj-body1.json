@@ -1,0 +1,12 @@
+{
+ "route": "C",
+ "tool": "newton 1.9.0, mujoco 4.1.0, warp 1.20.1",
+ "input": "local_assets/panda/variants/ar-none_wj-body1.usda",
+ "ok": false,
+ "parsed_bodies": 15,
+ "parsed_joints": 15,
+ "parsed_shapes": 47,
+ "error": "ValueError: Found 10 joint(s) not belonging to any articulation. Call add_articulation() for all joints. Orphan joints: ['/World/Panda/panda_link7/panda_hand_joint', '/World/Panda/panda_link0/panda_joint1', '/World/Panda/panda_link1/panda_joint2', '/World/Panda/panda_link2/panda_joint3', '/World/Panda/panda_link3/panda_joint4']...",
+ "traceback": "Traceback (most recent call last):\n  File \"<repo>/experiments/interoperability/scripts/route_c_newton.py\", line 25, in <module>\n    model = b.finalize()\n            ^^^^^^^^^^^^\n  File \"<repo>/experiments/interoperability/.envs/newton/lib/python3.12/site-packages/newton/_src/sim/builder.py\", line 16610, in finalize\n    self._validate_joints()\n  File \"<repo>/experiments/interoperability/.envs/newton/lib/python3.12/site-packages/newton/_src/sim/builder.py\", line 15169, in _validate_joints\n    raise ValueError(\nValueError: Found 10 joint(s) not belonging to any articulation. Call add_articulation() for all joints. Orphan joints: ['/World/Panda/panda_link7/panda_hand_joint', '/World/Panda/panda_link0/panda_joint1', '/World/Panda/panda_link1/panda_joint2', '/World/Panda/panda_link2/panda_joint3', '/World/Panda/panda_link3/panda_joint4']...\n",
+ "wall_s": 0.62
+}

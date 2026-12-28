@@ -1,0 +1,389 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaType = "mezzanine"
+    custom string rehearse:hall = "C"
+    custom double rehearse:height = 5
+    custom string rehearse:id = "area_043"
+    custom double rehearse:level = 5
+    custom string rehearse:name = "Hall C - observation platform"
+    custom bool rehearse:outdoor = 0
+    custom string rehearse:rect = "[84, 24, 132, 27]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+        }
+
+        def "Access"
+        {
+            def Xform "arch_00258" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00258"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (87, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00259" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00259"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (87, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00260" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00260"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (93, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00261" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00261"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (93, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00262" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00262"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (99, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00263" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00263"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (99, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00264" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00264"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (105, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00265" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00265"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (105, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00266" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00266"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (111, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00267" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00267"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (111, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00268" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00268"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (117, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00269" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00269"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (117, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00270" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00270"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (123, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00271" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00271"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (123, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00272" (
+                instanceable = true
+                prepend references = @../../assets/architecture/platform_6x3_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "platform_6x3_h5"
+                custom string rehearse:assetType = "platform"
+                custom string rehearse:id = "arch_00272"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (129, 25.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00273" (
+                instanceable = true
+                prepend references = @../../assets/architecture/railing_6m.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "railing_6m"
+                custom string rehearse:assetType = "railing"
+                custom string rehearse:id = "arch_00273"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (129, 27, 5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00274" (
+                instanceable = true
+                prepend references = @../../assets/architecture/stair_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "stair_h5"
+                custom string rehearse:assetType = "stair"
+                custom string rehearse:id = "arch_00274"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (84.5, 27.6, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_00275" (
+                instanceable = true
+                prepend references = @../../assets/architecture/stair_h5.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_043"
+                custom string rehearse:assetName = "stair_h5"
+                custom string rehearse:assetType = "stair"
+                custom string rehearse:id = "arch_00275"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (124, 27.6, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def "Equipment"
+    {
+        def Xform "equipment_00735" (
+            instanceable = true
+            prepend references = @../../assets/equipment/cabinet_electrical_1door.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_043"
+            custom string rehearse:assetName = "cabinet_electrical_1door"
+            custom string rehearse:assetType = "electrical_cabinet"
+            custom string rehearse:id = "equipment_00735"
+            custom string rehearse:mobility = "fixed"
+            custom string rehearse:state = "installed"
+            double3 xformOp:translate = (87, 24.75, 5.03)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "equipment_00736" (
+            instanceable = true
+            prepend references = @../../assets/equipment/cabinet_electrical_1door.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_043"
+            custom string rehearse:assetName = "cabinet_electrical_1door"
+            custom string rehearse:assetType = "electrical_cabinet"
+            custom string rehearse:id = "equipment_00736"
+            custom string rehearse:mobility = "fixed"
+            custom string rehearse:state = "installed"
+            double3 xformOp:translate = (99, 24.75, 5.03)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "equipment_00737" (
+            instanceable = true
+            prepend references = @../../assets/equipment/cabinet_electrical_1door.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_043"
+            custom string rehearse:assetName = "cabinet_electrical_1door"
+            custom string rehearse:assetType = "electrical_cabinet"
+            custom string rehearse:id = "equipment_00737"
+            custom string rehearse:mobility = "fixed"
+            custom string rehearse:state = "installed"
+            double3 xformOp:translate = (111, 24.75, 5.03)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "equipment_00738" (
+            instanceable = true
+            prepend references = @../../assets/equipment/cabinet_electrical_1door.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_043"
+            custom string rehearse:assetName = "cabinet_electrical_1door"
+            custom string rehearse:assetType = "electrical_cabinet"
+            custom string rehearse:id = "equipment_00738"
+            custom string rehearse:mobility = "fixed"
+            custom string rehearse:state = "installed"
+            double3 xformOp:translate = (123, 24.75, 5.03)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "equipment_00739" (
+            instanceable = true
+            prepend references = @../../assets/equipment/control_desk.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_043"
+            custom string rehearse:assetName = "control_desk"
+            custom string rehearse:assetType = "control_desk"
+            custom string rehearse:id = "equipment_00739"
+            custom string rehearse:mobility = "fixed"
+            custom string rehearse:state = "installed"
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (108, 25, 5.03)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+}
+

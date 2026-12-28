@@ -1,0 +1,33 @@
+# Private: proposal documents, internal references, unsanitized originals of raw records
+/references/
+/private/
+
+# Scratch output of benchmarks, viewers and test shots (regenerable)
+/local_assets/
+
+# Third-party source checkouts: obtained separately (see experiments/interoperability/README.md)
+/experiments/interoperability/third_party/
+
+# Robot model exports of both cells are published. Not published: a mesh-only variant used for one
+# conversion attempt, and the outputs of conversion routes that were not used (regenerable, 370 MB).
+/experiments/interoperability/local_assets/panda/variants/
+/experiments/interoperability/local_assets/panda/routes/
+/experiments/interoperability/local_assets/panda/workcell_neutral_meshes.*
+/experiments/interoperability/local_assets/panda_1bin/routes/
+
+# Local software environments and caches
+/.venv/
+/experiments/interoperability/.envs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.warp-cache/
+
+# Credentials
+.env
+*.pem
+*.key
+
+# Regenerable duplicates of the inventory
+/results/facility-inventory-from-usd.json
+/results/facility-inventory.csv

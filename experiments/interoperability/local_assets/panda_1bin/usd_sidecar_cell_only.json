@@ -1,0 +1,133 @@
+{
+ "source": "models/panda_1bin/cell_only_neutral.usda",
+ "bodies": [
+  "/World/Items/item_001",
+  "/World/Items/item_002",
+  "/World/Items/item_003",
+  "/World/Items/item_004"
+ ],
+ "joints": [],
+ "colliders": {
+  "/World/GroundPlane/collisionPlane": {
+   "type": "Plane",
+   "material": null,
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Table": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/Floor": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallXMin": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallXMax": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallYMin": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallYMax": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Items/item_001": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_001",
+   "contactOffset": 0.0010000000474974513
+  },
+  "/World/Items/item_002": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_002",
+   "contactOffset": 0.0010000000474974513
+  },
+  "/World/Items/item_003": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_003",
+   "contactOffset": 0.0010000000474974513
+  },
+  "/World/Items/item_004": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_004",
+   "contactOffset": 0.0010000000474974513
+  }
+ },
+ "materials": {
+  "/World/PhysicsMaterials/Item": {
+   "staticFriction": 0.699999988079071,
+   "dynamicFriction": 0.550000011920929,
+   "restitution": 0.05000000074505806
+  },
+  "/World/PhysicsMaterials/Static": {
+   "staticFriction": 0.800000011920929,
+   "dynamicFriction": 0.6000000238418579,
+   "restitution": 0.019999999552965164
+  }
+ },
+ "cameras": {
+  "/World/DemoCamera": {
+   "pos": [
+    1.55,
+    -1.15,
+    1.45
+   ],
+   "quat_wxyz": [
+    0.7663479033570013,
+    0.46961859916655485,
+    0.22904829501017748,
+    0.3737728466463308
+   ],
+   "fovy_deg": 41.84071139222833
+  }
+ },
+ "articulations": [],
+ "body_attrs": {
+  "/World/Items/item_001": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Items/item_002": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Items/item_003": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Items/item_004": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  }
+ }
+}

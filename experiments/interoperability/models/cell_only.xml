@@ -1,0 +1,42 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian" />
+  <option gravity="0 0 -9.81" integrator="implicitfast" timestep="0.002">
+    <flag filterparent="disable" />
+  </option>
+  <worldbody>
+    <geom name="/World/Table_0" size="0.6 0.65 0.2" pos="0.22 0.06 0.2" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_01/Floor_1" size="0.158 0.118 0.004" pos="0.248 0.438 0.404" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_01/WallXMin_2" size="0.004 0.118 0.075" pos="0.094 0.438 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_01/WallXMax_3" size="0.004 0.118 0.075" pos="0.402 0.438 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_01/WallYMin_4" size="0.15 0.004 0.075" pos="0.248 0.324 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_01/WallYMax_5" size="0.15 0.004 0.075" pos="0.248 0.552 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_02/Floor_6" size="0.158 0.118 0.004" pos="0.798 0.438 0.404" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_02/WallXMin_7" size="0.004 0.118 0.075" pos="0.644 0.438 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_02/WallXMax_8" size="0.004 0.118 0.075" pos="0.952 0.438 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_02/WallYMin_9" size="0.15 0.004 0.075" pos="0.798 0.324 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/Containers/CNT_02/WallYMax_10" size="0.15 0.004 0.075" pos="0.798 0.552 0.483" type="box" friction="0.6 0.005 0.0001" solref="0.02" />
+    <geom name="/World/GroundPlane/collisionPlane_15" size="5 5 5" type="plane" friction="0.5 0.005 0.0001" solref="0.02" rgba="0 0.3 0.6 1" />
+    <body name="_World_Items_item_001" pos="0.48 -0.32 0.425" quat="0.707107 0 0.707107 0" simple="false">
+      <inertial pos="0 0 0" mass="0.681" diaginertia="0.00138328 0.00138328 0.000212813" />
+      <joint name="joint_1" type="free" />
+      <geom name="/World/Items/item_001_11" size="0.025 0.075" type="cylinder" friction="0.55 0.005 0.0004" solref="0.02" condim="6" />
+    </body>
+    <body name="_World_Items_item_002" pos="0.48 -0.21 0.425" quat="0.707107 0 0.707107 0" simple="false">
+      <inertial pos="0 0 0" mass="0.977" diaginertia="0.00198453 0.00198453 0.000305313" />
+      <joint name="joint_2" type="free" />
+      <geom name="/World/Items/item_002_12" size="0.025 0.075" type="cylinder" friction="0.55 0.005 0.0004" solref="0.02" condim="6" />
+    </body>
+    <body name="_World_Items_item_003" pos="0.48 -0.1 0.42" quat="0.707107 0 0.707107 0" simple="false">
+      <inertial pos="0 0 0" mass="1.025" diaginertia="0.00351917 0.00351917 0.000205" />
+      <joint name="joint_3" type="free" />
+      <geom name="/World/Items/item_003_13" size="0.02 0.1" type="cylinder" friction="0.55 0.005 0.0004" solref="0.02" condim="6" />
+    </body>
+    <body name="_World_Items_item_004" pos="0.48 0.01 0.425" quat="0.707107 0 0.707107 0" simple="false">
+      <inertial pos="0 0 0" mass="1.11" diaginertia="0.00387344 0.00387344 0.000346875" />
+      <joint name="joint_4" type="free" />
+      <geom name="/World/Items/item_004_14" size="0.025 0.1" type="cylinder" friction="0.55 0.005 0.0004" solref="0.02" condim="6" />
+    </body>
+    <camera name="DemoCamera" pos="1.55 -1.15 1.45" quat="0.766348 0.469619 0.229048 0.373773" fovy="41.8407" />
+  </worldbody>
+  <contact />
+</mujoco>

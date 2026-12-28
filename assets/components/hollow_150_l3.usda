@@ -1,0 +1,68 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Square hollow steel section, axis along +X"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(0, -0.075, -0.075), (3, 0.075, 0.075)]
+    custom string rehearse:assetName = "hollow_150_l3"
+    custom string rehearse:assetType = "hollow_section"
+    custom string rehearse:category = "components"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "box_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel>
+            color3f[] primvars:displayColor = [(0.56, 0.58, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (3, 0.15, 0.15)
+            double3 xformOp:translate = (1.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "steel"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/steel/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.56, 0.58, 0.6)
+                    float inputs:metallic = 0.9
+                    float inputs:roughness = 0.45
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (3, 0.15, 0.15)
+            double3 xformOp:translate = (1.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

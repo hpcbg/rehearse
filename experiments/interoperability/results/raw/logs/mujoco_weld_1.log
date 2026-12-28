@@ -1,0 +1,53 @@
+{
+ "variant": "weld grip, WISEPACK PlacementSequence and differential IK in MuJoCo",
+ "pipes_per_run": 1,
+ "runs": 20,
+ "overrides": {},
+ "grip_dwell_frames": 0,
+ "timestep_s": 0.0020833333333333333,
+ "success_pipes": 20,
+ "attempted_pipes": 20,
+ "success_rate": 1.0,
+ "runs_all_pipes_ok": 20,
+ "wisepack_ok_pipes": 20,
+ "settled_pipes": 20,
+ "nominal_run_success": "1/1",
+ "position_error_mm": {
+  "median": 13.16991067104497,
+  "p10": 12.85541909418361,
+  "p90": 13.669187648749492,
+  "min": 12.238607990410616,
+  "max": 13.777354593757888
+ },
+ "axis_error_deg": {
+  "median": 1.9079008456452486,
+  "p10": 0.8733758749026963,
+  "p90": 3.3691928075078,
+  "max": 5.1173599799564515
+ },
+ "sim_s_per_pick": {
+  "median": 6.766666666666667,
+  "min": 6.7,
+  "max": 7.083333333333333
+ },
+ "cpu_s_per_pick": {
+  "median": 0.0847465915
+ },
+ "grasp_normal_force_N_at_lift": {
+  "median": 7.647824322289581
+ },
+ "failure_reasons": [],
+ "reproducibility": {
+  "seed": 7,
+  "repeats": 5,
+  "max_final_position_spread_mm": 0.0,
+  "bitwise_identical": true
+ },
+ "success_by_item": {
+  "item-001": "20/20"
+ },
+ "dropped_pipes": 0,
+ "nan_runs": 0,
+ "wall_s_total": 0.6220729351043701
+}
+wrote <repo>/experiments/interoperability/results/raw/mujoco_manip_panda_weld_1pipes.json

@@ -1,0 +1,426 @@
+{
+ "source": "local_assets/panda_1bin/workcell_neutral.usda",
+ "bodies": [
+  "/World/Items/item_001",
+  "/World/Items/item_002",
+  "/World/Items/item_003",
+  "/World/Items/item_004",
+  "/World/Panda/panda_link0",
+  "/World/Panda/panda_link1",
+  "/World/Panda/panda_link2",
+  "/World/Panda/panda_link3",
+  "/World/Panda/panda_link4",
+  "/World/Panda/panda_link5",
+  "/World/Panda/panda_link6",
+  "/World/Panda/panda_link7",
+  "/World/Panda/panda_hand",
+  "/World/Panda/panda_leftfinger",
+  "/World/Panda/panda_rightfinger"
+ ],
+ "joints": [
+  {
+   "path": "/World/Panda/panda_link0/panda_joint1",
+   "type": "PhysicsRevoluteJoint",
+   "maxJointVelocity": 2.1749999338421877,
+   "body0": [
+    "/World/Panda/panda_link0"
+   ],
+   "body1": [
+    "/World/Panda/panda_link1"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_link1/panda_joint2",
+   "type": "PhysicsRevoluteJoint",
+   "maxJointVelocity": 2.1749999338421877,
+   "body0": [
+    "/World/Panda/panda_link1"
+   ],
+   "body1": [
+    "/World/Panda/panda_link2"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_link2/panda_joint3",
+   "type": "PhysicsRevoluteJoint",
+   "maxJointVelocity": 2.1749999338421877,
+   "body0": [
+    "/World/Panda/panda_link2"
+   ],
+   "body1": [
+    "/World/Panda/panda_link3"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_link3/panda_joint4",
+   "type": "PhysicsRevoluteJoint",
+   "maxJointVelocity": 2.1749999338421877,
+   "body0": [
+    "/World/Panda/panda_link3"
+   ],
+   "body1": [
+    "/World/Panda/panda_link4"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_link4/panda_joint5",
+   "type": "PhysicsRevoluteJoint",
+   "maxJointVelocity": 2.6100003999796213,
+   "body0": [
+    "/World/Panda/panda_link4"
+   ],
+   "body1": [
+    "/World/Panda/panda_link5"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_link5/panda_joint6",
+   "type": "PhysicsRevoluteJoint",
+   "maxJointVelocity": 2.6100003999796213,
+   "body0": [
+    "/World/Panda/panda_link5"
+   ],
+   "body1": [
+    "/World/Panda/panda_link6"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_link6/panda_joint7",
+   "type": "PhysicsRevoluteJoint",
+   "maxJointVelocity": 2.6100003999796213,
+   "body0": [
+    "/World/Panda/panda_link6"
+   ],
+   "body1": [
+    "/World/Panda/panda_link7"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_link7/panda_hand_joint",
+   "type": "PhysicsFixedJoint",
+   "maxJointVelocity": null,
+   "body0": [
+    "/World/Panda/panda_link7"
+   ],
+   "body1": [
+    "/World/Panda/panda_hand"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_hand/panda_finger_joint1",
+   "type": "PhysicsPrismaticJoint",
+   "maxJointVelocity": 0.20000000298023224,
+   "body0": [
+    "/World/Panda/panda_hand"
+   ],
+   "body1": [
+    "/World/Panda/panda_leftfinger"
+   ]
+  },
+  {
+   "path": "/World/Panda/panda_hand/panda_finger_joint2",
+   "type": "PhysicsPrismaticJoint",
+   "maxJointVelocity": 10.0,
+   "body0": [
+    "/World/Panda/panda_hand"
+   ],
+   "body1": [
+    "/World/Panda/panda_rightfinger"
+   ]
+  },
+  {
+   "path": "/World/Panda/rootJoint",
+   "type": "PhysicsJoint",
+   "maxJointVelocity": null,
+   "body0": [],
+   "body1": [
+    "/World/Panda/panda_link0"
+   ]
+  }
+ ],
+ "colliders": {
+  "/World/GroundPlane/collisionPlane": {
+   "type": "Plane",
+   "material": null,
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Table": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/Floor": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallXMin": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallXMax": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallYMin": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Containers/CNT_01/WallYMax": {
+   "type": "Cube",
+   "material": "/World/PhysicsMaterials/Static",
+   "body": null,
+   "contactOffset": null
+  },
+  "/World/Items/item_001": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_001",
+   "contactOffset": 0.0010000000474974513
+  },
+  "/World/Items/item_002": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_002",
+   "contactOffset": 0.0010000000474974513
+  },
+  "/World/Items/item_003": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_003",
+   "contactOffset": 0.0010000000474974513
+  },
+  "/World/Items/item_004": {
+   "type": "Cylinder",
+   "material": "/World/PhysicsMaterials/Item",
+   "body": "/World/Items/item_004",
+   "contactOffset": 0.0010000000474974513
+  },
+  "/World/Panda/panda_link0/geometry/panda_link0": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link0",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_link1/geometry/panda_link1": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link1",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_link2/geometry/panda_link2": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link2",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_link3/geometry/panda_link3": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link3",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_link4/geometry/panda_link4": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link4",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_link5/geometry/panda_link5": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link5",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_link6/geometry/panda_link6": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link6",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_link7/geometry/panda_link7": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_link7",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_hand/geometry/panda_hand": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_hand",
+   "contactOffset": 0.019999999552965164
+  },
+  "/World/Panda/panda_leftfinger/geometry/ID27": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_leftfinger",
+   "contactOffset": -Infinity
+  },
+  "/World/Panda/panda_leftfinger/geometry/ID27SVM": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_leftfinger",
+   "contactOffset": -Infinity
+  },
+  "/World/Panda/panda_rightfinger/geometry/ID27": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_rightfinger",
+   "contactOffset": -Infinity
+  },
+  "/World/Panda/panda_rightfinger/geometry/ID27SVM": {
+   "type": "Mesh",
+   "material": null,
+   "body": "/World/Panda/panda_rightfinger",
+   "contactOffset": -Infinity
+  }
+ },
+ "materials": {
+  "/World/PhysicsMaterials/Item": {
+   "staticFriction": 0.699999988079071,
+   "dynamicFriction": 0.550000011920929,
+   "restitution": 0.05000000074505806
+  },
+  "/World/PhysicsMaterials/Static": {
+   "staticFriction": 0.800000011920929,
+   "dynamicFriction": 0.6000000238418579,
+   "restitution": 0.019999999552965164
+  }
+ },
+ "cameras": {
+  "/World/DemoCamera": {
+   "pos": [
+    1.55,
+    -1.15,
+    1.45
+   ],
+   "quat_wxyz": [
+    0.7663479033570013,
+    0.46961859916655485,
+    0.22904829501017748,
+    0.3737728466463308
+   ],
+   "fovy_deg": 41.84071139222833
+  }
+ },
+ "articulations": [
+  {
+   "robot_root": "/World/Panda",
+   "enabledSelfCollisions": false,
+   "bodies": [
+    "/World/Panda/panda_link0",
+    "/World/Panda/panda_link1",
+    "/World/Panda/panda_link2",
+    "/World/Panda/panda_link3",
+    "/World/Panda/panda_link4",
+    "/World/Panda/panda_link5",
+    "/World/Panda/panda_link6",
+    "/World/Panda/panda_link7",
+    "/World/Panda/panda_hand",
+    "/World/Panda/panda_leftfinger",
+    "/World/Panda/panda_rightfinger"
+   ]
+  }
+ ],
+ "body_attrs": {
+  "/World/Items/item_001": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Items/item_002": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Items/item_003": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Items/item_004": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_link0": {
+   "angularDamping": 0.05000000074505806,
+   "linearDamping": 0.0,
+   "sleepThreshold": 0.5,
+   "maxAngularVelocity": 100.0
+  },
+  "/World/Panda/panda_link1": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_link2": {
+   "angularDamping": 0.05000000074505806,
+   "linearDamping": 0.0,
+   "sleepThreshold": 0.5,
+   "maxAngularVelocity": 100.0
+  },
+  "/World/Panda/panda_link3": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_link4": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_link5": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_link6": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_link7": {
+   "angularDamping": 0.05000000074505806,
+   "linearDamping": 0.0,
+   "sleepThreshold": 0.5,
+   "maxAngularVelocity": 100.0
+  },
+  "/World/Panda/panda_hand": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_leftfinger": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  },
+  "/World/Panda/panda_rightfinger": {
+   "angularDamping": null,
+   "linearDamping": null,
+   "sleepThreshold": null,
+   "maxAngularVelocity": null
+  }
+ }
+}

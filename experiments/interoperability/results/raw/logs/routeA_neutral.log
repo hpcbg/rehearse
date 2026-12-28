@@ -1,0 +1,11 @@
+[37m2026-12-28 19:21:16,557 - INFO     - Input path: <repo>/experiments/interoperability/local_assets/panda/workcell_neutral.usda[0m
+[37m2026-12-28 19:21:16,557 - INFO     - Output path: <repo>/experiments/interoperability/local_assets/panda/routeA_neutral/workcell.xml[0m
+[37m2026-12-28 19:21:16,557 - INFO     - Importing USD file: <repo>/experiments/interoperability/local_assets/panda/workcell_neutral.usda with root name: None, fixed base: True, with_physics: True, with_visual: True, with_collision: True, inertia_source: InertiaSource.FROM_SRC, default_rgba: [0.9 0.9 0.9 1. ], exclude_names: None[0m
+Traceback (most recent call last):
+  File "<repo>/experiments/interoperability/local_assets/panda/routeA_neutral/../../../third_party/Multiverse-Parser/scripts/multiverse_parser", line 185, in <module>
+    main()
+  File "<repo>/experiments/interoperability/local_assets/panda/routeA_neutral/../../../third_party/Multiverse-Parser/scripts/multiverse_parser", line 133, in main
+    factory = UsdImporter(file_path=input_path,
+  File "<repo>/experiments/interoperability/third_party/Multiverse-Parser/src/multiverse_parser/importer/usd_importer.py", line 106, in __init__
+    UsdPhysics.Joint(joint_prim).GetBody1Rel().GetTargets()[0])  # type: ignore
+IndexError: list index out of range

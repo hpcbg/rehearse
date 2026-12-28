@@ -1,0 +1,178 @@
+{
+ "xml": "<repo>/experiments/interoperability/local_assets/panda/workcell.xml",
+ "mujoco": "4.2.0",
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "compiles without warnings",
+   "pass": true,
+   "detail": "no compiler warning"
+  },
+  {
+   "check": "all USD rigid bodies exist, none invented",
+   "pass": true,
+   "detail": "15 MJCF bodies / 15 USD rigid bodies; missing []; extra []"
+  },
+  {
+   "check": "all USD joints exist; one free joint per loose body",
+   "pass": true,
+   "detail": "9/9 revolute+prismatic, 4 free joints for 4 loose bodies; missing []"
+  },
+  {
+   "check": "one actuator per USD drive",
+   "pass": true,
+   "detail": "8 actuators / 8 drives; missing []"
+  },
+  {
+   "check": "one joint equality per mimic joint",
+   "pass": true,
+   "detail": "1 / 1"
+  },
+  {
+   "check": "no body has a missing or invented mass",
+   "pass": true,
+   "detail": "max difference 0.0002% over 15 bodies; total 21.793 kg (USD 21.793 kg)"
+  },
+  {
+   "check": "no deep initial penetration (limit 1 mm)",
+   "pass": true,
+   "detail": "deepest contact: 0.0000 mm at the USD default pose None, 0.0000 mm at the home pose None; 0 contacts"
+  },
+  {
+   "check": "5 s at home: no NaN",
+   "pass": true,
+   "detail": "timestep 2.083 ms, 2400 steps"
+  },
+  {
+   "check": "no pipe moved more than 2 mm",
+   "pass": true,
+   "detail": "max 0.0000 mm"
+  },
+  {
+   "check": "no resting pipe sank more than 1 mm",
+   "pass": true,
+   "detail": "max 0.0214 mm"
+  },
+  {
+   "check": "arm holds the home pose",
+   "pass": true,
+   "detail": "max joint error 0.00081 rad"
+  },
+  {
+   "check": "screenshots written",
+   "pass": true,
+   "detail": "results/screenshots/mujoco_panda_cell.png, mujoco_panda_collision.png"
+  }
+ ],
+ "detail": {
+  "masses": [
+   {
+    "body": "/World/Panda/panda_link0",
+    "usd_kg": 2.8142027854919434,
+    "mjcf_kg": 2.8142,
+    "diff_percent": 9.897978772832582e-05
+   },
+   {
+    "body": "/World/Panda/panda_link1",
+    "usd_kg": 2.359999656677246,
+    "mjcf_kg": 2.36,
+    "diff_percent": 1.4547576429112079e-05
+   },
+   {
+    "body": "/World/Panda/panda_link2",
+    "usd_kg": 2.379518747329712,
+    "mjcf_kg": 2.37952,
+    "diff_percent": 5.2643850331044676e-05
+   },
+   {
+    "body": "/World/Panda/panda_link3",
+    "usd_kg": 2.6498823165893555,
+    "mjcf_kg": 2.64988,
+    "diff_percent": 8.742234856818846e-05
+   },
+   {
+    "body": "/World/Panda/panda_link4",
+    "usd_kg": 2.6948018074035645,
+    "mjcf_kg": 2.6948,
+    "diff_percent": 6.706999971669158e-05
+   },
+   {
+    "body": "/World/Panda/panda_link5",
+    "usd_kg": 2.9812817573547363,
+    "mjcf_kg": 2.98128,
+    "diff_percent": 5.894628147986009e-05
+   },
+   {
+    "body": "/World/Panda/panda_link6",
+    "usd_kg": 1.1285806894302368,
+    "mjcf_kg": 1.12858,
+    "diff_percent": 6.108825388886304e-05
+   },
+   {
+    "body": "/World/Panda/panda_link7",
+    "usd_kg": 0.40529125928878784,
+    "mjcf_kg": 0.405291,
+    "diff_percent": 6.397591408323029e-05
+   },
+   {
+    "body": "/World/Panda/panda_hand",
+    "usd_kg": 0.5583304762840271,
+    "mjcf_kg": 0.55833,
+    "diff_percent": 8.530503838453452e-05
+   },
+   {
+    "body": "/World/Panda/panda_leftfinger",
+    "usd_kg": 0.0140552232041955,
+    "mjcf_kg": 0.0140552,
+    "diff_percent": 0.00016509304165416278
+   },
+   {
+    "body": "/World/Panda/panda_rightfinger",
+    "usd_kg": 0.0140552232041955,
+    "mjcf_kg": 0.0140552,
+    "diff_percent": 0.00016509304165416278
+   },
+   {
+    "body": "/World/Items/item_001",
+    "usd_kg": 0.6809999942779541,
+    "mjcf_kg": 0.681,
+    "diff_percent": 8.402417028273873e-07
+   },
+   {
+    "body": "/World/Items/item_002",
+    "usd_kg": 0.9769999980926514,
+    "mjcf_kg": 0.977,
+    "diff_percent": 1.9522503747267332e-07
+   },
+   {
+    "body": "/World/Items/item_003",
+    "usd_kg": 1.024999976158142,
+    "mjcf_kg": 1.025,
+    "diff_percent": 2.3260349635032546e-06
+   },
+   {
+    "body": "/World/Items/item_004",
+    "usd_kg": 1.1100000143051147,
+    "mjcf_kg": 1.11,
+    "diff_percent": 1.2887490508141525e-06
+   }
+  ],
+  "hold": {
+   "moved_mm": {
+    "item-001": 2.3790914294163912e-05,
+    "item-002": 1.1527632515218045e-05,
+    "item-003": 1.735899507471217e-05,
+    "item-004": 2.006609206572918e-05
+   },
+   "sunk_mm": {
+    "item-001": 0.021393882535580833,
+    "item-002": 0.02139388253546981,
+    "item-003": 0.021393882535747366,
+    "item-004": 0.02139388253596941
+   },
+   "max_joint_error_rad": 0.0008137322326429164,
+   "timestep_s": 0.0020833333333333333,
+   "seconds": 5.0
+  }
+ }
+}

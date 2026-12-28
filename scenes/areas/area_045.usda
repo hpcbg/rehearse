@@ -1,0 +1,279 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaType = "truck_lane"
+    custom double rehearse:height = 0
+    custom string rehearse:id = "area_045"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Truck lane"
+    custom bool rehearse:outdoor = 1
+    custom string rehearse:rect = "[-26, 0, 0, 24]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "apron_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_dark>
+                color3f[] primvars:displayColor = [(0.36, 0.37, 0.36)]
+                double size = 1
+                float3 xformOp:scale = (26, 24, 0.2)
+                double3 xformOp:translate = (-13, 12, -0.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "concrete_dark"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/concrete_dark/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.36, 0.37, 0.36)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.9
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+
+        def "Markings"
+        {
+            def Xform "arch_00282" (
+                instanceable = true
+                prepend references = @../../assets/architecture/floor_marking_arrow.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "floor_marking_arrow"
+                custom string rehearse:assetType = "floor_marking"
+                custom string rehearse:id = "arch_00282"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-13, 2, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_00283" (
+                instanceable = true
+                prepend references = @../../assets/architecture/floor_marking_arrow.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "floor_marking_arrow"
+                custom string rehearse:assetType = "floor_marking"
+                custom string rehearse:id = "arch_00283"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-13, 6, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_00284" (
+                instanceable = true
+                prepend references = @../../assets/architecture/floor_marking_arrow.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "floor_marking_arrow"
+                custom string rehearse:assetType = "floor_marking"
+                custom string rehearse:id = "arch_00284"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-13, 10, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_00285" (
+                instanceable = true
+                prepend references = @../../assets/architecture/floor_marking_arrow.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "floor_marking_arrow"
+                custom string rehearse:assetType = "floor_marking"
+                custom string rehearse:id = "arch_00285"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-13, 14, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_00286" (
+                instanceable = true
+                prepend references = @../../assets/architecture/floor_marking_arrow.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "floor_marking_arrow"
+                custom string rehearse:assetType = "floor_marking"
+                custom string rehearse:id = "arch_00286"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-13, 18, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_00287" (
+                instanceable = true
+                prepend references = @../../assets/architecture/floor_marking_arrow.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "floor_marking_arrow"
+                custom string rehearse:assetType = "floor_marking"
+                custom string rehearse:id = "arch_00287"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-13, 22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def "Equipment"
+    {
+        def "Guarding"
+        {
+            def Xform "equipment_00749" (
+                instanceable = true
+                prepend references = @../../assets/equipment/bollard.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "bollard"
+                custom string rehearse:assetType = "bollard"
+                custom string rehearse:id = "equipment_00749"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (-0.8, 3, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_00750" (
+                instanceable = true
+                prepend references = @../../assets/equipment/bollard.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "bollard"
+                custom string rehearse:assetType = "bollard"
+                custom string rehearse:id = "equipment_00750"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (-0.8, 7.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_00751" (
+                instanceable = true
+                prepend references = @../../assets/equipment/bollard.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "bollard"
+                custom string rehearse:assetType = "bollard"
+                custom string rehearse:id = "equipment_00751"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (-0.8, 12, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_00752" (
+                instanceable = true
+                prepend references = @../../assets/equipment/bollard.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "bollard"
+                custom string rehearse:assetType = "bollard"
+                custom string rehearse:id = "equipment_00752"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (-0.8, 16.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_00753" (
+                instanceable = true
+                prepend references = @../../assets/equipment/bollard.usda@
+            )
+            {
+                custom string rehearse:areaId = "area_045"
+                custom string rehearse:assetName = "bollard"
+                custom string rehearse:assetType = "bollard"
+                custom string rehearse:id = "equipment_00753"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (-0.8, 21, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "equipment_00754" (
+            instanceable = true
+            prepend references = @../../assets/equipment/sign_board.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_045"
+            custom string rehearse:assetName = "sign_board"
+            custom string rehearse:assetType = "sign_board"
+            custom string rehearse:id = "equipment_00754"
+            custom string rehearse:mobility = "fixed"
+            custom string rehearse:state = "installed"
+            double3 xformOp:translate = (-2, 1.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Containers"
+    {
+        def Xform "container_00438" (
+            instanceable = true
+            prepend references = @../../assets/containers/transport_container_10ft.usda@
+        )
+        {
+            custom string rehearse:areaId = "area_045"
+            custom string rehearse:assetName = "transport_container_10ft"
+            custom string rehearse:assetType = "transport_container"
+            custom string rehearse:id = "container_00438"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:state = "empty"
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (-20, 8, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+}
+

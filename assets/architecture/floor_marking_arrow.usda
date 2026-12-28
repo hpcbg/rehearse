@@ -1,0 +1,96 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Painted route arrow on the floor"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.6, -0.23, 0), (0.8, 0.23, 0.004)]
+    custom string rehearse:assetName = "floor_marking_arrow"
+    custom string rehearse:assetType = "floor_marking"
+    custom string rehearse:category = "architecture"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "box_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/floor_route>
+            color3f[] primvars:displayColor = [(0.8, 0.68, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (1.2, 0.3, 0.004)
+            double3 xformOp:translate = (0, 0, 0.002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "floor_route"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/floor_route/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.8, 0.68, 0.16)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "box_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/floor_route>
+            color3f[] primvars:displayColor = [(0.8, 0.68, 0.16)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, 0, -35)
+            float3 xformOp:scale = (0.5, 0.12, 0.004)
+            double3 xformOp:translate = (0.55, 0.17, 0.002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "box_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/floor_route>
+            color3f[] primvars:displayColor = [(0.8, 0.68, 0.16)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, 0, 35)
+            float3 xformOp:scale = (0.5, 0.12, 0.004)
+            double3 xformOp:translate = (0.55, -0.17, 0.002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (1.4, 0.46, 0.004)
+            double3 xformOp:translate = (0.10000000000000003, 0, 0.002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

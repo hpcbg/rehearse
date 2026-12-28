@@ -1,0 +1,368 @@
+{
+ "A": {
+  "loads": {
+   "verdict": "preserved",
+   "evidence": "compiles: 43 bodies, 9 joints, 15 geoms, 0 actuators, 0 equalities"
+  },
+  "identities": {
+   "verdict": "lost",
+   "evidence": "11/15 rigid bodies found by name; missing: item_001, item_002, item_003, item_004"
+  },
+  "names": {
+   "verdict": "changed",
+   "evidence": "MJCF body names: leaf prim name only (duplicates get a _0 suffix)"
+  },
+  "transforms": {
+   "verdict": "changed",
+   "evidence": "body world poses at the default configuration: max 0.0000 mm, 0.0000\u00b0 over 11 bodies"
+  },
+  "static_geometry": {
+   "verdict": "lost",
+   "evidence": "0/12 static colliders (table, bin panels, ground) present"
+  },
+  "item_geometry": {
+   "verdict": "lost",
+   "evidence": "0/4 pipe cylinders present"
+  },
+  "robot_collision": {
+   "verdict": "changed",
+   "evidence": "13/13 robot collision meshes present (convexHull\u2192mesh: 11, boundingCube\u2192mesh: 2); `boundingCube` approximation ignored (full mesh hull used)"
+  },
+  "joint_count": {
+   "verdict": "changed",
+   "evidence": "hinge 7/7, slide 2/2, free 0 (expected 4: one per loose pipe; the robot base must not be free)"
+  },
+  "joint_frames": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: axis direction max 0.0000\u00b0, hinge anchor max 0.0000 mm from the USD joint frame"
+  },
+  "joint_limits": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: max limit difference 8.75e-08 rad or m (tolerance 1e-3)"
+  },
+  "mass": {
+   "verdict": "lost",
+   "evidence": "11/15 bodies: max mass difference 100.0000% (tolerance 0.1%)"
+  },
+  "inertia": {
+   "verdict": "lost",
+   "evidence": "11 bodies with authored inertia: max principal-inertia difference 7.49e+05% (tolerance 1%); centre of mass max 107.0001 mm"
+  },
+  "friction": {
+   "verdict": "lost",
+   "evidence": "no material bound (PhysX default 0.5/0.5) \u2192 MJCF sliding [1.0] (MuJoCo default 1.0 everywhere). MuJoCo has one coefficient and takes the larger of a pair; PhysX averages static and dynamic separately"
+  },
+  "restitution": {
+   "verdict": "lost",
+   "evidence": "USD restitution 0.05 (items) and 0.02 (static); MuJoCo has no restitution coefficient, and no route maps it to solref"
+  },
+  "drives": {
+   "verdict": "lost",
+   "evidence": "0/8 drives; the model has 0 actuators, so the arm cannot hold a pose"
+  },
+  "mimic": {
+   "verdict": "lost",
+   "evidence": "0/1 PhysX mimic joints became joint equalities; model has 0 equalities"
+  },
+  "collision_filter": {
+   "verdict": "preserved",
+   "evidence": "USD: `physxArticulation:enabledSelfCollisions` = False. MJCF: 0/10 neighbouring link pairs and 0/55 robot link pairs in total can collide"
+  },
+  "contact_settings": {
+   "verdict": "changed",
+   "evidence": "multiccd on; geom margin [np.float64(0.0)], gap [np.float64(0.0)]; USD `physxCollision:contactOffset` 0.001 (items), 0.02 (robot), restOffset 0 \u2014 no route reads them"
+  },
+  "scene": {
+   "verdict": "preserved",
+   "evidence": "gravity (np.float64(0.0), np.float64(0.0), np.float64(-9.81)), timestep 0.002 s (MuJoCo default; USD has no step), integrator euler"
+  },
+  "visuals": {
+   "verdict": "changed",
+   "evidence": "2 visual-only geoms, 15 meshes, 0 cameras, 0 lights (USD: 2 visual meshes, 1 camera)"
+  },
+  "rest_test": {
+   "verdict": "lost",
+   "evidence": "no pipe body in the model"
+  }
+ },
+ "A-mesh": {
+  "loads": {
+   "verdict": "preserved",
+   "evidence": "compiles: 47 bodies, 13 joints, 33 geoms, 0 actuators, 0 equalities"
+  },
+  "identities": {
+   "verdict": "preserved",
+   "evidence": "15/15 rigid bodies found by name"
+  },
+  "names": {
+   "verdict": "changed",
+   "evidence": "MJCF body names: leaf prim name only (duplicates get a _0 suffix)"
+  },
+  "transforms": {
+   "verdict": "preserved",
+   "evidence": "body world poses at the default configuration: max 0.0000 mm, 0.0000\u00b0 over 15 bodies"
+  },
+  "static_geometry": {
+   "verdict": "changed",
+   "evidence": "11/12 static colliders (table, bin panels, ground) present as mesh; max size difference 0.000 mm, max position difference 550.0000 mm"
+  },
+  "item_geometry": {
+   "verdict": "changed",
+   "evidence": "4/4 pipe cylinders present as mesh; max size difference 0.000 mm, max position difference 0.0000 mm"
+  },
+  "robot_collision": {
+   "verdict": "changed",
+   "evidence": "13/13 robot collision meshes present (convexHull\u2192mesh: 11, boundingCube\u2192mesh: 2); `boundingCube` approximation ignored (full mesh hull used)"
+  },
+  "joint_count": {
+   "verdict": "preserved",
+   "evidence": "hinge 7/7, slide 2/2, free 4 (expected 4: one per loose pipe; the robot base must not be free)"
+  },
+  "joint_frames": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: axis direction max 0.0000\u00b0, hinge anchor max 0.0000 mm from the USD joint frame"
+  },
+  "joint_limits": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: max limit difference 8.75e-08 rad or m (tolerance 1e-3)"
+  },
+  "mass": {
+   "verdict": "lost",
+   "evidence": "15/15 bodies: max mass difference 100.0000% (tolerance 0.1%)"
+  },
+  "inertia": {
+   "verdict": "lost",
+   "evidence": "15 bodies with authored inertia: max principal-inertia difference 7.49e+05% (tolerance 1%); centre of mass max 107.0001 mm"
+  },
+  "friction": {
+   "verdict": "lost",
+   "evidence": "Static: USD static 0.80 / dynamic 0.60 \u2192 MJCF sliding [1.0]; Item: USD static 0.70 / dynamic 0.55 \u2192 MJCF sliding [1.0]; no material bound (PhysX default 0.5/0.5) \u2192 MJCF sliding [1.0] (MuJoCo default 1.0 everywhere). MuJoCo has one coefficient and takes the larger of a pair; PhysX averages static and dynamic separately"
+  },
+  "restitution": {
+   "verdict": "lost",
+   "evidence": "USD restitution 0.05 (items) and 0.02 (static); MuJoCo has no restitution coefficient, and no route maps it to solref"
+  },
+  "drives": {
+   "verdict": "lost",
+   "evidence": "0/8 drives; the model has 0 actuators, so the arm cannot hold a pose"
+  },
+  "mimic": {
+   "verdict": "lost",
+   "evidence": "0/1 PhysX mimic joints became joint equalities; model has 0 equalities"
+  },
+  "collision_filter": {
+   "verdict": "preserved",
+   "evidence": "USD: `physxArticulation:enabledSelfCollisions` = False. MJCF: 0/10 neighbouring link pairs and 0/55 robot link pairs in total can collide"
+  },
+  "contact_settings": {
+   "verdict": "changed",
+   "evidence": "multiccd on; geom margin [np.float64(0.0)], gap [np.float64(0.0)]; USD `physxCollision:contactOffset` 0.001 (items), 0.02 (robot), restOffset 0 \u2014 no route reads them"
+  },
+  "scene": {
+   "verdict": "preserved",
+   "evidence": "gravity (np.float64(0.0), np.float64(0.0), np.float64(-9.81)), timestep 0.002 s (MuJoCo default; USD has no step), integrator euler"
+  },
+  "visuals": {
+   "verdict": "changed",
+   "evidence": "5 visual-only geoms, 33 meshes, 0 cameras, 0 lights (USD: 2 visual meshes, 1 camera)"
+  },
+  "rest_test": {
+   "verdict": "preserved",
+   "evidence": "5 s, arm joints frozen: NaN False; pipes sink max 0.19 mm (limit 1), drift max 0.87 mm (limit 2)"
+  }
+ },
+ "B": {
+  "loads": {
+   "verdict": "preserved",
+   "evidence": "compiles: 15 bodies, 13 joints, 34 geoms, 0 actuators, 0 equalities"
+  },
+  "identities": {
+   "verdict": "preserved",
+   "evidence": "15/15 rigid bodies found by name"
+  },
+  "names": {
+   "verdict": "preserved",
+   "evidence": "MJCF body names: full prim path"
+  },
+  "transforms": {
+   "verdict": "preserved",
+   "evidence": "body world poses at the default configuration: max 0.0007 mm, 0.0001\u00b0 over 15 bodies"
+  },
+  "static_geometry": {
+   "verdict": "preserved",
+   "evidence": "12/12 static colliders (table, bin panels, ground) present as box/plane; max size difference 0.000 mm, max position difference 0.0000 mm"
+  },
+  "item_geometry": {
+   "verdict": "preserved",
+   "evidence": "4/4 pipe cylinders present as cylinder; max size difference 0.000 mm, max position difference 0.0000 mm"
+  },
+  "robot_collision": {
+   "verdict": "changed",
+   "evidence": "13/13 robot collision meshes present (convexHull\u2192mesh: 11, boundingCube\u2192mesh: 2); `boundingCube` approximation ignored (full mesh hull used)"
+  },
+  "joint_count": {
+   "verdict": "preserved",
+   "evidence": "hinge 7/7, slide 2/2, free 4 (expected 4: one per loose pipe; the robot base must not be free)"
+  },
+  "joint_frames": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: axis direction max 0.0001\u00b0, hinge anchor max 0.0007 mm from the USD joint frame"
+  },
+  "joint_limits": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: max limit difference 8.78e-08 rad or m (tolerance 1e-3)"
+  },
+  "mass": {
+   "verdict": "preserved",
+   "evidence": "15/15 bodies: max mass difference 0.0002% (tolerance 0.1%)"
+  },
+  "inertia": {
+   "verdict": "preserved",
+   "evidence": "15 bodies with authored inertia: max principal-inertia difference 0.000325% (tolerance 1%); centre of mass max 0.0000 mm"
+  },
+  "friction": {
+   "verdict": "lost",
+   "evidence": "no material bound (PhysX default 0.5/0.5) \u2192 MJCF sliding [1.0]; Static: USD static 0.80 / dynamic 0.60 \u2192 MJCF sliding [1.0]; Item: USD static 0.70 / dynamic 0.55 \u2192 MJCF sliding [1.0] (MuJoCo default 1.0 everywhere). MuJoCo has one coefficient and takes the larger of a pair; PhysX averages static and dynamic separately"
+  },
+  "restitution": {
+   "verdict": "lost",
+   "evidence": "USD restitution 0.05 (items) and 0.02 (static); MuJoCo has no restitution coefficient, and no route maps it to solref"
+  },
+  "drives": {
+   "verdict": "lost",
+   "evidence": "0/8 drives; the model has 0 actuators, so the arm cannot hold a pose"
+  },
+  "mimic": {
+   "verdict": "lost",
+   "evidence": "0/1 PhysX mimic joints became joint equalities; model has 0 equalities"
+  },
+  "collision_filter": {
+   "verdict": "changed",
+   "evidence": "USD: `physxArticulation:enabledSelfCollisions` = False. MJCF: 1/10 neighbouring link pairs and 43/55 robot link pairs in total can collide"
+  },
+  "contact_settings": {
+   "verdict": "changed",
+   "evidence": "multiccd on; geom margin [np.float64(0.0)], gap [np.float64(0.0)]; USD `physxCollision:contactOffset` 0.001 (items), 0.02 (robot), restOffset 0 \u2014 no route reads them"
+  },
+  "scene": {
+   "verdict": "preserved",
+   "evidence": "gravity (np.float64(0.0), np.float64(0.0), np.float64(-9.81)), timestep 0.002 s (MuJoCo default; USD has no step), integrator euler"
+  },
+  "visuals": {
+   "verdict": "preserved",
+   "evidence": "5 visual-only geoms, 15 meshes, 1 cameras, 0 lights (USD: 2 visual meshes, 1 camera)"
+  },
+  "rest_test": {
+   "verdict": "preserved",
+   "evidence": "5 s, arm joints frozen: NaN False; pipes sink max 0.21 mm (limit 1), drift max 0.00 mm (limit 2)"
+  }
+ },
+ "C": {
+  "loads": {
+   "verdict": "preserved",
+   "evidence": "compiles: 15 bodies, 13 joints, 29 geoms, 8 actuators, 1 equalities"
+  },
+  "identities": {
+   "verdict": "preserved",
+   "evidence": "15/15 rigid bodies found by name"
+  },
+  "names": {
+   "verdict": "preserved",
+   "evidence": "MJCF body names: prim path with '/' replaced by '_'"
+  },
+  "transforms": {
+   "verdict": "preserved",
+   "evidence": "body world poses at the default configuration: max 0.0004 mm, 0.0002\u00b0 over 15 bodies"
+  },
+  "static_geometry": {
+   "verdict": "preserved",
+   "evidence": "12/12 static colliders (table, bin panels, ground) present as box/plane; max size difference 0.000 mm, max position difference 0.0000 mm"
+  },
+  "item_geometry": {
+   "verdict": "preserved",
+   "evidence": "4/4 pipe cylinders present as cylinder; max size difference 0.000 mm, max position difference 0.0000 mm"
+  },
+  "robot_collision": {
+   "verdict": "preserved",
+   "evidence": "13/13 robot collision meshes present (convexHull\u2192mesh: 11, boundingCube\u2192box: 2)"
+  },
+  "joint_count": {
+   "verdict": "preserved",
+   "evidence": "hinge 7/7, slide 2/2, free 4 (expected 4: one per loose pipe; the robot base must not be free)"
+  },
+  "joint_frames": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: axis direction max 0.0002\u00b0, hinge anchor max 0.0003 mm from the USD joint frame"
+  },
+  "joint_limits": {
+   "verdict": "preserved",
+   "evidence": "9/9 joints: max limit difference 8.78e-08 rad or m (tolerance 1e-3)"
+  },
+  "mass": {
+   "verdict": "preserved",
+   "evidence": "15/15 bodies: max mass difference 0.0002% (tolerance 0.1%)"
+  },
+  "inertia": {
+   "verdict": "preserved",
+   "evidence": "15 bodies with authored inertia: max principal-inertia difference 0.000325% (tolerance 1%); centre of mass max 0.0000 mm"
+  },
+  "friction": {
+   "verdict": "changed",
+   "evidence": "no material bound (PhysX default 0.5/0.5) \u2192 MJCF sliding [1.0]; Static: USD static 0.80 / dynamic 0.60 \u2192 MJCF sliding [0.6]; Item: USD static 0.70 / dynamic 0.55 \u2192 MJCF sliding [0.55]. MuJoCo has one coefficient and takes the larger of a pair; PhysX averages static and dynamic separately"
+  },
+  "restitution": {
+   "verdict": "lost",
+   "evidence": "USD restitution 0.05 (items) and 0.02 (static); MuJoCo has no restitution coefficient, and no route maps it to solref"
+  },
+  "drives": {
+   "verdict": "preserved",
+   "evidence": "8/8 USD drives became actuators; gains and force limits max relative difference 5.15e-07 after the degree\u2192radian conversion (arm: USD 400 N\u00b7m/deg \u2192 22918.3 N\u00b7m/rad)"
+  },
+  "mimic": {
+   "verdict": "preserved",
+   "evidence": "1/1 PhysX mimic joints became joint equalities (polycoef 0, 1)"
+  },
+  "collision_filter": {
+   "verdict": "changed",
+   "evidence": "USD: `physxArticulation:enabledSelfCollisions` = False. MJCF: 0/10 neighbouring link pairs and 42/55 robot link pairs in total can collide"
+  },
+  "contact_settings": {
+   "verdict": "changed",
+   "evidence": "multiccd off; geom margin [np.float64(0.0)], gap [np.float64(0.1)]; USD `physxCollision:contactOffset` 0.001 (items), 0.02 (robot), restOffset 0 \u2014 no route reads them"
+  },
+  "scene": {
+   "verdict": "preserved",
+   "evidence": "gravity (np.float64(0.0), np.float64(0.0), np.float64(-9.81)), timestep 0.002 s (MuJoCo default; USD has no step), integrator implicitfast"
+  },
+  "visuals": {
+   "verdict": "changed",
+   "evidence": "0 visual-only geoms, 10 meshes, 0 cameras, 0 lights (USD: 2 visual meshes, 1 camera)"
+  },
+  "rest_test": {
+   "verdict": "lost",
+   "evidence": "5 s, arm joints frozen: NaN False; pipes sink max 9.22 mm (limit 1), drift max 74.93 mm (limit 2)"
+  }
+ },
+ "totals": {
+  "A": {
+   "preserved": 5,
+   "changed": 6,
+   "lost": 10
+  },
+  "A-mesh": {
+   "preserved": 9,
+   "changed": 6,
+   "lost": 6
+  },
+  "B": {
+   "preserved": 14,
+   "changed": 3,
+   "lost": 4
+  },
+  "C": {
+   "preserved": 15,
+   "changed": 4,
+   "lost": 2
+  }
+ }
+}

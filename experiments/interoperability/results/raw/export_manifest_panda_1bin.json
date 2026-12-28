@@ -1,0 +1,185 @@
+{
+  "preset": "isaac_cylinders_smoke",
+  "seed": 42,
+  "robot_id": "panda",
+  "robot_asset": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Robots/FrankaRobotics/FrankaPanda/franka.usd",
+  "robot_asset_variants": {
+    "Gripper": "AlternateFinger",
+    "Mesh": "Performance"
+  },
+  "articulation_root_resolved": "/World/Panda",
+  "isaac_version": "6.0.1-rc.7+release.42383.32955d8d.gl",
+  "container_ids": [
+    "CNT-01"
+  ],
+  "container_inner_mm": [
+    300,
+    220,
+    150
+  ],
+  "physics": {
+    "physics_dt": 0.016666666666666666,
+    "item_static_friction": 0.7,
+    "item_dynamic_friction": 0.55,
+    "item_restitution": 0.05,
+    "default_density": 7850.0,
+    "table_static_friction": 0.8,
+    "table_dynamic_friction": 0.6,
+    "container_static_friction": 0.8,
+    "container_dynamic_friction": 0.6,
+    "container_restitution": 0.02,
+    "container_wall_thickness": 0.008,
+    "device": "cpu"
+  },
+  "motion": {
+    "pre_grasp_height": 0.12,
+    "lift_height": 0.25,
+    "container_clearance": 0.1,
+    "drop_height": 0.06,
+    "retreat_height": 0.2,
+    "goal_tolerance": 0.015,
+    "settle_timeout": 6.0,
+    "linear_velocity_threshold": 0.01,
+    "angular_velocity_threshold": 0.1,
+    "settle_stable_time": 0.35,
+    "grasp_yaw_offset_deg": 0.0,
+    "max_source_drift_m": 0.08
+  },
+  "item_contact_offset_m": 0.001,
+  "layout": {
+    "table_top_z_m": 0.4,
+    "table_size_m": [
+      1.2,
+      1.3,
+      0.4
+    ],
+    "table_centre_xy_m": [
+      0.22,
+      0.06
+    ],
+    "pick_row_x_m": 0.48,
+    "pick_row_y_start_m": -0.32,
+    "pick_row_y_pitch_m": 0.11,
+    "container_outer_xy_m": [
+      0.09,
+      0.32
+    ],
+    "container_pitch_x_m": 0.55,
+    "container_wall_thickness_m": 0.008,
+    "robot_max_reach_m": 0.78,
+    "robot_min_reach_m": 0.2,
+    "camera_position_m": [
+      1.55,
+      -1.15,
+      1.45
+    ],
+    "camera_rotation_deg": [
+      63.0,
+      0.0,
+      52.0
+    ],
+    "robot_id": "panda"
+  },
+  "stage": {
+    "meters_per_unit": 1.0,
+    "up_axis": "Z",
+    "timeline_played": false
+  },
+  "items": [
+    {
+      "item_id": "item-001",
+      "index": 0,
+      "length_mm": 150,
+      "outer_diameter_mm": 50,
+      "wall_thickness_mm": null,
+      "weight_kg": 0.681,
+      "material": "carbon_steel",
+      "geometry_source": "generated",
+      "world_position_m": [
+        0.48,
+        -0.32,
+        0.42500000000000004
+      ],
+      "world_orientation_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "item_id": "item-002",
+      "index": 1,
+      "length_mm": 150,
+      "outer_diameter_mm": 50,
+      "wall_thickness_mm": null,
+      "weight_kg": 0.977,
+      "material": "carbon_steel",
+      "geometry_source": "generated",
+      "world_position_m": [
+        0.48,
+        -0.21000000000000002,
+        0.42500000000000004
+      ],
+      "world_orientation_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "item_id": "item-003",
+      "index": 2,
+      "length_mm": 200,
+      "outer_diameter_mm": 40,
+      "wall_thickness_mm": null,
+      "weight_kg": 1.025,
+      "material": "stainless_316L",
+      "geometry_source": "generated",
+      "world_position_m": [
+        0.48,
+        -0.1,
+        0.42000000000000004
+      ],
+      "world_orientation_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "item_id": "item-004",
+      "index": 3,
+      "length_mm": 200,
+      "outer_diameter_mm": 50,
+      "wall_thickness_mm": null,
+      "weight_kg": 1.11,
+      "material": "carbon_steel",
+      "geometry_source": "generated",
+      "world_position_m": [
+        0.48,
+        0.010000000000000009,
+        0.42500000000000004
+      ],
+      "world_orientation_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ]
+    }
+  ],
+  "files": {
+    "workcell_isaac.usd": {
+      "sha256": "025f7dba4e539244be994a89cecb4d560269c1355e22fdeb02a602f2d92b6e14",
+      "bytes": 9829
+    },
+    "workcell_flat.usda": {
+      "sha256": "67bbfa9d0169fa248aedfea602e7c1ca5043470a5f72ea111c14b89573fced3f",
+      "bytes": 36457562
+    }
+  },
+  "export_wall_s": 8.2
+}

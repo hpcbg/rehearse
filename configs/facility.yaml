@@ -1,0 +1,86 @@
+# REHEARSE representative facility: a synthetic, generic industrial decommissioning test site.
+# It is not a model of any real plant. Units: metres. Z up. X runs east, Y north.
+# scripts/build_facility.py turns this file and the asset library into OpenUSD.
+name: REHEARSE representative facility
+seed: 2027
+density: 1.0            # scales how many components each recipe places
+
+# Building bands (Y): south rooms 0-18, south corridor 18-24, halls 24-54, north corridor 54-60, north rooms 60-84.
+# rect: [x0, y0, x1, y1]; height: clear height of the space; walls: which sides get a wall (s, n, w, e)
+areas:
+  # ---- south row: workshops, preparation, inspection, services
+  - {id: area_001, name: Mechanical workshop 1,        type: workshop,          rect: [0, 0, 12, 18],    height: 6,  walls: swe, door: n}
+  - {id: area_002, name: Mechanical workshop 2,        type: workshop,          rect: [12, 0, 24, 18],   height: 6,  walls: se,  door: n}
+  - {id: area_003, name: Cutting workshop,             type: cutting_workshop,  rect: [24, 0, 36, 18],   height: 6,  walls: se,  door: n}
+  - {id: area_004, name: Tool and fixture store,       type: shelving_store,    rect: [36, 0, 48, 18],   height: 6,  walls: se,  door: n}
+  - {id: area_005, name: Preparation area 1,           type: preparation,       rect: [48, 0, 60, 18],   height: 6,  walls: se,  door: n}
+  - {id: area_006, name: Inspection station 1,         type: inspection,        rect: [60, 0, 72, 18],   height: 6,  walls: se,  door: n}
+  - {id: area_007, name: Measurement station,          type: inspection,        rect: [72, 0, 84, 18],   height: 6,  walls: se,  door: n}
+  - {id: area_008, name: Control room,                 type: control_room,      rect: [84, 0, 96, 18],   height: 6,  walls: se,  door: n}
+  - {id: area_009, name: Electrical room,              type: electrical_room,   rect: [96, 0, 108, 18],  height: 6,  walls: se,  door: n}
+  - {id: area_010, name: Ventilation plant room,       type: plant_room,        rect: [108, 0, 120, 18], height: 6,  walls: se,  door: n}
+  - {id: area_011, name: Pump room,                    type: pump_room,         rect: [120, 0, 132, 18], height: 6,  walls: se,  door: n}
+  # ---- south corridor
+  - {id: area_012, name: South corridor west,          type: corridor,          rect: [0, 18, 44, 24],   height: 6,  walls: w}
+  - {id: area_013, name: South corridor centre,        type: corridor,          rect: [44, 18, 88, 24],  height: 6,  walls: ""}
+  - {id: area_014, name: South corridor east,          type: corridor,          rect: [88, 18, 132, 24], height: 6,  walls: e}
+  # ---- hall A: machinery and pipework to be dismantled
+  - {id: area_015, name: Hall A - vessel bay,          type: machinery,         rect: [0, 24, 12, 54],   height: 14, walls: snw, hall: A}
+  - {id: area_016, name: Hall A - heat exchanger bay,  type: machinery,         rect: [12, 24, 24, 54],  height: 14, walls: sn,  hall: A}
+  - {id: area_017, name: Hall A - pipe rack bay,       type: pipework,          rect: [24, 24, 36, 54],  height: 14, walls: sn,  hall: A}
+  - {id: area_018, name: Hall A - pump and valve bay,  type: pipework,          rect: [36, 24, 48, 54],  height: 14, walls: sn,  hall: A}
+  # ---- hall B: dismantling and robotic work
+  - {id: area_019, name: Hall B - dismantling bay 1,   type: dismantling,       rect: [48, 24, 60, 54],  height: 14, walls: snW, hall: B}
+  - {id: area_020, name: Hall B - dismantling bay 2,   type: dismantling,       rect: [60, 24, 72, 54],  height: 14, walls: sn,  hall: B}
+  - {id: area_021, name: Hall B - robotic cutting cells, type: robotic_cells,   rect: [72, 24, 84, 54],  height: 14, walls: sn,  hall: B}
+  # ---- hall C: sorting, packaging, staging
+  - {id: area_022, name: Hall C - component staging,   type: staging,           rect: [84, 24, 96, 54],  height: 14, walls: snW, hall: C}
+  - {id: area_023, name: Hall C - sorting area,        type: sorting,           rect: [96, 24, 108, 54], height: 14, walls: sn,  hall: C}
+  - {id: area_024, name: Hall C - WISEPACK packaging cells, type: wisepack_cells, rect: [108, 24, 120, 54], height: 14, walls: sn, hall: C}
+  - {id: area_025, name: Hall C - container filling and dispatch, type: container_handling, rect: [120, 24, 132, 54], height: 14, walls: sne, hall: C}
+  # ---- north corridor
+  - {id: area_026, name: North corridor west,          type: corridor,          rect: [0, 54, 44, 60],   height: 6,  walls: w}
+  - {id: area_027, name: North corridor centre,        type: corridor,          rect: [44, 54, 88, 60],  height: 6,  walls: ""}
+  - {id: area_028, name: North corridor east,          type: corridor,          rect: [88, 54, 132, 60], height: 6,  walls: e}
+  # ---- north row: stores, container storage, inspection, robotics
+  - {id: area_029, name: Component store 1,            type: shelving_store,    rect: [0, 60, 12, 84],   height: 8,  walls: nwe, door: s}
+  - {id: area_030, name: Component store 2,            type: shelving_store,    rect: [12, 60, 24, 84],  height: 8,  walls: ne,  door: s}
+  - {id: area_031, name: Long material store,          type: long_store,        rect: [24, 60, 36, 84],  height: 8,  walls: ne,  door: s}
+  - {id: area_032, name: Spare equipment store,        type: equipment_store,   rect: [36, 60, 48, 84],  height: 8,  walls: ne,  door: s}
+  - {id: area_033, name: Preparation area 2,           type: preparation,       rect: [48, 60, 60, 84],  height: 8,  walls: ne,  door: s}
+  - {id: area_034, name: Inspection station 2,         type: inspection,        rect: [60, 60, 72, 84],  height: 8,  walls: ne,  door: s}
+  - {id: area_035, name: Robot maintenance workshop,   type: robot_workshop,    rect: [72, 60, 84, 84],  height: 8,  walls: ne,  door: s}
+  - {id: area_036, name: Packaging material store,     type: shelving_store,    rect: [84, 60, 96, 84],  height: 8,  walls: ne,  door: s}
+  - {id: area_037, name: Container store 1,            type: container_storage, rect: [96, 60, 108, 84], height: 8,  walls: ne,  door: s}
+  - {id: area_038, name: Container store 2,            type: container_storage, rect: [108, 60, 120, 84], height: 8, walls: ne,  door: s}
+  - {id: area_039, name: Container buffer and dispatch, type: container_storage, rect: [120, 60, 132, 84], height: 8, walls: ne,  door: s}
+  # ---- elevated areas inside the halls
+  - {id: area_040, name: Hall A - pipe gallery,        type: mezzanine_pipes,   rect: [0, 48, 48, 54],   height: 5,  walls: "", level: 5.0, hall: A}
+  - {id: area_041, name: Hall A - vessel access platform, type: mezzanine,      rect: [0, 24, 24, 27],   height: 5,  walls: "", level: 5.0, hall: A}
+  - {id: area_042, name: Hall B - service platform,    type: mezzanine,         rect: [48, 51, 84, 54],  height: 5,  walls: "", level: 5.0, hall: B}
+  - {id: area_043, name: Hall C - observation platform, type: mezzanine,        rect: [84, 24, 132, 27], height: 5,  walls: "", level: 5.0, hall: C}
+  # ---- outdoor areas
+  - {id: area_044, name: Loading dock,                 type: loading_dock,      rect: [-26, 24, 0, 54],  height: 0,  walls: "", outdoor: true}
+  - {id: area_045, name: Truck lane,                   type: truck_lane,        rect: [-26, 0, 0, 24],   height: 0,  walls: "", outdoor: true}
+  - {id: area_046, name: Container yard,               type: container_yard,    rect: [-26, 54, 0, 84],  height: 0,  walls: "", outdoor: true}
+  - {id: area_047, name: Tank farm,                    type: tank_farm,         rect: [132, 24, 158, 54], height: 0, walls: "", outdoor: true}
+  - {id: area_048, name: Utilities yard,               type: utilities_yard,    rect: [132, 54, 158, 84], height: 0, walls: "", outdoor: true}
+  - {id: area_049, name: Material yard,                type: material_yard,     rect: [132, 0, 158, 24], height: 0,  walls: "", outdoor: true}
+  - {id: area_050, name: Dispatch yard,                type: container_yard,    rect: [-26, 84, 30, 100], height: 0, walls: "", outdoor: true}
+
+# The WISEPACK reference workcell (one container) is placed in this area by reference.
+workcells:
+  - {id: workcell_wisepack_01, area: area_024, scene: scenes/workcells/wisepack_cell.usda, position: [114.0, 33.0, 0.0], yaw: 90}
+
+# Area in which loose parts are given rigid bodies when physics is switched on for it (two-level fidelity).
+physics_active_area: area_022
+
+cameras:
+  facility_overview:  {eye: [-62, -62, 62],   target: [60, 40, 0],   focal: 26}
+  facility_isometric: {eye: [190, -62, 80],   target: [72, 40, 2],   focal: 30}
+  facility_floorplan: {eye: [66, 46, 260],    target: [66, 46, 0],   focal: 46, up: [0, 1, 0]}
+  industrial_hall:    {eye: [2.5, 28, 9.5],   target: [46, 40, 3],   focal: 16}
+  detailed_work_area: {eye: [50, 27, 5.0],    target: [61, 40, 1.2], focal: 18}
+  wisepack_integration: {eye: [116.6, 31.0, 1.9], target: [114.0, 33.1, 0.75], focal: 20}
+  component_staging:  {eye: [85.5, 26, 6.5],  target: [93, 41, 0.5], focal: 16}
+  container_area:     {eye: [97, 61.5, 6.5],  target: [110, 76, 1],  focal: 16}

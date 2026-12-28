@@ -1,0 +1,927 @@
+{
+ "rows": [
+  {
+   "parameter": "Object dimensions (table, bin parts, pipes)",
+   "isaac": "15 primitives",
+   "mujoco": "15 primitives",
+   "difference": "max 0.0000 mm",
+   "tolerance": "0.1 mm",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "parameter": "Positions and orientations, static objects",
+   "isaac": "11 objects",
+   "mujoco": "",
+   "difference": "max 0.0000 mm, 0.0000 deg",
+   "tolerance": "0.1 mm, 0.1 deg",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "parameter": "Positions and orientations, pipes at the start",
+   "isaac": "4 pipes",
+   "mujoco": "",
+   "difference": "max 0.0324 mm, 0.0774 deg",
+   "tolerance": "0.1 mm, 0.1 deg",
+   "result": "pass",
+   "note": "Isaac Sim pose is read a few frames after play; the pipes have already settled by this much"
+  },
+  {
+   "parameter": "Robot joint count, by type",
+   "isaac": "7 revolute, 2 prismatic",
+   "mujoco": "7 revolute, 2 prismatic",
+   "difference": "0",
+   "tolerance": "exact",
+   "result": "pass",
+   "note": "MuJoCo also has 4 free joints, one per pipe; Isaac Sim's pipes are free rigid bodies without a joint"
+  },
+  {
+   "parameter": "Joint limits",
+   "isaac": "9 joints",
+   "mujoco": "",
+   "difference": "max 5.72e-08 rad, 8.94e-07 mm",
+   "tolerance": "0.001 rad or 0.1 mm",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "parameter": "Component masses",
+   "isaac": "15 bodies, total 21.793 kg",
+   "mujoco": "total 21.793 kg",
+   "difference": "max 0.0002%",
+   "tolerance": "0.1%",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "parameter": "Inertia (principal values)",
+   "isaac": "15 bodies",
+   "mujoco": "",
+   "difference": "max 0.000% (panda_link5)",
+   "tolerance": "1%",
+   "result": "pass",
+   "note": "Both simulators use the values in the USD. For the robot these are about 1e-6 kg m^2 per link (NVIDIA's asset), which is not physical; MuJoCo adds joint armature 0.1 kg m^2 to stay stable (correction 8), PhysX does not need it"
+  },
+  {
+   "parameter": "Joint armature",
+   "isaac": "0",
+   "mujoco": "0.1 kg m^2",
+   "difference": "0.1",
+   "tolerance": "explained",
+   "result": "explained",
+   "note": "correction 8, assumed value; not in the USD"
+  },
+  {
+   "parameter": "Collision geometry (type and count)",
+   "isaac": "29: 11 cube, 4 cylinder, 2 mesh (boundingCube), 11 mesh (convexHull), 1 plane",
+   "mujoco": "29: 13 box, 4 cylinder, 11 mesh, 1 plane",
+   "difference": "0 missing",
+   "tolerance": "exact, or explained",
+   "result": "pass",
+   "note": "Counts agree, one MuJoCo geom per USD collider. PhysX collides each robot mesh as the convex hull that the USD asks for; MuJoCo also collides the convex hull of a mesh. The 2 finger colliders marked boundingCube are ['box'] in MuJoCo (Newton honours the approximation). Cube -> box, Cylinder -> cylinder"
+  },
+  {
+   "parameter": "Drive stiffness and damping",
+   "isaac": "arm 22918.3 N m/rad, 4583.7 N m s/rad; finger 400 N/m, 80 N s/m",
+   "mujoco": "arm 22918.3, 4583.7; finger 400, 80",
+   "difference": "max 0.0001% stiffness, 0.0001% damping",
+   "tolerance": "explained",
+   "result": "explained",
+   "note": "Converted by Newton from the USD drives (per degree -> per radian). The second finger has no drive in either simulator: it follows the first through the mimic joint (Isaac Sim) or a joint equality (MuJoCo)"
+  },
+  {
+   "parameter": "Drive force limits",
+   "isaac": "[7.199999809265137, 12.0, 87.0] N m or N",
+   "mujoco": "[7.2, 12.0, 87.0]",
+   "difference": "max 1.90735e-07",
+   "tolerance": "explained",
+   "result": "explained",
+   "note": "identical; MuJoCo: actuatorfrcrange on the joint"
+  },
+  {
+   "parameter": "Joint speed limits",
+   "isaac": "[0.2, 2.175, 2.61] rad/s or m/s",
+   "mujoco": "no MJCF equivalent",
+   "difference": "-",
+   "tolerance": "explained",
+   "result": "explained",
+   "note": "PhysX clamps joint speed. In MuJoCo the adapter limits how far the target may lead the joint (correction 9); measured peak speed is up to 1.7 times the limit for a moment"
+  },
+  {
+   "parameter": "Friction coefficients",
+   "isaac": "pipes 0.70 static / 0.55 dynamic; table and bins 0.80 / 0.60; robot: no material (PhysX default 0.5 assumed); ground: none",
+   "mujoco": "pipes 0.55; table and bins 0.60; robot 0.5 (correction 4); one coefficient per geom",
+   "difference": "-",
+   "tolerance": "explained",
+   "result": "explained",
+   "note": "MuJoCo has no static coefficient: the dynamic value is used. A contact pair uses the LARGER value in MuJoCo and the AVERAGE in PhysX: pipe on table 0.60 against 0.575 sliding (0.75 static). MuJoCo pipes also carry a fitted rolling friction of 0.0004 m (correction 10)"
+  },
+  {
+   "parameter": "Self-collision of the robot",
+   "isaac": "False",
+   "mujoco": "all robot link pairs excluded",
+   "difference": "-",
+   "tolerance": "explained",
+   "result": "explained",
+   "note": "correction 3"
+  },
+  {
+   "parameter": "Body sleeping",
+   "isaac": "on, threshold 5.0e-05 (pipes)",
+   "mujoco": "off",
+   "difference": "-",
+   "tolerance": "explained",
+   "result": "explained",
+   "note": "PhysX freezes slow bodies; MuJoCo's pipes stop by friction only"
+  },
+  {
+   "parameter": "End-effector pose, home and 20 random joint poses",
+   "isaac": "21 poses",
+   "mujoco": "",
+   "difference": "max 0.0008 mm, 0.0548 deg; home 0.0005 mm",
+   "tolerance": "0.5 mm, 0.1 deg",
+   "result": "pass",
+   "note": "Joint positions are read back from Isaac Sim after one physics step and the same values are set in MuJoCo"
+  }
+ ],
+ "detail": {
+  "dimensions": [
+   {
+    "object": "/World/Table",
+    "isaac_m": [
+     1.2,
+     1.3,
+     0.4
+    ],
+    "mujoco_m": [
+     1.2,
+     1.3,
+     0.4
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_01/Floor",
+    "isaac_m": [
+     0.316,
+     0.236,
+     0.008
+    ],
+    "mujoco_m": [
+     0.316,
+     0.236,
+     0.008
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_01/WallXMin",
+    "isaac_m": [
+     0.008,
+     0.236,
+     0.15
+    ],
+    "mujoco_m": [
+     0.008,
+     0.236,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_01/WallXMax",
+    "isaac_m": [
+     0.008,
+     0.236,
+     0.15
+    ],
+    "mujoco_m": [
+     0.008,
+     0.236,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_01/WallYMin",
+    "isaac_m": [
+     0.3,
+     0.008,
+     0.15
+    ],
+    "mujoco_m": [
+     0.3,
+     0.008,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_01/WallYMax",
+    "isaac_m": [
+     0.3,
+     0.008,
+     0.15
+    ],
+    "mujoco_m": [
+     0.3,
+     0.008,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_02/Floor",
+    "isaac_m": [
+     0.316,
+     0.236,
+     0.008
+    ],
+    "mujoco_m": [
+     0.316,
+     0.236,
+     0.008
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_02/WallXMin",
+    "isaac_m": [
+     0.008,
+     0.236,
+     0.15
+    ],
+    "mujoco_m": [
+     0.008,
+     0.236,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_02/WallXMax",
+    "isaac_m": [
+     0.008,
+     0.236,
+     0.15
+    ],
+    "mujoco_m": [
+     0.008,
+     0.236,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_02/WallYMin",
+    "isaac_m": [
+     0.3,
+     0.008,
+     0.15
+    ],
+    "mujoco_m": [
+     0.3,
+     0.008,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Containers/CNT_02/WallYMax",
+    "isaac_m": [
+     0.3,
+     0.008,
+     0.15
+    ],
+    "mujoco_m": [
+     0.3,
+     0.008,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Items/item_001",
+    "isaac_m": [
+     0.05,
+     0.15
+    ],
+    "mujoco_m": [
+     0.05,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Items/item_002",
+    "isaac_m": [
+     0.05000000000000002,
+     0.15000000000000002
+    ],
+    "mujoco_m": [
+     0.05,
+     0.15
+    ]
+   },
+   {
+    "object": "/World/Items/item_003",
+    "isaac_m": [
+     0.04,
+     0.2
+    ],
+    "mujoco_m": [
+     0.04,
+     0.2
+    ]
+   },
+   {
+    "object": "/World/Items/item_004",
+    "isaac_m": [
+     0.049999999999999996,
+     0.19999999999999998
+    ],
+    "mujoco_m": [
+     0.05,
+     0.2
+    ]
+   }
+  ],
+  "joint_limits": [
+   {
+    "joint": "panda_joint1",
+    "isaac": [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    "mujoco": [
+     -2.8973,
+     2.8973
+    ],
+    "difference": 4.959106458812812e-09
+   },
+   {
+    "joint": "panda_joint2",
+    "isaac": [
+     -1.7627999782562256,
+     1.7627999782562256
+    ],
+    "mujoco": [
+     -1.7628,
+     1.7628
+    ],
+    "difference": 2.1743774336613342e-08
+   },
+   {
+    "joint": "panda_joint3",
+    "isaac": [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    "mujoco": [
+     -2.8973,
+     2.8973
+    ],
+    "difference": 4.959106458812812e-09
+   },
+   {
+    "joint": "panda_joint4",
+    "isaac": [
+     -3.0717999935150146,
+     -0.0697999969124794
+    ],
+    "mujoco": [
+     -3.0718,
+     -0.0698
+    ],
+    "difference": 6.484985437538171e-09
+   },
+   {
+    "joint": "panda_joint5",
+    "isaac": [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    "mujoco": [
+     -2.8973,
+     2.8973
+    ],
+    "difference": 4.959106458812812e-09
+   },
+   {
+    "joint": "panda_joint6",
+    "isaac": [
+     -0.017500000074505806,
+     3.752500057220459
+    ],
+    "mujoco": [
+     -0.0175,
+     3.7525
+    ],
+    "difference": 5.7220459037665705e-08
+   },
+   {
+    "joint": "panda_joint7",
+    "isaac": [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    "mujoco": [
+     -2.8973,
+     2.8973
+    ],
+    "difference": 4.959106458812812e-09
+   },
+   {
+    "joint": "panda_finger_joint1",
+    "isaac": [
+     0.0,
+     0.03999999910593033
+    ],
+    "mujoco": [
+     0.0,
+     0.04
+    ],
+    "difference": 8.940696724635266e-10
+   },
+   {
+    "joint": "panda_finger_joint2",
+    "isaac": [
+     0.0,
+     0.03999999910593033
+    ],
+    "mujoco": [
+     0.0,
+     0.04
+    ],
+    "difference": 8.940696724635266e-10
+   }
+  ],
+  "masses": [
+   {
+    "body": "panda_link0",
+    "isaac_kg": 2.8142027854919434,
+    "mujoco_kg": 2.8142,
+    "mass_diff_percent": 9.897978772832582e-05,
+    "isaac_inertia": [
+     1.298869733545871e-06,
+     1.6535527720407117e-06,
+     2.033116288657766e-06
+    ],
+    "mujoco_inertia": [
+     1.29887e-06,
+     1.65355e-06,
+     2.03312e-06
+    ],
+    "inertia_diff_percent": 0.0001825445133199996
+   },
+   {
+    "body": "panda_link1",
+    "isaac_kg": 2.359999656677246,
+    "mujoco_kg": 2.36,
+    "mass_diff_percent": 1.4547576429112079e-05,
+    "isaac_inertia": [
+     9.068119197763735e-07,
+     1.4378986179508502e-06,
+     1.868638946689316e-06
+    ],
+    "mujoco_inertia": [
+     9.06812e-07,
+     1.4379e-06,
+     1.86864e-06
+    ],
+    "inertia_diff_percent": 9.611589667109874e-05
+   },
+   {
+    "body": "panda_link2",
+    "isaac_kg": 2.379518747329712,
+    "mujoco_kg": 2.37952,
+    "mass_diff_percent": 5.2643850331044676e-05,
+    "isaac_inertia": [
+     9.142911494564032e-07,
+     1.469753669880447e-06,
+     1.90388720966439e-06
+    ],
+    "mujoco_inertia": [
+     9.14291e-07,
+     1.46975e-06,
+     1.90389e-06
+    ],
+    "inertia_diff_percent": 0.0002496935726166696
+   },
+   {
+    "body": "panda_link3",
+    "isaac_kg": 2.6498823165893555,
+    "mujoco_kg": 2.64988,
+    "mass_diff_percent": 8.742234856818846e-05,
+    "isaac_inertia": [
+     1.2930017874168698e-06,
+     1.4273459782998543e-06,
+     1.5024210142655647e-06
+    ],
+    "mujoco_inertia": [
+     1.293e-06,
+     1.42735e-06,
+     1.50242e-06
+    ],
+    "inertia_diff_percent": 0.00028176070881194445
+   },
+   {
+    "body": "panda_link4",
+    "isaac_kg": 2.6948018074035645,
+    "mujoco_kg": 2.6948,
+    "mass_diff_percent": 6.706999971669158e-05,
+    "isaac_inertia": [
+     1.3387460739977541e-06,
+     1.4514325812342577e-06,
+     1.55175541749486e-06
+    ],
+    "mujoco_inertia": [
+     1.33875e-06,
+     1.45143e-06,
+     1.55176e-06
+    ],
+    "inertia_diff_percent": 0.000295311045052354
+   },
+   {
+    "body": "panda_link5",
+    "isaac_kg": 2.9812819957733154,
+    "mujoco_kg": 2.98128,
+    "mass_diff_percent": 6.694345983805269e-05,
+    "isaac_inertia": [
+     1.1502337429192266e-06,
+     2.706604618651909e-06,
+     3.255657020417857e-06
+    ],
+    "mujoco_inertia": [
+     1.15023e-06,
+     2.7066e-06,
+     3.25566e-06
+    ],
+    "inertia_diff_percent": 0.00032540509698023484
+   },
+   {
+    "body": "panda_link6",
+    "isaac_kg": 1.1285806894302368,
+    "mujoco_kg": 1.12858,
+    "mass_diff_percent": 6.108825388886304e-05,
+    "isaac_inertia": [
+     2.6052563839584764e-07,
+     3.9897227566143556e-07,
+     4.7048590090525977e-07
+    ],
+    "mujoco_inertia": [
+     2.60526e-07,
+     3.98972e-07,
+     4.70486e-07
+    ],
+    "inertia_diff_percent": 0.0001387979143255091
+   },
+   {
+    "body": "panda_link7",
+    "isaac_kg": 0.40529125928878784,
+    "mujoco_kg": 0.405291,
+    "mass_diff_percent": 6.397591408323029e-05,
+    "isaac_inertia": [
+     6.316591338872968e-08,
+     6.319638856666643e-08,
+     1.060772021332923e-07
+    ],
+    "mujoco_inertia": [
+     6.31659e-08,
+     6.31964e-08,
+     1.06077e-07
+    ],
+    "inertia_diff_percent": 0.00019055300124246367
+   },
+   {
+    "body": "panda_hand",
+    "isaac_kg": 0.5583304762840271,
+    "mujoco_kg": 0.55833,
+    "mass_diff_percent": 8.530503838453452e-05,
+    "isaac_inertia": [
+     5.782785450492156e-08,
+     2.131029361862602e-07,
+     2.3394447623559245e-07
+    ],
+    "mujoco_inertia": [
+     5.78279e-08,
+     2.13103e-07,
+     2.33944e-07
+    ],
+    "inertia_diff_percent": 0.00020356778673136572
+   },
+   {
+    "body": "panda_leftfinger",
+    "isaac_kg": 0.0140552232041955,
+    "mujoco_kg": 0.0140552,
+    "mass_diff_percent": 0.00016509304165416278,
+    "isaac_inertia": [
+     1.3347495331217374e-10,
+     3.9026365472594193e-10,
+     4.204130377161164e-10
+    ],
+    "mujoco_inertia": [
+     1.33475e-10,
+     3.90264e-10,
+     4.20413e-10
+    ],
+    "inertia_diff_percent": 8.847199934536427e-05
+   },
+   {
+    "body": "panda_rightfinger",
+    "isaac_kg": 0.0140552232041955,
+    "mujoco_kg": 0.0140552,
+    "mass_diff_percent": 0.00016509304165416278,
+    "isaac_inertia": [
+     1.3347495331217374e-10,
+     3.9026365472594193e-10,
+     4.204130377161164e-10
+    ],
+    "mujoco_inertia": [
+     1.33475e-10,
+     3.90264e-10,
+     4.20413e-10
+    ],
+    "inertia_diff_percent": 8.847199934536427e-05
+   },
+   {
+    "body": "item-001",
+    "isaac_kg": 0.6809999942779541,
+    "mujoco_kg": 0.681,
+    "mass_diff_percent": 8.402417028273873e-07,
+    "isaac_inertia": [
+     0.00021281249064486474,
+     0.0013832811964675784,
+     0.001383281429298222
+    ],
+    "mujoco_inertia": [
+     0.000212813,
+     0.00138328,
+     0.00138328
+    ],
+    "inertia_diff_percent": 0.00023934456747767442
+   },
+   {
+    "body": "item-002",
+    "isaac_kg": 0.9769999980926514,
+    "mujoco_kg": 0.977,
+    "mass_diff_percent": 1.9522503747267332e-07,
+    "isaac_inertia": [
+     0.0003053124528378248,
+     0.0019845308270305395,
+     0.001984531292691827
+    ],
+    "mujoco_inertia": [
+     0.000305313,
+     0.00198453,
+     0.00198453
+    ],
+    "inertia_diff_percent": 0.00017921384145151177
+   },
+   {
+    "body": "item-003",
+    "isaac_kg": 1.024999976158142,
+    "mujoco_kg": 1.025,
+    "mass_diff_percent": 2.3260349635032546e-06,
+    "isaac_inertia": [
+     0.00020499996026046574,
+     0.0035191664937883615,
+     0.003519166726619005
+    ],
+    "mujoco_inertia": [
+     0.000205,
+     0.00351917,
+     0.00351917
+    ],
+    "inertia_diff_percent": 9.963187716437254e-05
+   },
+   {
+    "body": "item-004",
+    "isaac_kg": 1.1100000143051147,
+    "mujoco_kg": 1.11,
+    "mass_diff_percent": 1.2887490508141525e-06,
+    "isaac_inertia": [
+     0.00034687493462115526,
+     0.0038734376430511475,
+     0.0038734381087124348
+    ],
+    "mujoco_inertia": [
+     0.000346875,
+     0.00387344,
+     0.00387344
+    ],
+    "inertia_diff_percent": 6.084902016937986e-05
+   }
+  ],
+  "drives": [
+   {
+    "joint": "panda_joint1",
+    "isaac_kp": 22918.3125,
+    "isaac_kd": 4583.66259765625,
+    "isaac_max_force": 87.0,
+    "isaac_max_velocity": 2.174999952316284,
+    "mujoco_kp": 22918.3,
+    "mujoco_kd": 4583.66,
+    "mujoco_max_force": 87.0,
+    "mujoco_max_velocity": 2.1749999338421877
+   },
+   {
+    "joint": "panda_joint2",
+    "isaac_kp": 22918.3125,
+    "isaac_kd": 4583.66259765625,
+    "isaac_max_force": 87.0,
+    "isaac_max_velocity": 2.174999952316284,
+    "mujoco_kp": 22918.3,
+    "mujoco_kd": 4583.66,
+    "mujoco_max_force": 87.0,
+    "mujoco_max_velocity": 2.1749999338421877
+   },
+   {
+    "joint": "panda_joint3",
+    "isaac_kp": 22918.3125,
+    "isaac_kd": 4583.66259765625,
+    "isaac_max_force": 87.0,
+    "isaac_max_velocity": 2.174999952316284,
+    "mujoco_kp": 22918.3,
+    "mujoco_kd": 4583.66,
+    "mujoco_max_force": 87.0,
+    "mujoco_max_velocity": 2.1749999338421877
+   },
+   {
+    "joint": "panda_joint4",
+    "isaac_kp": 22918.3125,
+    "isaac_kd": 4583.66259765625,
+    "isaac_max_force": 87.0,
+    "isaac_max_velocity": 2.174999952316284,
+    "mujoco_kp": 22918.3,
+    "mujoco_kd": 4583.66,
+    "mujoco_max_force": 87.0,
+    "mujoco_max_velocity": 2.1749999338421877
+   },
+   {
+    "joint": "panda_joint5",
+    "isaac_kp": 22918.3125,
+    "isaac_kd": 4583.66259765625,
+    "isaac_max_force": 12.0,
+    "isaac_max_velocity": 2.6100003719329834,
+    "mujoco_kp": 22918.3,
+    "mujoco_kd": 4583.66,
+    "mujoco_max_force": 12.0,
+    "mujoco_max_velocity": 2.6100003999796213
+   },
+   {
+    "joint": "panda_joint6",
+    "isaac_kp": 22918.3125,
+    "isaac_kd": 4583.66259765625,
+    "isaac_max_force": 12.0,
+    "isaac_max_velocity": 2.6100003719329834,
+    "mujoco_kp": 22918.3,
+    "mujoco_kd": 4583.66,
+    "mujoco_max_force": 12.0,
+    "mujoco_max_velocity": 2.6100003999796213
+   },
+   {
+    "joint": "panda_joint7",
+    "isaac_kp": 22918.3125,
+    "isaac_kd": 4583.66259765625,
+    "isaac_max_force": 12.0,
+    "isaac_max_velocity": 2.6100003719329834,
+    "mujoco_kp": 22918.3,
+    "mujoco_kd": 4583.66,
+    "mujoco_max_force": 12.0,
+    "mujoco_max_velocity": 2.6100003999796213
+   },
+   {
+    "joint": "panda_finger_joint1",
+    "isaac_kp": 400.0,
+    "isaac_kd": 80.0,
+    "isaac_max_force": 7.199999809265137,
+    "isaac_max_velocity": 0.20000000298023224,
+    "mujoco_kp": 400.0,
+    "mujoco_kd": 80.0,
+    "mujoco_max_force": 7.2,
+    "mujoco_max_velocity": 0.20000000298023224
+   },
+   {
+    "joint": "panda_finger_joint2",
+    "isaac_kp": 0.0,
+    "isaac_kd": 0.0,
+    "isaac_max_force": 0.0,
+    "isaac_max_velocity": 10.0,
+    "mujoco_kp": null,
+    "mujoco_kd": null,
+    "mujoco_max_force": 1000000.0,
+    "mujoco_max_velocity": 10.0
+   }
+  ],
+  "friction": {
+   "table, bins, ground": [
+    "((0.8, 0.6), 0.6, 0.0001, 3)",
+    "(None, 0.5, 0.0001, 3)"
+   ],
+   "pipes": [
+    "((0.7, 0.55), 0.55, 0.0004, 6)"
+   ],
+   "robot": [
+    "(None, 0.5, 0.0001, 3)"
+   ]
+  },
+  "fk": [
+   {
+    "pose": "home",
+    "position_difference_mm": 0.0005153494681754664,
+    "orientation_difference_deg": 0.04748319295557947
+   },
+   {
+    "pose": "random 1",
+    "position_difference_mm": 0.00010338526055856833,
+    "orientation_difference_deg": 0.0019945519244848717
+   },
+   {
+    "pose": "random 2",
+    "position_difference_mm": 0.0007510970059353902,
+    "orientation_difference_deg": 0.0068106852528743355
+   },
+   {
+    "pose": "random 3",
+    "position_difference_mm": 0.00030410056707937366,
+    "orientation_difference_deg": 0.0
+   },
+   {
+    "pose": "random 4",
+    "position_difference_mm": 0.00041495974373694097,
+    "orientation_difference_deg": 0.03968568518552832
+   },
+   {
+    "pose": "random 5",
+    "position_difference_mm": 0.00048152376096596416,
+    "orientation_difference_deg": 0.0361401071307676
+   },
+   {
+    "pose": "random 6",
+    "position_difference_mm": 0.00035310224600758203,
+    "orientation_difference_deg": 0.03392676367710608
+   },
+   {
+    "pose": "random 7",
+    "position_difference_mm": 0.0006019837368051393,
+    "orientation_difference_deg": 0.031203234261768714
+   },
+   {
+    "pose": "random 8",
+    "position_difference_mm": 0.0005495480752944349,
+    "orientation_difference_deg": 0.03237961200269167
+   },
+   {
+    "pose": "random 9",
+    "position_difference_mm": 0.0002820994398696414,
+    "orientation_difference_deg": 0.03440556133098394
+   },
+   {
+    "pose": "random 10",
+    "position_difference_mm": 0.000545740800622642,
+    "orientation_difference_deg": 0.014673291207225554
+   },
+   {
+    "pose": "random 11",
+    "position_difference_mm": 0.0005316482006839291,
+    "orientation_difference_deg": 0.0
+   },
+   {
+    "pose": "random 12",
+    "position_difference_mm": 0.00014842214576968202,
+    "orientation_difference_deg": 0.02595149688555803
+   },
+   {
+    "pose": "random 13",
+    "position_difference_mm": 0.0005240640368843694,
+    "orientation_difference_deg": 0.05475974737945307
+   },
+   {
+    "pose": "random 14",
+    "position_difference_mm": 0.0003816931106969743,
+    "orientation_difference_deg": 0.04944177656221163
+   },
+   {
+    "pose": "random 15",
+    "position_difference_mm": 0.00034681446507825507,
+    "orientation_difference_deg": 0.047258788813725694
+   },
+   {
+    "pose": "random 16",
+    "position_difference_mm": 0.00020449569977258058,
+    "orientation_difference_deg": 0.027637567892969304
+   },
+   {
+    "pose": "random 17",
+    "position_difference_mm": 0.00037988348957419105,
+    "orientation_difference_deg": 0.019506956618710766
+   },
+   {
+    "pose": "random 18",
+    "position_difference_mm": 0.0004292039149568032,
+    "orientation_difference_deg": 0.05312591196174459
+   },
+   {
+    "pose": "random 19",
+    "position_difference_mm": 0.00014329817961079044,
+    "orientation_difference_deg": 0.012822390466957075
+   },
+   {
+    "pose": "random 20",
+    "position_difference_mm": 0.0004959321750044745,
+    "orientation_difference_deg": 0.03871408038552058
+   }
+  ]
+ },
+ "mujoco": "4.2.0"
+}

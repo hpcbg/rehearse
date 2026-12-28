@@ -1,0 +1,124 @@
+{
+ "source": "local_assets/panda_1bin/workcell_flat.usda",
+ "output": "models/panda_1bin/cell_only_neutral.usda",
+ "options": {
+  "src": "local_assets/panda_1bin/workcell_flat.usda",
+  "dst": "models/panda_1bin/cell_only_neutral.usda",
+  "articulation_root": "base-link",
+  "world_joint": "body1",
+  "primitives_as_meshes": false,
+  "no_robot": true,
+  "robot_root": "",
+  "keep_visual_materials": false
+ },
+ "changes": [
+  {
+   "change": 1,
+   "what": "removed Kit render settings and editor cameras",
+   "detail": [
+    "/Render",
+    "/OmniverseKit_Persp",
+    "/OmniverseKit_Front",
+    "/OmniverseKit_Top",
+    "/OmniverseKit_Right",
+    "customLayerData"
+   ]
+  },
+  {
+   "change": 2,
+   "what": "removed debug frame markers",
+   "detail": "/World/FrameMarkers (13 prims)"
+  },
+  {
+   "change": 3.1,
+   "what": "typed the untyped grouping prims under /World",
+   "detail": [
+    "/World/PhysicsMaterials -> Scope",
+    "/World/Containers -> Xform",
+    "/World/Items -> Xform"
+   ]
+  },
+  {
+   "change": 3,
+   "what": "typed /World as Xform and set it as defaultPrim",
+   "detail": "the export leaves /World untyped and no defaultPrim"
+  },
+  {
+   "change": 4,
+   "what": "added /World/PhysicsScene",
+   "detail": "gravity (0,0,-1) x 9.81 m/s^2; Isaac Sim creates its scene only at play"
+  },
+  {
+   "change": 5,
+   "what": "removed the ground plane's visual quad",
+   "detail": "zero-volume Mesh; MuJoCo's loader rejects it ('mesh volume is too small'); the collision Plane stays"
+  },
+  {
+   "change": 6,
+   "what": "made instanceable prims plain and inlined their prototypes",
+   "detail": "11 instances, 11 prototype prims removed"
+  },
+  {
+   "change": 6.1,
+   "what": "variant sets left after flattening",
+   "detail": "none"
+  },
+  {
+   "change": 7,
+   "what": "removed the robot subtree",
+   "detail": "/World/Panda"
+  },
+  {
+   "change": 7.3,
+   "what": "dropped xformOpOrder entries without an attribute",
+   "detail": []
+  },
+  {
+   "change": 8,
+   "what": "authored centre of mass and inertia of the solid-cylinder items",
+   "detail": [
+    {
+     "prim": "/World/Items/item_001",
+     "mass": 0.6809999942779541,
+     "diagonalInertia": [
+      0.0013832812383770942,
+      0.0013832812383770942,
+      0.0002128124982118607
+     ]
+    },
+    {
+     "prim": "/World/Items/item_002",
+     "mass": 0.9769999980926514,
+     "diagonalInertia": [
+      0.0019845312461256983,
+      0.0019845312461256983,
+      0.0003053124994039536
+     ]
+    },
+    {
+     "prim": "/World/Items/item_003",
+     "mass": 1.024999976158142,
+     "diagonalInertia": [
+      0.0035191665848096215,
+      0.0035191665848096215,
+      0.00020499999523162843
+     ]
+    },
+    {
+     "prim": "/World/Items/item_004",
+     "mass": 1.1100000143051147,
+     "diagonalInertia": [
+      0.0038734375499188908,
+      0.0038734375499188908,
+      0.00034687500447034837
+     ]
+    }
+   ]
+  },
+  {
+   "change": 9,
+   "what": "removed MDL visual materials",
+   "detail": "5 Material prims; physics materials and displayColor are kept"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "Workcell"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Workcell" (
+    kind = "assembly"
+)
+{
+    custom int rehearse:containers = 1
+    custom string rehearse:id = "workcell_wisepack"
+    custom string rehearse:robotAsset = "Franka Panda from the Isaac Sim asset library, Apache 2.0, payload"
+    custom string rehearse:source = "experiments/interoperability (Phase 0, one-container reference cell)"
+    custom string rehearse:workcellType = "wisepack_packaging_cell"
+
+    def Xform "Cell" (
+        prepend references = @../../experiments/interoperability/models/panda_1bin/cell_only_neutral.usda@
+    )
+    {
+        over "GroundPlane" (
+            active = false
+        )
+        {
+        }
+
+        over "DomeLight" (
+            active = false
+        )
+        {
+        }
+
+        over "KeyLight" (
+            active = false
+        )
+        {
+        }
+
+        over "DemoCamera" (
+            active = false
+        )
+        {
+        }
+
+        over "PhysicsScene" (
+            active = false
+        )
+        {
+        }
+    }
+
+    def Xform "Robot" (
+        prepend payload = @../../experiments/interoperability/local_assets/panda_1bin/workcell_flat.usda@</World/Panda>
+    )
+    {
+    }
+}
+

@@ -1,0 +1,62 @@
+{
+ "variant": "weld grip, WISEPACK PlacementSequence and differential IK in MuJoCo",
+ "pipes_per_run": 4,
+ "runs": 20,
+ "overrides": {},
+ "grip_dwell_frames": 0,
+ "timestep_s": 0.004166666666666667,
+ "success_pipes": 74,
+ "attempted_pipes": 80,
+ "success_rate": 0.925,
+ "runs_all_pipes_ok": 17,
+ "wisepack_ok_pipes": 74,
+ "settled_pipes": 74,
+ "nominal_run_success": "4/4",
+ "position_error_mm": {
+  "median": 37.48906889789895,
+  "p10": 9.965260724265983,
+  "p90": 133.53363846629088,
+  "min": 4.018983885479165,
+  "max": 384.84213243163936
+ },
+ "axis_error_deg": {
+  "median": 3.625426485201824,
+  "p10": 0.14742533647770187,
+  "p90": 23.99485662889995,
+  "max": 89.99780542686938
+ },
+ "sim_s_per_pick": {
+  "median": 11.566666666666666,
+  "min": 7.116666666666666,
+  "max": 40.55
+ },
+ "cpu_s_per_pick": {
+  "median": 0.10578791050000003
+ },
+ "grasp_normal_force_N_at_lift": {
+  "median": 0.0
+ },
+ "failure_reasons": [
+  "PRE_GRASP: could not reach the pre-grasp pose within 900 frames: goal [0.482, 0.006, 0.545",
+  "PRE_GRASP: could not reach the pre-grasp pose within 900 frames: goal [0.483, -0.081, 0.54",
+  "PRE_GRASP: could not reach the pre-grasp pose within 900 frames: goal [0.483, -0.128, 0.54",
+  "PRE_PLACE: could not reach the pre-place pose above the container",
+  "centre (447, -74) mm is outside the 300x220 mm footprint (+/-30 mm tolerance)"
+ ],
+ "reproducibility": {
+  "seed": 7,
+  "repeats": 5,
+  "max_final_position_spread_mm": 0.0,
+  "bitwise_identical": true
+ },
+ "success_by_item": {
+  "item-001": "17/20",
+  "item-002": "19/20",
+  "item-003": "19/20",
+  "item-004": "19/20"
+ },
+ "dropped_pipes": 0,
+ "nan_runs": 0,
+ "wall_s_total": 2.1191956996917725
+}
+wrote <repo>/experiments/interoperability/results/raw/mujoco_manip_panda_weld_4pipes_substeps4.json
