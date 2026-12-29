@@ -151,3 +151,34 @@ class GpuSampler(threading.Thread):
         self.stop.set(); self.join(timeout=2)
         r = np.array(self.rows) if self.rows else np.zeros((1, 2))
         return {"gpu_utilisation_percent_mean": float(r[:, 0].mean()), "gpu_utilisation_percent_max": float(r[:, 0].max()), "gpu_memory_used_mb_max": float(r[:, 1].max()), "samples": len(r)}
+
+
+def collect(queue, procs, n=None, what="result", stall_s=1800.0):
+    """n messages from the workers. A plain queue.get() waits for ever when a worker has died, so this
+    looks at the workers once a second and stops the run instead: the remaining workers are terminated and
+    the error names the worker and its exit code. stall_s: longest wait for one message."""
+    import queue as _q, time as _t
+    out, last = [], _t.monotonic()
+    while len(out) < (len(procs) if n is None else n):
+        try:
+            out.append(queue.get(timeout=1.0)); last = _t.monotonic()
+            continue
+        except _q.Empty:
+            pass
+        dead = [(k, p.exitcode) for k, p in enumerate(procs) if p.exitcode not in (None, 0)]
+        if dead or _t.monotonic() - last > stall_s:
+            for p in procs:
+                if p.is_alive():
+                    p.terminate()
+            raise RuntimeError(f"waiting for {what}: " + (f"worker(s) died (index, exit code): {dead}" if dead else f"no message for {stall_s:.0f} s"))
+    return out
+
+
+def save_json(obj, path):
+    """Write through a temporary file so that an interrupted run leaves the previous file intact."""
+    import json as _j
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    tmp = path + ".part"
+    with open(tmp, "w") as f:
+        _j.dump(obj, f, indent=1)
+    os.replace(tmp, path)

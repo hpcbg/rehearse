@@ -1,12 +1,16 @@
 """Tables, projections and resource estimates of the scalability study, computed from the raw result files.
 
     python scripts/make_hpc_tables.py      # results/hpc/raw/*.json -> results/hpc/tables.md, results/hpc/derived.json
+    python scripts/make_hpc_tables.py --extra FILE.json --extra-out DIR
+        # the same calculation for further cost bases and workloads of your own, written to DIR and not to results/.
+        # FILE.json: {"cost_bases": [{"name": ..., "core_s_per_part": ...}], "workloads": [{"name": ..., "part_handlings": ...}],
+        #             "gpu": [{"name": ..., "gpu_hours": ...}]}   (every key optional)
 
 Measured values are medians of the stored repeats, with the smallest and largest repeat in brackets.
 Projections and estimates are calculations: their assumptions are the constants below and are printed with
 them. Nothing in this file was measured on more than one machine.
 """
-import json, os
+import argparse, json, os
 
 import numpy as np
 
@@ -19,11 +23,6 @@ ASSUME = {
     "multi_node_efficiency_independent_scenarios": 0.85,               # chunk imbalance, node start-up, file system; to be measured
     "fixed_overhead_per_job_s": 120.0,                                 # job start, environment, model initialisation, merging the chunk files
     "allowance_factor_for_unmeasured_physics": 10.0,                   # cutting free, friction grasp with finer contact, heavier parts, transport
-    "planning_value_core_hours_per_batch_of_40_parts": 0.5,            # the value used for planning so far (results/proposal-evidence.md)
-    "parts_per_batch": 40,
-    "reference_facility_parts": 20000,                                 # target size of the reference facility in the plan
-    "rehearsals_per_plan": 100,
-    "plans": 15,
 }
 CORES = (128, 512, 1024, 3072)
 
@@ -33,11 +32,51 @@ def raw(name):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+def ch(x):
+    """Core-hours with three significant figures."""
+    return f"{x:,.0f}" if x >= 100 else (f"{x:.1f}" if x >= 10 else (f"{x:.2f}" if x >= 1 else f"{x:.3f}"))
+
+
 def rng(med, lo, hi, f="{:.1f}"):
     return f"{f.format(med)} ({f.format(lo)} to {f.format(hi)})"
 
 
+def requirements(L, D, cost, units, eff, ovh):
+    """Core-hours of each workload on each cost basis, and projected execution time on CORES cores."""
+    w = L.append
+    w("\n## Calculated: computational requirements\n")
+    w("Each part is handled once per rehearsal. Core-hours.\n")
+    w("| Workload | Part handlings | " + " | ".join(cost) + " |\n|---|---|" + "---|" * len(cost))
+    req = []
+    for name, n in units:
+        w(f"| {name} | {n:,.0f} | " + " | ".join(ch(n * c / 3600) for c in cost.values()) + " |")
+        req.append({"workload": name, "part_handlings": n, "core_hours": {kk: n * c / 3600 for kk, c in cost.items()}})
+    D["requirements"] = req
+    w("\n## Calculated: execution time on a distributed-memory system\n")
+    w(f"T(N) = W / (N x {eff}) + {ovh:.0f} s, with W in core-seconds, {eff} the assumed efficiency for independent scenarios on many nodes and {ovh:.0f} s fixed overhead per job. Queue waiting is not included. These are projections, not measurements.\n")
+    fmt = lambda t: f"{t:.0f} s" if t < 120 else (f"{t / 60:.1f} min" if t < 5400 else (f"{t / 3600:.1f} h" if t < 172800 else f"{t / 86400:.1f} days"))
+    proj = []
+    for basis, c in cost.items():
+        if basis == "measured, workstation core":
+            continue
+        w(f"Cost basis: {basis} ({c:.2f} core-seconds per part).\n")
+        w("| Workload | Core-hours | " + " | ".join(f"{n:,} cores" for n in CORES) + " |\n|---|---|" + "---|" * len(CORES))
+        for name, n in units:
+            W = n * c
+            ts = [W / (x * eff) + ovh for x in CORES]
+            w(f"| {name} | {ch(W / 3600)} | " + " | ".join(fmt(t) for t in ts) + " |")
+            proj.append({"basis": basis, "workload": name, "core_hours": W / 3600, "time_s": dict(zip(map(str, CORES), ts))})
+        w("")
+    D["projections"] = proj
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--extra", default="", help="JSON with further cost bases and workloads")
+    ap.add_argument("--extra-out", default="", help="directory for the tables of --extra (required with it)")
+    a = ap.parse_args()
+    if a.extra and not a.extra_out:
+        ap.error("--extra needs --extra-out")
     L, D = [], {"assumptions": ASSUME}
     w = L.append
     w("# Scalability study: tables\n")
@@ -178,8 +217,7 @@ def main():
         c_part = ep_s / parts
         A = ASSUME
         k, eff, ovh, allow = A["hpc_core_speed_relative_to_workstation_performance_core"], A["multi_node_efficiency_independent_scenarios"], A["fixed_overhead_per_job_s"], A["allowance_factor_for_unmeasured_physics"]
-        plan_part = A["planning_value_core_hours_per_batch_of_40_parts"] * 3600 / A["parts_per_batch"]
-        cost = {"measured, workstation core": c_part, "measured, on the assumed HPC core": c_part / k, "with the allowance for unmeasured physics, HPC core": c_part / k * allow, "planning value used so far": plan_part}
+        cost = {"measured, workstation core": c_part, "measured, on the assumed HPC core": c_part / k, "with the allowance for unmeasured physics, HPC core": c_part / k * allow}
         D["unit_cost_core_s_per_part"] = cost
         D["episode_core_s"] = ep_s
         w("## Calculated: cost of handling one part\n")
@@ -187,52 +225,40 @@ def main():
         w("Assumptions (constants in `scripts/make_hpc_tables.py`, none of them measured):\n")
         for kk, v in A.items():
             w(f"- `{kk}` = {v}")
-        w("\n| Cost basis | Core-seconds per part | Core-hours per batch of 40 parts | Share of the planning value |\n|---|---|---|---|")
+        w("\n| Cost basis | Core-seconds per part | Core-seconds per batch of 4 parts |\n|---|---|---|")
         for name, c in cost.items():
-            w(f"| {name} | {c:.3f} | {c * 40 / 3600:.4f} | {100 * c / plan_part:.2f} % |")
-        w("\n## Calculated: computational requirements\n")
-        fac = A["reference_facility_parts"]
+            w(f"| {name} | {c:.3f} | {c * 4:.2f} |")
         try:
             inv = json.load(open(os.path.join(ROOT, "results", "npp", "stage_0_shutdown-summary.json")))
             model_parts, areas = inv["plant_components_and_equipment"], inv["areas"]
         except OSError:
             model_parts, areas = 14161, 52
-        units = [(f"One work area (average of the reference facility: {model_parts:,} components in {areas} areas)", model_parts / areas),
-                 (f"One complete facility rehearsal, current model ({model_parts:,} components)", model_parts),
-                 (f"One complete facility rehearsal, planned size ({fac:,} parts)", fac),
-                 (f"Variations of one operational plan ({A['rehearsals_per_plan']} rehearsals)", fac * A["rehearsals_per_plan"]),
-                 (f"{A['plans'] * A['rehearsals_per_plan']:,} complete rehearsals ({A['plans']} plans x {A['rehearsals_per_plan']})", fac * A["rehearsals_per_plan"] * A["plans"]),
-                 ("Skill development and uncertainty analysis: 50,000 test batches of 40 parts", 50000 * 40),
-                 ("Engineer-in-the-loop changes: 40 changes x 1,000 test batches of 40 parts", 40 * 1000 * 40)]
-        w("Each part is handled once. Core-hours.\n")
-        w("| Workload | Part handlings | " + " | ".join(cost) + " |\n|---|---|" + "---|" * len(cost))
-        req = []
-        for name, n in units:
-            w(f"| {name} | {n:,.0f} | " + " | ".join(f"{n * c / 3600:,.1f}" if n * c / 3600 < 100 else f"{n * c / 3600:,.0f}" for c in cost.values()) + " |")
-            req.append({"workload": name, "part_handlings": n, "core_hours": {kk: n * c / 3600 for kk, c in cost.items()}})
-        D["requirements"] = req
-        w("\n## Calculated: execution time on a distributed-memory system\n")
-        w(f"T(N) = W / (N x {eff}) + {ovh:.0f} s, with W in core-seconds of the assumed HPC core, {eff} the assumed efficiency for independent scenarios on many nodes and {ovh:.0f} s fixed overhead per job. Queue waiting is not included. These are projections, not measurements.\n")
-        proj = []
-        for basis in ("measured, on the assumed HPC core", "with the allowance for unmeasured physics, HPC core", "planning value used so far"):
-            w(f"Cost basis: {basis} ({cost[basis]:.2f} core-seconds per part).\n")
-            w("| Workload | Core-hours | " + " | ".join(f"{n:,} cores" for n in CORES) + " |\n|---|---|" + "---|" * len(CORES))
-            for name, n in ((f"1,000 test batches of 40 parts", 1000 * 40), (f"One facility rehearsal ({fac:,} parts)", fac), (f"100 rehearsals of one plan", fac * 100), (f"1,500 rehearsals", fac * 1500)):
-                W = n * cost[basis]
-                def fmt(t):
-                    return f"{t:.0f} s" if t < 120 else (f"{t / 60:.1f} min" if t < 7200 else (f"{t / 3600:.1f} h" if t < 172800 else f"{t / 86400:.1f} days"))
-                ts = [W / (c * eff) + ovh for c in CORES]
-                w(f"| {name} | {W / 3600:,.1f} | " + " | ".join(fmt(t) for t in ts) + " |")
-                proj.append({"basis": basis, "workload": name, "core_hours": W / 3600, "time_s": dict(zip(map(str, CORES), ts))})
-            w("")
-        D["projections"] = proj
+        units = [("1,000 rehearsals of one batch of 4 parts (repeated trials, parameter sweep)", 4000),
+                 (f"One work area (average of the reference facility: {model_parts:,} components in {areas} areas)", model_parts / areas),
+                 (f"One complete rehearsal of the reference facility ({model_parts:,} components)", model_parts),
+                 ("100 rehearsals of the reference facility (variations of one operational plan)", model_parts * 100),
+                 ("1,000 rehearsals of the reference facility", model_parts * 1000)]
+        requirements(L, D, cost, units, eff, ovh)
         if man and man["gpu"]:
             best = max(man["gpu"], key=lambda r: r["world_steps_per_s_median"])
             w("## Calculated: GPU hours\n")
             w(f"Measured on the RTX 4090: {best['world_steps_per_s_median']:,.0f} environment steps per second with {best['worlds']} environments of the manipulation scene, {best['episodes_per_s']:.2f} replayed episodes per second. "
-              f"At this rate one GPU-hour is {best['world_steps_per_s_median'] * 3600:,.0f} environment steps or {best['episodes_per_s'] * 3600:,.0f} episodes, and the 20 GPU-hours planned for one training run are {best['world_steps_per_s_median'] * 72000:.2e} environment steps. "
+              f"At this rate one GPU-hour is {best['world_steps_per_s_median'] * 3600:.2e} environment steps or {best['episodes_per_s'] * 3600:,.0f} replayed episodes. "
               "No compute GPU (A100, H100, H200) was measured; their rate for this workload is unknown.\n")
             D["gpu_hour"] = {"env_steps_per_gpu_hour_rtx4090": best["world_steps_per_s_median"] * 3600, "episodes_per_gpu_hour_rtx4090": best["episodes_per_s"] * 3600, "worlds": best["worlds"]}
+        if a.extra:                                             # further cost bases and workloads, kept out of results/
+            X = json.load(open(a.extra))
+            LX, DX = ["# Further estimates\n", f"Calculated by `scripts/make_hpc_tables.py --extra` from {os.path.basename(a.extra)} and the measured cost of {c_part:.3f} core-seconds per part. Same assumptions as results/hpc/tables.md.\n"], {"assumptions": A}
+            costx = dict(cost); costx.update({b["name"]: float(b["core_s_per_part"]) for b in X.get("cost_bases", [])})
+            requirements(LX, DX, costx, [(u["name"], float(u["part_handlings"])) for u in X.get("workloads", [])] or units, eff, ovh)
+            if X.get("gpu") and "gpu_hour" in D:
+                LX.append("## Calculated: GPU hours at the measured RTX 4090 rate\n\n| Item | GPU-hours | Environment steps | Replayed episodes |\n|---|---|---|---|")
+                for g in X["gpu"]:
+                    LX.append(f"| {g['name']} | {g['gpu_hours']:,.0f} | {g['gpu_hours'] * D['gpu_hour']['env_steps_per_gpu_hour_rtx4090']:.2e} | {g['gpu_hours'] * D['gpu_hour']['episodes_per_gpu_hour_rtx4090']:,.0f} |")
+            os.makedirs(a.extra_out, exist_ok=True)
+            open(os.path.join(a.extra_out, "tables.md"), "w").write("\n".join(LX) + "\n")
+            json.dump(DX, open(os.path.join(a.extra_out, "derived.json"), "w"), indent=1)
+            print("wrote", os.path.join(a.extra_out, "tables.md"))
     out = os.path.join(ROOT, "results", "hpc")
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "tables.md"), "w").write("\n".join(L) + "\n")

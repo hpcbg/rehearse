@@ -56,6 +56,7 @@ if is hybrid; then
   $NEWTON_PY scripts/bench_hybrid.py --xml $B/npp_036_add0.xml --worlds 4096 --repeats $REPEATS --out $R/hybrid_area_27.json
 fi
 if is manipulation; then
+  # resumable: finished rows stay in the output file; run under scripts/run_watched.sh to restart a stalled run
   $NEWTON_PY scripts/bench_manipulation_replay.py --replay local_assets/hpc/replay_batch_1 --worlds $WORLDS --cpu-workers 1,8,24 --repeats $REPEATS --out $R/manipulation_replay.json
 fi
 if is plots; then

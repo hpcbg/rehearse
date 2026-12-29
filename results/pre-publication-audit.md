@@ -74,3 +74,15 @@ Exclusions removed in this pass: Phase 0 screenshots, recordings and logs, and t
 4. **The robot is drawn in plain colours** outside Isaac Sim's own asset path, because its material file is not included.
 5. **The WISEPACK clone command was not run**; the tests used the local checkout of the same commit.
 6. **Not committed.** The files are staged. Commit and push are left to the owner.
+
+## Addendum, 29 December 2026: scalability study and work packages with facility parts
+
+Checked before publication of the changes after commit `fc7691a`:
+
+- **Publishable set**: 1,012 files, 354 MB. New: the scalability reports, `results/hpc/` (raw records, tables), nine figures in `docs/figures/performance/`, the benchmark scripts, `hpc/slurm/` (examples, not run on a cluster), the skill scenes of work package `wp_npp_036_002`.
+- **Private, ignored**: calculations that relate the measured cost to a funding proposal are kept in `private/`. The public reports hold the measurements, the assumptions of the projections and their limits. `scripts/make_hpc_tables.py --extra` repeats the calculation for other workloads without storing them in the repository.
+- **No machine-specific paths, user names or e-mail addresses** in the new records, documents and scripts. The hardware block of each raw record holds the processor, memory, GPU, driver, kernel and Python version only.
+- **Licences**: original material MIT. Nothing third-party was added to the repository. Matplotlib is used for the figures and is listed under software used, not redistributed.
+- **Images**: every image and document link of `README.md` and of the new reports resolves. All figures are drawn by `scripts/plot_scalability.py` from the raw records.
+- **Tests**: `tests/test_npp.py` 10 of 10, `tests/test_facility.py` passed, `tests/clean_checkout_test.sh` 44 of 44 with Isaac Sim, Newton and the WISEPACK source.
+- **Remaining point**: commit `fc7691a` holds earlier versions of `scripts/make_hpc_tables.py`, `results/hpc/tables.md` and `results/hpc/derived.json` that include planning figures of the proposal. They are removed from the current files, not from the history.

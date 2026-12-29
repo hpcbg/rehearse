@@ -64,7 +64,7 @@ def main():
     t0 = time.perf_counter()
     ps = [ctx.Process(target=worker, args=(cpus[k % len(cpus)] if w > 1 else None, a.workload, kw, lists[k], results)) for k in range(w)]
     [p.start() for p in ps]
-    res = [results.get() for _ in ps]
+    res = WL.collect(results, ps, what="worker results")
     [p.join() for p in ps]
     T = time.perf_counter() - t0
     sc = sorted((s for r in res for s in r["scenarios"]), key=lambda s: s["scenario"])

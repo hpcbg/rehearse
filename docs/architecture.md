@@ -31,7 +31,7 @@ There are two facility descriptions. The nuclear decommissioning reference facil
 | File | Content |
 |---|---|
 | `scripts/recipes_npp.py`, `scripts/assets_npp.py` | Area recipes and equipment models of the nuclear facility. They register with the generator and the asset library; the generic facility does not use them. |
-| `scenes/npp/<stage>/**` | The nuclear facility, one folder per dismantling stage, and `updates/*.usda`: state layers written by work packages. |
+| `scenes/npp/<stage>/**` | The nuclear facility, one folder per dismantling stage; `skill/`: skill scenes with the facility parts of a work package; `updates/*.usda`: state layers written by work packages. |
 | `assets/**.usda` | One model per file: primitives (boxes, cylinders, spheres, one bend mesh), UsdPreviewSurface materials, coarse collision boxes. Origin on the floor at the footprint centre; pipes and beams start at the origin and run along +X. |
 | `scenes/areas/area_NNN.usda` | One logical area in facility coordinates: floor, walls and roof as boxes, lights, and one instanceable reference per placed object. Can be opened alone. |
 | `scenes/facility/facility.usda` | References all 50 areas, places the workcell, defines sky, sun, ground, eight cameras, a physics scene and the `view` variant. |
@@ -105,7 +105,7 @@ In the nuclear facility the choice can be narrowed to one handling class, for ex
 
 ## Dismantling stages and state updates
 
-The nuclear facility is generated once per stage. A plant component keeps its identifier in every stage; when it is removed its prim stays in the file, deactivated, with its metadata. A work package (`scripts/run_work_package.py`) does not regenerate anything: it writes a small USD layer over the stage that changes the state and the position of the parts it packaged, and an inventory that matches. Details: [npp-facility.md](npp-facility.md), [intervention-area.md](intervention-area.md).
+The nuclear facility is generated once per stage. A plant component keeps its identifier in every stage; when it is removed its prim stays in the file, deactivated, with its metadata. A work package (`scripts/run_work_package.py`) does not regenerate anything. It reads the selected parts from the stage, writes a skill scene with them over the reference cell (`scenes/npp/<stage>/skill/`), runs the skill, and then writes a small USD layer over the stage that changes the state and the position of the parts whose run succeeded, and an inventory that matches. Details: [npp-facility.md](npp-facility.md), [intervention-area.md](intervention-area.md).
 
 ## Backends
 

@@ -54,9 +54,9 @@ def cpu_bench(p, order):
     ctx = get_context("fork")
     ready, q, start = ctx.Queue(), ctx.Queue(), ctx.Event()
     ps = [ctx.Process(target=cpu_worker, args=(order[k], ready, start, q)) for k in range(p)]
-    [x.start() for x in ps]; [ready.get() for _ in ps]
+    [x.start() for x in ps]; WL.collect(ready, ps, what="worker initialisation")
     t0 = time.perf_counter(); start.set()
-    res = [q.get() for _ in ps]; [x.join() for x in ps]
+    res = WL.collect(q, ps, what="worker results"); [x.join() for x in ps]
     return sum(r[1] for r in res) / (max(r[0] for r in res) - t0)
 
 

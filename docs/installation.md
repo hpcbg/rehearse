@@ -152,6 +152,13 @@ $PY scripts/make_hpc_tables.py               # results/hpc/tables.md, results/hp
 $PY scripts/plot_scalability.py              # docs/figures/performance/
 ```
 
+Long series can run under a watchdog. It reads the CPU time and GPU activity of the benchmark's own processes, the growth of the log and changes of the output file; reports `running`, `compiling`, `waiting`, `deadlock`, `out-of-memory`, `failed` or `completed`; and restarts a deadlocked run, which then resumes from the rows already saved:
+
+```bash
+PROGRESS=results/hpc/raw/manipulation_replay.json scripts/run_watched.sh local_assets/logs/hpc_manipulation.log scripts/run_hpc_benchmarks.sh manipulation
+cat local_assets/logs/hpc_manipulation.log.status
+```
+
 Scenario chunks, as a cluster job would run them ([hpc-execution.md](hpc-execution.md), Slurm examples in `hpc/slurm/`):
 
 ```bash

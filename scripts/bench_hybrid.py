@@ -51,7 +51,7 @@ def main():
     run, quit_, ready = ctx.Event(), ctx.Event(), ctx.Queue()
     counters = [ctx.Value("q", 0) for _ in cpus]
     ps = [ctx.Process(target=cpu_worker, args=(c, run, quit_, counters[k], ready)) for k, c in enumerate(cpus)]
-    [p.start() for p in ps]; [ready.get() for _ in ps]
+    [p.start() for p in ps]; WL.collect(ready, ps, what="worker initialisation")
     os.sched_setaffinity(0, {gpu_cpu})
     m, d = load()
     import warp as wp

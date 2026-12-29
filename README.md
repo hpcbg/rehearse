@@ -47,9 +47,58 @@ Rehearsing an intervention in simulation answers practical questions before anyo
 
 This architecture enables the development of complex robotic environments on conventional RTX workstations while targeting European supercomputing infrastructure for computationally demanding workloads.
 
-**What is shown so far.** One workcell, exported to OpenUSD and converted, runs the same unchanged controller in Isaac Sim and in MuJoCo, and steps in MuJoCo Warp. One work area of the nuclear facility is extracted from the facility model and simulated in Isaac Sim, in MuJoCo and in MuJoCo Warp, as many independent instances ([results below](#experimental-results)). All of this was measured on one RTX workstation. Nothing has been run on an H200 or on any other supercomputer GPU. Execution on EuroHPC infrastructure and large-scale robot training remain objectives for subsequent development.
+**What is shown so far.** One workcell, exported to OpenUSD and converted, runs the same unchanged controller in Isaac Sim and in MuJoCo, and steps in MuJoCo Warp. One work area of the nuclear facility is extracted from the facility model and simulated in Isaac Sim, in MuJoCo and in MuJoCo Warp, as many independent instances ([results below](#experimental-results)). Its use of CPU cores and of the GPU is measured in a [scalability study](#hpc-performance-and-scalability). All of this was measured on one RTX workstation. Nothing has been run on an H200 or on any other supercomputer GPU. Execution on EuroHPC infrastructure and large-scale robot training remain objectives for subsequent development.
 
 References: [Isaac Sim 6.0.1 requirements](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/installation/requirements.html) · [EuroHPC supercomputers](https://www.eurohpc-ju.europa.eu/supercomputers/our-supercomputers_en) · [MuJoCo Warp](https://mujoco.readthedocs.io/en/latest/mjwarp/)
+
+## HPC Performance and Scalability
+
+**Why this workload suits large-scale parallel execution.** A rehearsal is made of scenarios: one work-package batch under one set of conditions. The main advantage of REHEARSE is that multiple operational scenarios and repeated simulations can run independently across computing nodes, while selected facility-level dependencies require synchronization. Repetitions, perturbed trials, parameter sweeps and plan variants share nothing and need one core and about 170 MB each. What needs synchronization is small and serial: the facility state after a work package, the order of batches inside one area, and shared cranes, routes and containers, which the plan fixes before the physics runs.
+
+**Measured on one workstation** (Intel i7-13700K with 8 performance and 8 efficiency cores, RTX 4090; three repeats, medians). The workload is active robot manipulation: the planner and controller pick and place four tubes taken from the facility model, 480 rehearsals per run.
+
+### CPU strong scaling
+
+![CPU strong scaling: measured speedup of two workloads against the ideal line, 1 to 24 worker processes](docs/figures/performance/cpu_strong_speedup.png)
+
+A fixed workload of 480 rehearsals is finished by 1 to 24 worker processes. Up to 4 workers the speedup is ideal, and on the 8 performance cores it is 7.4. Beyond 8 workers the curve flattens because the added processors are slower, not because the program stops scaling: the next 8 are efficiency cores (0.53 of a performance core each) and the last 8 are second hardware threads (22 % more per core). All 24 logical CPUs together reach 11.2 times one core, which is 80 % of what the sum of their single speeds would allow. Work area physics without a robot (orange) behaves the same way.
+
+### CPU parallel efficiency
+
+![CPU parallel efficiency against the number of worker processes](docs/figures/performance/cpu_parallel_efficiency.png)
+
+Efficiency is the speedup divided by the number of workers. It is 1.0 up to 4 workers and 0.93 at 8, on equal cores. The fall to 0.47 at 24 workers compares the machine with 24 performance cores that it does not have. Supercomputer nodes have equal cores, so the part of the curve up to 8 workers is the one to carry over. In weak scaling, 8 workers do 8 times the work in 1.11 times the time ([figure](docs/figures/performance/cpu_weak_scaling.png)).
+
+### GPU batching throughput
+
+![GPU batching with MuJoCo Warp: throughput and rate of each environment against the number of parallel environments](docs/figures/performance/gpu_batch_throughput.png)
+
+MuJoCo Warp steps many copies of one scene in a single batch on the GPU. Left: total throughput grows with the batch size and then levels off; for the work area with 127 loose parts it rises from 3,800 steps per second with 32 environments to 58,100 with 2,048. Right: every single environment becomes slower as the batch grows, so a GPU batch raises throughput and does not shorten one scenario. Lines that end early ran out of the 24 GB of GPU memory: 4,096 environments fit for 77 parts, 256 for 427 parts.
+
+### CPU against GPU
+
+![CPU against GPU during active robotic manipulation: rehearsals per second against the number of GPU environments](docs/figures/performance/cpu_vs_gpu_manipulation.png)
+
+Active manipulation: one recorded pick-and-place run is replayed from perturbed start poses on CPU cores and in GPU environments, with the same model and solver settings. The GPU reaches 4.6 rehearsals per second with 4,096 environments and passes one CPU core (2.5) at 512. The 24 logical CPUs do 27, and 23.5 with the planner and controller in the loop. This scene is small and the run is a long chain of 17,080 steps, which a batch cannot shorten, so here the CPU is about six times faster. The outcome also differs: the replay places 90 % of the parts on the CPU and 84 % on the GPU.
+
+![CPU against GPU for work areas with 27 to 427 loose parts](docs/figures/performance/cpu_vs_gpu_scene_complexity.png)
+
+Scenes at rest, by size: for 27 and 77 loose parts the 24 logical CPUs are faster than the GPU at every batch size. From about a hundred parts the GPU is ahead, by a factor of 1.2 to 1.75, and it needs 256 to 512 environments to get there. The label at each GPU point is the batch size that gave the best throughput within the memory of the card. Running CPU processes and a GPU batch at the same time gives 0.92 to 0.95 of the sum of both alone.
+
+| Summary | Measured |
+|---|---|
+| One batch rehearsal (plan, pick and place four tubes) | 0.48 core-seconds, 71 times faster than real time, 168 MB per process |
+| Speedup on 8 equal cores / on all 24 logical CPUs | 7.4 / 11.2 |
+| Same scenarios on any number of workers | same outcome |
+| Best GPU throughput, 127-part work area | 58,100 environment steps/s with 2,048 environments |
+| Active manipulation, rehearsals per second | 1 core 2.5 · 24 logical CPUs 27 · GPU 4.6 |
+
+**Expected on supercomputers, not measured.** Nothing has been run on a cluster, on more than one node or on a compute GPU. With conservative assumptions (a supercomputer core at 0.40 of the workstation's performance core, 0.85 efficiency across nodes, 120 s overhead per job), 1,000 rehearsals of the reference facility (14,161 components) with the skill that exists today are projected at 10.8 hours on 128 cores and 29 minutes on 3,072 cores. The skills that are still missing (cutting, friction grasping, heavy handling) will cost more and have not been measured; the resource report gives the range. These are projections with labelled assumptions, to be replaced by measurements on a EuroHPC system.
+
+- Full study, method and limits: [results/hpc-scalability-report.md](results/hpc-scalability-report.md)
+- Computational requirements and projections for 128 to 3,072 cores: [results/hpc-resource-requirements.md](results/hpc-resource-requirements.md)
+- Execution model and Slurm examples (not yet run on a cluster): [docs/hpc-execution.md](docs/hpc-execution.md), `hpc/slurm/`
+- Raw data and all tables: `results/hpc/raw/`, [results/hpc/tables.md](results/hpc/tables.md) · further figures: `docs/figures/performance/`
 
 ## Architecture
 
@@ -263,6 +312,9 @@ All commands, the environments and the benchmarks: [docs/installation.md](docs/i
 - [docs/architecture.md](docs/architecture.md): model structure, metadata, physics levels, backends
 - [docs/installation.md](docs/installation.md): environments and every command
 - [docs/asset-provenance.md](docs/asset-provenance.md): where each asset comes from and what may be published
+- [results/hpc-scalability-report.md](results/hpc-scalability-report.md): CPU and GPU scalability study
+- [results/hpc-resource-requirements.md](results/hpc-resource-requirements.md): computational requirements and projections
+- [docs/hpc-execution.md](docs/hpc-execution.md): execution model for supercomputers, Slurm examples
 - [results/npp-report.md](results/npp-report.md): measurements on the nuclear facility
 - [results/performance-report.md](results/performance-report.md): measurements on the generic facility
 - [experiments/interoperability/README.md](experiments/interoperability/README.md): the Phase 0 experiment
@@ -275,7 +327,7 @@ All commands, the environments and the benchmarks: [docs/installation.md](docs/i
 - **Generic compact arm.** The 7-axis arm is a stand-in of the size of an xArm 7, not that robot's model.
 - **Simple geometry.** Boxes, cylinders, spheres and swept bends. Collision is boxes. Pipe lines are plausible, not engineered systems.
 - **Physics differs between simulators.** The same controller succeeds in both, with different final positions. No claim of identical physics is made.
-- **One workstation.** Nothing was run on a supercomputer, on an H200 or on any compute GPU without ray tracing cores.
+- **One workstation.** Nothing was run on a supercomputer, on several nodes, on an H200 or on any compute GPU without ray tracing cores. Figures for larger systems are projections.
 - **No mock-up, no validation.** The intervention area has not been built, and no result has been compared with a physical experiment.
 
 ## Roadmap
@@ -286,9 +338,9 @@ All commands, the environments and the benchmarks: [docs/installation.md](docs/i
 | Nuclear decommissioning facility model | Done as a synthetic reference: 52 areas, three dismantling stages, states and inventory. Components are generic, not from as-built data. |
 | Work area for compact arms | Done in simulation: one intervention area, extractable, simulated in three backends. Mock-up planned. |
 | Facility-level planning | First step: work package selection from the inventory, skill run on the selected facility parts, state update for the parts that were placed. No scheduling or optimisation. |
-| Large-scale computational rehearsal | First single-workstation measurements of independent instances. Nothing has been run on EuroHPC systems. |
+| Large-scale computational rehearsal | Scalability study on one workstation: CPU strong and weak scaling, GPU batching, CPU against GPU. Execution model and Slurm examples prepared. Nothing has been run on EuroHPC systems. |
 | Transferable robotic skills | One packing skill from WISEPACK runs in two simulators. Cutting and other skills not started. |
-| GPU-accelerated training | Not started. GPU stepping of resting scenes is measured. |
+| GPU-accelerated training | Not started. Measured: GPU stepping of resting scenes and open-loop replay of one manipulation run in batched environments. |
 | Validation against a physical testbed | Not started. Opportunities with the CEA testbed are described, nothing is agreed. |
 | Interactive XR supervision | Not started. |
 

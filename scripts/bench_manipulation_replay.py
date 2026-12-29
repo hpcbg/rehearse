@@ -21,6 +21,8 @@ import mujoco
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import workloads as WL  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--replay", default="local_assets/hpc/replay_batch_1")
 ap.add_argument("--worlds", default="32,64,128,256,512,1024,2048,4096")
@@ -29,9 +31,14 @@ ap.add_argument("--repeats", type=int, default=3)
 ap.add_argument("--nconmax", type=int, default=96); ap.add_argument("--njmax", type=int, default=384)
 ap.add_argument("--frames", type=int, default=0, help="replay only the first N frames (test)")
 ap.add_argument("--first-seed", type=int, default=0, help="seed of world 0; give every job of an array its own range")
+ap.add_argument("--fresh", action="store_true", help="ignore rows already in --out; default: keep them and run only what is missing")
+ap.add_argument("--retry-failed", action="store_true", help="run again the world counts recorded as failed in --out")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
-R = np.load(os.path.join(ROOT, a.replay + ".npz"))
+# Read every array now. np.load gives a lazy archive: forked workers would then share one file position and
+# reads from several workers at once fail with zipfile.BadZipFile (this stalled the first run with 24 workers).
+with np.load(os.path.join(ROOT, a.replay + ".npz")) as _z:
+    R = {k: _z[k] for k in _z.files}
 CTRL, HELD = R["ctrl"], R["held"]
 if a.frames:
     CTRL, HELD = CTRL[:a.frames], HELD[:a.frames]
@@ -133,26 +140,37 @@ def cpu_bench(p, order):
     ready, results, start = ctx.Queue(), ctx.Queue(), ctx.Event()
     n = a.cpu_tasks_per_worker
     ps = [ctx.Process(target=cpu_worker, args=(order[k], list(range(k * n, (k + 1) * n)), ready, start, results)) for k in range(p)]
-    [x.start() for x in ps]; [ready.get() for _ in ps]
+    [x.start() for x in ps]; WL.collect(ready, ps, what="worker initialisation")
     t0 = time.perf_counter(); start.set()
-    res = [results.get() for _ in ps]; [x.join() for x in ps]
+    res = WL.collect(results, ps, what="worker results"); [x.join() for x in ps]
     T = max(r[0] for r in res) - t0
     fin = {s: (q, v) for r in res for s, q, v in zip(r[1], r[2], r[3])}
     return T, fin
 
 
 def main():
-    sys.path.insert(0, os.path.join(ROOT, "scripts"))
-    import workloads as WL
     order = WL.affinity_order("p_e_smt")
+    path = os.path.join(ROOT, a.out)
+    key = {"replay": a.replay, "frames": a.frames, "first_seed": a.first_seed, "repeats": a.repeats, "cpu_tasks_per_worker": a.cpu_tasks_per_worker,
+           "nconmax_per_world": a.nconmax, "njmax_per_world": a.njmax}
+    old = json.load(open(path)) if os.path.exists(path) and not a.fresh else None
+    if old and old.get("run_key") != key:
+        sys.exit(f"{a.out} holds results of other settings; give another --out or --fresh")
     out = {"replay": a.replay, "recording": json.load(open(os.path.join(ROOT, a.replay + ".json"))), "hardware": WL.hardware(), "mujoco": mujoco.__version__,
            "timestep_s": float(M.opt.timestep), "physics_steps_per_episode": STEPS, "simulated_s_per_episode": STEPS * float(M.opt.timestep),
            "model": {"bodies": int(M.nbody - 1), "dof": int(M.nv), "geoms": int(M.ngeom), "actuators": int(M.nu), "equalities": int(M.neq)},
            "solver": {"integrator": int(M.opt.integrator), "solver": int(M.opt.solver), "iterations": int(M.opt.iterations), "ls_iterations": int(M.opt.ls_iterations),
                       "tolerance": float(M.opt.tolerance), "cone": int(M.opt.cone), "impratio": float(M.opt.impratio)},
-           "cpu": [], "gpu": [], "errors": []}
-    cpu_final = {}
+           "run_key": key, "cpu": [], "gpu": [], "errors": [], "cpu_final_state": {}}
+    if old:                                                    # resume: keep finished rows
+        out.update({k: old[k] for k in ("cpu", "gpu", "errors", "cpu_final_state")})
+        if a.retry_failed:
+            out["errors"] = []
+        print(f"[resume] kept CPU rows {[r['workers'] for r in out['cpu']]}, GPU rows {[r['worlds'] for r in out['gpu']]}, failed {[e['worlds'] for e in out['errors']]}", flush=True)
+    cpu_final = {int(s): (np.array(q), np.array(v)) for s, (q, v) in out["cpu_final_state"].items()}
     for p in [int(x) for x in a.cpu_workers.split(",") if x]:
+        if any(r["workers"] == p for r in out["cpu"]):
+            continue
         runs = []
         for _ in range(a.repeats):
             T, fin = cpu_bench(p, order)
@@ -164,6 +182,8 @@ def main():
                "parts_in_container_at_rest": int(ok.sum()), "parts": int(ok.size), "episodes_all_parts_ok": int(ok.all(-1).sum()),
                "parts_ok_by_item": {str(n): int(ok[:, k].sum()) for k, n in enumerate(R["item_ids"])}}
         out["cpu"].append(row)
+        out["cpu_final_state"] = {str(s): [q.tolist(), v.tolist()] for s, (q, v) in cpu_final.items()}
+        WL.save_json(out, path)
         print("[cpu]", json.dumps({k: v for k, v in row.items() if k != "execution_s"}), flush=True)
 
     import warp as wp
@@ -173,6 +193,8 @@ def main():
     out["nconmax_per_world"], out["njmax_per_world"] = a.nconmax, a.njmax
     d0 = mujoco.MjData(M); d0.qpos[:] = R["qpos0"]; d0.ctrl[:] = R["ctrl0"]; mujoco.mj_forward(M, d0)
     for W in [int(x) for x in a.worlds.split(",") if x]:
+        if any(r["worlds"] == W for r in out["gpu"]) or any(e["worlds"] == W for e in out["errors"]):
+            continue
         try:
             with wp.ScopedDevice("cuda:0"):
                 dev = wp.get_device("cuda:0")
@@ -232,14 +254,15 @@ def main():
                                                   "final_part_position_difference_mm_max": 1000 * float(np.max(diff)) if diff else None,
                                                   "same_outcome_parts": int(sum(agree)), "parts": len(agree)}}
                 out["gpu"].append(row)
+                WL.save_json(out, path)
                 print("[gpu]", json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items() if k != "execution_s"}), flush=True)
                 del m, d
         except Exception as e:  # noqa: BLE001
             out["errors"].append({"worlds": W, "error": f"{type(e).__name__}: {e}"[:1500]})
             print("[gpu] FAILED", W, f"{type(e).__name__}: {str(e)[:600]}", flush=True)
-    path = os.path.join(ROOT, a.out)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(out, open(path, "w"), indent=1)
+        WL.save_json(out, path)
+    out["gpu"].sort(key=lambda r: r["worlds"]); out["cpu"].sort(key=lambda r: r["workers"])
+    WL.save_json(out, path)
     print("wrote", a.out)
 
 

@@ -107,6 +107,158 @@ Fixed workload of 96 scenarios.
 | 8 performance cores, both threads | 16 | 25.00 (24.62 to 25.14) | 8.22 | 0.51 |
 | all 24 logical CPUs | 24 | 32.66 (31.31 to 33.43) | 10.74 | 0.45 |
 
+## GPU batching: work area with 27 loose parts
+
+Model: 27 free bodies, 162 degrees of freedom, 116 contacts at rest, time step 1/240 s. MuJoCo 4.1.0 on CPU: 1 worker 11,632 (11,603 to 11,658) steps/s, 8 workers 89,348 (89,174 to 89,473) steps/s, 24 workers 137,829 (79,135 to 138,244) steps/s.
+
+| Environments | Steps/s, all environments | Steps/s per environment | Time per batch step | Against 1 CPU core | Against the best CPU configuration | GPU memory used | GPU utilisation, mean | Initialisation | First step |
+|---|---|---|---|---|---|---|---|---|---|
+| 32 | 4,053 (3,732 to 4,871) | 126.6 | 7.90 ms | 0.35 | 0.03 | 733 MB | 33 % | 0.02 s | 0.29 s |
+| 64 | 7,987 (7,444 to 9,457) | 124.8 | 8.01 ms | 0.69 | 0.06 | 765 MB | 38 % | 0.03 s | 0.01 s |
+| 128 | 13,954 (12,674 to 16,478) | 109.0 | 9.17 ms | 1.20 | 0.10 | 861 MB | 44 % | 0.04 s | 0.01 s |
+| 256 | 23,028 (21,290 to 26,789) | 90.0 | 11.12 ms | 1.98 | 0.17 | 1,021 MB | 48 % | 0.07 s | 0.02 s |
+| 512 | 34,133 (32,142 to 38,289) | 66.7 | 15.00 ms | 2.93 | 0.25 | 1,373 MB | 64 % | 0.11 s | 0.31 s |
+| 1024 | 44,482 (42,609 to 48,100) | 43.4 | 23.02 ms | 3.82 | 0.32 | 2,077 MB | 81 % | 0.23 s | 0.03 s |
+| 2048 | 49,871 (48,594 to 52,287) | 24.4 | 41.07 ms | 4.29 | 0.36 | 3,453 MB | 89 % | 0.49 s | 0.05 s |
+| 4096 | 52,378 (51,262 to 54,036) | 12.8 | 78.20 ms | 4.50 | 0.38 | 6,205 MB | 93 % | 0.94 s | 0.10 s |
+
+Buffer overflow or non-finite state: none. Largest position change of a coordinate during the blocks: 0.316 m.
+
+## GPU batching: work area with 77 loose parts
+
+Model: 77 free bodies, 462 degrees of freedom, 316 contacts at rest, time step 1/240 s. MuJoCo 4.1.0 on CPU: 1 worker 5,189 (5,170 to 5,201) steps/s, 8 workers 40,398 (40,017 to 40,461) steps/s, 24 workers 58,537 (46,916 to 60,419) steps/s.
+
+| Environments | Steps/s, all environments | Steps/s per environment | Time per batch step | Against 1 CPU core | Against the best CPU configuration | GPU memory used | GPU utilisation, mean | Initialisation | First step |
+|---|---|---|---|---|---|---|---|---|---|
+| 32 | 3,936 (3,596 to 4,686) | 123.0 | 8.13 ms | 0.76 | 0.07 | 797 MB | 37 % | 0.05 s | 3.07 s |
+| 64 | 7,103 (6,537 to 8,400) | 111.0 | 9.01 ms | 1.37 | 0.12 | 925 MB | 46 % | 0.06 s | 0.01 s |
+| 128 | 12,412 (11,409 to 14,680) | 97.0 | 10.31 ms | 2.39 | 0.21 | 1,149 MB | 49 % | 0.09 s | 0.01 s |
+| 256 | 19,478 (18,063 to 22,316) | 76.1 | 13.14 ms | 3.75 | 0.33 | 1,629 MB | 68 % | 0.16 s | 0.02 s |
+| 512 | 27,442 (25,946 to 30,399) | 53.6 | 18.66 ms | 5.29 | 0.47 | 2,557 MB | 76 % | 0.32 s | 0.04 s |
+| 1024 | 32,519 (31,261 to 34,623) | 31.8 | 31.49 ms | 6.27 | 0.56 | 4,445 MB | 89 % | 0.64 s | 0.07 s |
+| 2048 | 33,756 (32,704 to 35,067) | 16.5 | 60.67 ms | 6.51 | 0.58 | 8,189 MB | 93 % | 1.43 s | 0.12 s |
+| 4096 | 34,592 (33,501 to 35,083) | 8.4 | 118.41 ms | 6.67 | 0.59 | 15,741 MB | 95 % | 3.65 s | 0.26 s |
+
+Buffer overflow or non-finite state: none. Largest position change of a coordinate during the blocks: 0.330 m.
+
+## GPU batching: work area with 127 loose parts
+
+Model: 127 free bodies, 762 degrees of freedom, 516 contacts at rest, time step 1/240 s. MuJoCo 4.1.0 on CPU: 1 worker 3,346 (3,340 to 3,359) steps/s, 8 workers 25,730 (25,307 to 25,838) steps/s, 24 workers 33,250 (29,176 to 36,940) steps/s.
+
+| Environments | Steps/s, all environments | Steps/s per environment | Time per batch step | Against 1 CPU core | Against the best CPU configuration | GPU memory used | GPU utilisation, mean | Initialisation | First step |
+|---|---|---|---|---|---|---|---|---|---|
+| 32 | 3,799 (3,412 to 4,533) | 118.7 | 8.42 ms | 1.14 | 0.11 | 893 MB | 44 % | 0.07 s | 0.29 s |
+| 64 | 7,270 (6,563 to 8,814) | 113.6 | 8.80 ms | 2.17 | 0.22 | 1,085 MB | 49 % | 0.09 s | 0.01 s |
+| 128 | 13,882 (12,410 to 16,973) | 108.5 | 9.22 ms | 4.15 | 0.42 | 1,469 MB | 55 % | 0.15 s | 0.02 s |
+| 256 | 25,166 (22,488 to 30,543) | 98.3 | 10.17 ms | 7.52 | 0.76 | 2,269 MB | 67 % | 0.27 s | 0.03 s |
+| 512 | 40,462 (36,489 to 47,142) | 79.0 | 12.65 ms | 12.09 | 1.22 | 4,509 MB | 79 % | 0.52 s | 0.08 s |
+| 1024 | 52,409 (48,098 to 58,458) | 51.2 | 19.54 ms | 15.66 | 1.58 | 9,117 MB | 88 % | 1.05 s | 0.14 s |
+| 2048 | 58,117 (54,009 to 62,510) | 28.4 | 35.24 ms | 17.37 | 1.75 | 17,565 MB | 96 % | 2.44 s | 0.29 s |
+| 4096 | not run: RuntimeError: Failed to allocate 228261888 bytes on device 'cuda:0' | | | | | | | | |
+
+Buffer overflow or non-finite state: none. Largest position change of a coordinate during the blocks: 0.301 m.
+
+## GPU batching: work area with 227 loose parts
+
+Model: 227 free bodies, 1362 degrees of freedom, 916 contacts at rest, time step 1/240 s. MuJoCo 4.1.0 on CPU: 1 worker 1,890 (1,889 to 1,894) steps/s, 8 workers 14,078 (13,970 to 14,509) steps/s, 24 workers 17,384 (16,993 to 18,015) steps/s.
+
+| Environments | Steps/s, all environments | Steps/s per environment | Time per batch step | Against 1 CPU core | Against the best CPU configuration | GPU memory used | GPU utilisation, mean | Initialisation | First step |
+|---|---|---|---|---|---|---|---|---|---|
+| 32 | 2,765 (2,476 to 3,306) | 86.4 | 11.57 ms | 1.46 | 0.16 | 1,245 MB | 59 % | 0.19 s | 5.24 s |
+| 64 | 5,083 (4,583 to 6,077) | 79.4 | 12.59 ms | 2.69 | 0.29 | 1,821 MB | 69 % | 0.20 s | 0.03 s |
+| 128 | 9,130 (8,132 to 10,918) | 71.3 | 14.02 ms | 4.83 | 0.53 | 2,941 MB | 76 % | 0.34 s | 0.05 s |
+| 256 | 15,100 (13,477 to 17,598) | 59.0 | 16.95 ms | 7.99 | 0.87 | 5,181 MB | 86 % | 0.50 s | 0.09 s |
+| 512 | 21,381 (19,394 to 24,025) | 41.8 | 23.95 ms | 11.31 | 1.23 | 9,789 MB | 92 % | 0.97 s | 0.16 s |
+| 1024 | 24,198 (22,198 to 26,174) | 23.6 | 42.32 ms | 12.80 | 1.39 | 18,973 MB | 97 % | 2.00 s | 0.33 s |
+| 2048 | not run: RuntimeError: Failed to allocate 15510536192 bytes on device 'cuda:0' | | | | | | | | |
+| 4096 | not run: RuntimeError: Failed to allocate 11615993856 bytes on device 'cuda:0' | | | | | | | | |
+
+Buffer overflow or non-finite state: none. Largest position change of a coordinate during the blocks: 0.266 m.
+
+## GPU batching: work area with 427 loose parts
+
+Model: 427 free bodies, 2562 degrees of freedom, 1715 contacts at rest, time step 1/240 s. MuJoCo 4.1.0 on CPU: 1 worker 939 (932 to 943) steps/s, 8 workers 6,722 (6,349 to 6,902) steps/s, 24 workers 5,067 (5,045 to 5,071) steps/s.
+
+| Environments | Steps/s, all environments | Steps/s per environment | Time per batch step | Against 1 CPU core | Against the best CPU configuration | GPU memory used | GPU utilisation, mean | Initialisation | First step |
+|---|---|---|---|---|---|---|---|---|---|
+| 32 | 1,313 (1,163 to 1,566) | 41.0 | 24.37 ms | 1.40 | 0.20 | 2,525 MB | 83 % | 0.32 s | 7.21 s |
+| 64 | 2,331 (2,065 to 2,762) | 36.4 | 27.46 ms | 2.48 | 0.35 | 4,317 MB | 89 % | 0.36 s | 0.08 s |
+| 128 | 3,975 (3,552 to 4,706) | 31.1 | 32.20 ms | 4.23 | 0.59 | 7,965 MB | 93 % | 0.61 s | 0.15 s |
+| 256 | 5,914 (5,344 to 6,768) | 23.1 | 43.29 ms | 6.30 | 0.88 | 15,133 MB | 95 % | 1.07 s | 0.28 s |
+| 512 | not run: RuntimeError: Failed to allocate 13590069248 bytes on device 'cuda:0' | | | | | | | | |
+| 1024 | not run: RuntimeError: Failed to allocate 27180138496 bytes on device 'cuda:0' | | | | | | | | |
+| 2048 | not run: RuntimeError: Failed to allocate 10874142720 bytes on device 'cuda:0' | | | | | | | | |
+| 4096 | not run: RuntimeError: Failed to allocate 4046192640 bytes on device 'cuda:0' | | | | | | | | |
+
+Buffer overflow or non-finite state: none. Largest position change of a coordinate during the blocks: 0.282 m.
+
+## CPU against GPU by scene size
+
+| Loose parts | 1 CPU core, steps/s | 8 performance cores | 24 logical CPUs | GPU, best batch | at | GPU over 24 CPUs | Smallest tested batch faster than 1 core | than 8 cores | than 24 CPUs |
+|---|---|---|---|---|---|---|---|---|---|
+| 27 | 11,632 | 89,348 | 137,829 | 52,378 | 4096 env. | 0.38 | 128 | none tested | none tested |
+| 77 | 5,189 | 40,398 | 58,537 | 34,592 | 4096 env. | 0.59 | 64 | none tested | none tested |
+| 127 | 3,346 | 25,730 | 33,250 | 58,117 | 2048 env. | 1.75 | 32 | 512 | 512 |
+| 227 | 1,890 | 14,078 | 17,384 | 24,198 | 1024 env. | 1.39 | 32 | 256 | 512 |
+| 427 | 939 | 6,722 | 5,067 | 5,914 | 256 env. | 1.17 | 32 | none tested | 256 |
+
+## Active manipulation: replay on CPU and GPU
+
+One episode: 17,080 physics steps of 1/480 s (35.6 s simulated), four facility tubes picked and placed. MuJoCo 4.1.0, MuJoCo Warp 4.1.0.
+
+| Device | Workers or environments | Episodes/s | Physics steps/s | Parts at rest in the container at the end | Episodes with all four |
+|---|---|---|---|---|---|
+| CPU, MuJoCo | 1 | 2.48 | 42,420 (42,011 to 42,437) | 15 of 16 | 3 of 4 |
+| CPU, MuJoCo | 8 | 18.87 | 322,349 (298,351 to 331,873) | 119 of 128 | 23 of 32 |
+| CPU, MuJoCo | 24 | 27.04 | 461,778 (458,359 to 462,630) | 347 of 384 | 66 of 96 |
+| GPU, MuJoCo Warp | 32 | 0.34 | 5,852 (5,842 to 5,867) | 112 of 128 (88 %) | 21 of 32 |
+| GPU, MuJoCo Warp | 64 | 0.65 | 11,109 (11,036 to 11,130) | 212 of 256 (83 %) | 38 of 64 |
+| GPU, MuJoCo Warp | 128 | 1.06 | 18,068 (17,982 to 18,165) | 412 of 512 (80 %) | 58 of 128 |
+| GPU, MuJoCo Warp | 256 | 1.69 | 28,914 (28,882 to 29,034) | 843 of 1024 (82 %) | 122 of 256 |
+| GPU, MuJoCo Warp | 512 | 2.71 | 46,348 (46,324 to 46,443) | 1702 of 2048 (83 %) | 261 of 512 |
+| GPU, MuJoCo Warp | 1024 | 3.56 | 60,807 (60,762 to 60,809) | 3433 of 4096 (84 %) | 534 of 1024 |
+| GPU, MuJoCo Warp | 2048 | 4.14 | 70,653 (70,613 to 70,666) | 6926 of 8192 (85 %) | 1112 of 2048 |
+| GPU, MuJoCo Warp | 4096 | 4.56 | 77,843 (77,829 to 77,845) | 13682 of 16384 (84 %) | 2115 of 4096 |
+
+| Environments | Episode time | Time per batch step | Steps/s per environment | GPU memory used | GPU utilisation, mean | First step | Overflow | Final part position against CPU, same seeds: median / largest | Same outcome as CPU |
+|---|---|---|---|---|---|---|---|---|---|
+| 32 | 93.4 (93.2 to 93.6) s | 5.47 ms | 182.9 | 727 MB | 15 % | 0.38 s | False | 32 / 217 mm (32 seeds) | 109 of 128 parts |
+| 64 | 98.4 (98.2 to 99.1) s | 5.76 ms | 173.6 | 759 MB | 24 % | 0.01 s | False | 33 / 325 mm (64 seeds) | 199 of 256 parts |
+| 128 | 121.0 (120.4 to 121.6) s | 7.08 ms | 141.2 | 823 MB | 37 % | 0.01 s | False | 32 / 300 mm (96 seeds) | 300 of 384 parts |
+| 256 | 151.2 (150.6 to 151.4) s | 8.85 ms | 112.9 | 919 MB | 46 % | 0.01 s | False | 31 / 193 mm (96 seeds) | 300 of 384 parts |
+| 512 | 188.7 (188.3 to 188.8) s | 11.05 ms | 90.5 | 1,111 MB | 61 % | 1.05 s | False | 32 / 225 mm (96 seeds) | 301 of 384 parts |
+| 1024 | 287.6 (287.6 to 287.8) s | 16.84 ms | 59.4 | 1,495 MB | 73 % | 0.02 s | False | 34 / 200 mm (96 seeds) | 308 of 384 parts |
+| 2048 | 495.1 (495.0 to 495.4) s | 28.99 ms | 34.5 | 2,295 MB | 82 % | 0.03 s | False | 30 / 224 mm (96 seeds) | 311 of 384 parts |
+| 4096 | 898.7 (898.7 to 898.9) s | 52.62 ms | 19.0 | 3,863 MB | 88 % | 0.05 s | False | 33 / 195 mm (96 seeds) | 302 of 384 parts |
+
+## CPU and GPU at the same time: work area with 127 loose parts
+
+23 MuJoCo processes on logical CPUs 2 to 15 (order [2, 4, 6, 8, 10, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 1, 3, 5, 7, 9, 11, 13, 15]), 2048 MuJoCo Warp environments driven from logical CPU 0. Phases of 8 s.
+
+| | Steps/s |
+|---|---|
+| CPU only | 35,944 |
+| GPU only | 41,384 |
+| Together: CPU part | 35,333 |
+| Together: GPU part | 36,377 |
+| Together: total | 71,892 |
+| Total against the sum of the separate runs | 0.92 |
+| Total against the better single device | 1.71 |
+
+## CPU and GPU at the same time: work area with 27 loose parts
+
+23 MuJoCo processes on logical CPUs 2 to 15 (order [2, 4, 6, 8, 10, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 1, 3, 5, 7, 9, 11, 13, 15]), 4096 MuJoCo Warp environments driven from logical CPU 0. Phases of 8 s.
+
+| | Steps/s |
+|---|---|
+| CPU only | 129,448 |
+| GPU only | 51,867 |
+| Together: CPU part | 130,273 |
+| Together: GPU part | 46,395 |
+| Together: total | 175,497 |
+| Total against the sum of the separate runs | 0.95 |
+| Total against the better single device | 1.33 |
+
 ## Calculated: cost of handling one part
 
 Measured: one rehearsal of a batch of 4 tubes (packing plan, pick, carry, place, weld grasp, 480 Hz) takes 0.477 core-seconds on one performance core of the workstation, 0.119 core-seconds per part.
@@ -117,61 +269,50 @@ Assumptions (constants in `scripts/make_hpc_tables.py`, none of them measured):
 - `multi_node_efficiency_independent_scenarios` = 0.85
 - `fixed_overhead_per_job_s` = 120.0
 - `allowance_factor_for_unmeasured_physics` = 10.0
-- `planning_value_core_hours_per_batch_of_40_parts` = 0.5
-- `parts_per_batch` = 40
-- `reference_facility_parts` = 20000
-- `rehearsals_per_plan` = 100
-- `plans` = 15
 
-| Cost basis | Core-seconds per part | Core-hours per batch of 40 parts | Share of the planning value |
-|---|---|---|---|
-| measured, workstation core | 0.119 | 0.0013 | 0.26 % |
-| measured, on the assumed HPC core | 0.298 | 0.0033 | 0.66 % |
-| with the allowance for unmeasured physics, HPC core | 2.979 | 0.0331 | 6.62 % |
-| planning value used so far | 45.000 | 0.5000 | 100.00 % |
+| Cost basis | Core-seconds per part | Core-seconds per batch of 4 parts |
+|---|---|---|
+| measured, workstation core | 0.119 | 0.48 |
+| measured, on the assumed HPC core | 0.298 | 1.19 |
+| with the allowance for unmeasured physics, HPC core | 2.979 | 11.92 |
 
 ## Calculated: computational requirements
 
-Each part is handled once. Core-hours.
+Each part is handled once per rehearsal. Core-hours.
 
-| Workload | Part handlings | measured, workstation core | measured, on the assumed HPC core | with the allowance for unmeasured physics, HPC core | planning value used so far |
-|---|---|---|---|---|---|
-| One work area (average of the reference facility: 14,161 components in 52 areas) | 272 | 0.0 | 0.0 | 0.2 | 3.4 |
-| One complete facility rehearsal, current model (14,161 components) | 14,161 | 0.5 | 1.2 | 11.7 | 177 |
-| One complete facility rehearsal, planned size (20,000 parts) | 20,000 | 0.7 | 1.7 | 16.6 | 250 |
-| Variations of one operational plan (100 rehearsals) | 2,000,000 | 66.2 | 166 | 1,655 | 25,000 |
-| 1,500 complete rehearsals (15 plans x 100) | 30,000,000 | 993 | 2,483 | 24,827 | 375,000 |
-| Skill development and uncertainty analysis: 50,000 test batches of 40 parts | 2,000,000 | 66.2 | 166 | 1,655 | 25,000 |
-| Engineer-in-the-loop changes: 40 changes x 1,000 test batches of 40 parts | 1,600,000 | 53.0 | 132 | 1,324 | 20,000 |
+| Workload | Part handlings | measured, workstation core | measured, on the assumed HPC core | with the allowance for unmeasured physics, HPC core |
+|---|---|---|---|---|
+| 1,000 rehearsals of one batch of 4 parts (repeated trials, parameter sweep) | 4,000 | 0.132 | 0.331 | 3.31 |
+| One work area (average of the reference facility: 14,161 components in 52 areas) | 272 | 0.009 | 0.023 | 0.225 |
+| One complete rehearsal of the reference facility (14,161 components) | 14,161 | 0.469 | 1.17 | 11.7 |
+| 100 rehearsals of the reference facility (variations of one operational plan) | 1,416,100 | 46.9 | 117 | 1,172 |
+| 1,000 rehearsals of the reference facility | 14,161,000 | 469 | 1,172 | 11,719 |
 
 ## Calculated: execution time on a distributed-memory system
 
-T(N) = W / (N x 0.85) + 120 s, with W in core-seconds of the assumed HPC core, 0.85 the assumed efficiency for independent scenarios on many nodes and 120 s fixed overhead per job. Queue waiting is not included. These are projections, not measurements.
+T(N) = W / (N x 0.85) + 120 s, with W in core-seconds, 0.85 the assumed efficiency for independent scenarios on many nodes and 120 s fixed overhead per job. Queue waiting is not included. These are projections, not measurements.
 
 Cost basis: measured, on the assumed HPC core (0.30 core-seconds per part).
 
 | Workload | Core-hours | 128 cores | 512 cores | 1,024 cores | 3,072 cores |
 |---|---|---|---|---|---|
-| 1,000 test batches of 40 parts | 3.3 | 3.8 min | 2.5 min | 2.2 min | 2.1 min |
-| One facility rehearsal (20,000 parts) | 1.7 | 2.9 min | 2.2 min | 2.1 min | 2.0 min |
-| 100 rehearsals of one plan | 165.5 | 93.3 min | 24.8 min | 13.4 min | 5.8 min |
-| 1,500 rehearsals | 2,482.7 | 22.9 h | 5.7 h | 2.9 h | 59.0 min |
+| 1,000 rehearsals of one batch of 4 parts (repeated trials, parameter sweep) | 0.331 | 2.2 min | 2.0 min | 2.0 min | 2.0 min |
+| One work area (average of the reference facility: 14,161 components in 52 areas) | 0.023 | 2.0 min | 2.0 min | 2.0 min | 2.0 min |
+| One complete rehearsal of the reference facility (14,161 components) | 1.17 | 2.6 min | 2.2 min | 2.1 min | 2.0 min |
+| 100 rehearsals of the reference facility (variations of one operational plan) | 117 | 66.6 min | 18.2 min | 10.1 min | 4.7 min |
+| 1,000 rehearsals of the reference facility | 1,172 | 10.8 h | 2.7 h | 82.8 min | 28.9 min |
 
 Cost basis: with the allowance for unmeasured physics, HPC core (2.98 core-seconds per part).
 
 | Workload | Core-hours | 128 cores | 512 cores | 1,024 cores | 3,072 cores |
 |---|---|---|---|---|---|
-| 1,000 test batches of 40 parts | 33.1 | 20.3 min | 6.6 min | 4.3 min | 2.8 min |
-| One facility rehearsal (20,000 parts) | 16.6 | 11.1 min | 4.3 min | 3.1 min | 2.4 min |
-| 100 rehearsals of one plan | 1,655.1 | 15.2 h | 3.8 h | 116.1 min | 40.0 min |
-| 1,500 rehearsals | 24,827.0 | 9.5 days | 2.4 days | 28.6 h | 9.5 h |
+| 1,000 rehearsals of one batch of 4 parts (repeated trials, parameter sweep) | 3.31 | 3.8 min | 2.5 min | 2.2 min | 2.1 min |
+| One work area (average of the reference facility: 14,161 components in 52 areas) | 0.225 | 2.1 min | 2.0 min | 2.0 min | 2.0 min |
+| One complete rehearsal of the reference facility (14,161 components) | 11.7 | 8.5 min | 3.6 min | 2.8 min | 2.3 min |
+| 100 rehearsals of the reference facility (variations of one operational plan) | 1,172 | 10.8 h | 2.7 h | 82.8 min | 28.9 min |
+| 1,000 rehearsals of the reference facility | 11,719 | 4.5 days | 27.0 h | 13.5 h | 4.5 h |
 
-Cost basis: planning value used so far (45.00 core-seconds per part).
+## Calculated: GPU hours
 
-| Workload | Core-hours | 128 cores | 512 cores | 1,024 cores | 3,072 cores |
-|---|---|---|---|---|---|
-| 1,000 test batches of 40 parts | 500.0 | 4.6 h | 70.9 min | 36.5 min | 13.5 min |
-| One facility rehearsal (20,000 parts) | 250.0 | 2.3 h | 36.5 min | 19.2 min | 7.7 min |
-| 100 rehearsals of one plan | 25,000.0 | 9.6 days | 2.4 days | 28.8 h | 9.6 h |
-| 1,500 rehearsals | 375,000.0 | 143.6 days | 35.9 days | 18.0 days | 6.0 days |
+Measured on the RTX 4090: 77,843 environment steps per second with 4096 environments of the manipulation scene, 4.56 replayed episodes per second. At this rate one GPU-hour is 2.80e+08 environment steps or 16,407 replayed episodes. No compute GPU (A100, H100, H200) was measured; their rate for this workload is unknown.
 

@@ -3,12 +3,7 @@
   "hpc_core_speed_relative_to_workstation_performance_core": 0.4,
   "multi_node_efficiency_independent_scenarios": 0.85,
   "fixed_overhead_per_job_s": 120.0,
-  "allowance_factor_for_unmeasured_physics": 10.0,
-  "planning_value_core_hours_per_batch_of_40_parts": 0.5,
-  "parts_per_batch": 40,
-  "reference_facility_parts": 20000,
-  "rehearsals_per_plan": 100,
-  "plans": 15
+  "allowance_factor_for_unmeasured_physics": 10.0
  },
  "strong_manipulation": [
   {
@@ -308,89 +303,251 @@
    "relative": 10.737989467023473
   }
  },
+ "cpu_vs_gpu_area": [
+  {
+   "parts": 27,
+   "cpu": {
+    "1": 11632.059308155774,
+    "8": 89347.91483452784,
+    "24": 137829.10901088757
+   },
+   "gpu_best": 52377.70583894525,
+   "gpu_best_worlds": 4096
+  },
+  {
+   "parts": 77,
+   "cpu": {
+    "1": 5189.072327706448,
+    "8": 40397.98346431576,
+    "24": 58537.33517412134
+   },
+   "gpu_best": 34591.758193197835,
+   "gpu_best_worlds": 4096
+  },
+  {
+   "parts": 127,
+   "cpu": {
+    "1": 3346.1828024819633,
+    "8": 25730.318752507617,
+    "24": 33249.73733383123
+   },
+   "gpu_best": 58116.671903879695,
+   "gpu_best_worlds": 2048
+  },
+  {
+   "parts": 227,
+   "cpu": {
+    "1": 1889.878043387653,
+    "8": 14078.142369233423,
+    "24": 17384.1012452251
+   },
+   "gpu_best": 24197.921789209395,
+   "gpu_best_worlds": 1024
+  },
+  {
+   "parts": 427,
+   "cpu": {
+    "1": 939.3297097277823,
+    "8": 6722.243016324581,
+    "24": 5067.371898012139
+   },
+   "gpu_best": 5913.909798756473,
+   "gpu_best_worlds": 256
+  }
+ ],
+ "manipulation_replay": {
+  "cpu": [
+   {
+    "workers": 1,
+    "episodes_per_s_median": 2.483578928719692,
+    "steps_per_s_median": 42419.528102532335
+   },
+   {
+    "workers": 8,
+    "episodes_per_s_median": 18.872893525819592,
+    "steps_per_s_median": 322349.0214209986
+   },
+   {
+    "workers": 24,
+    "episodes_per_s_median": 27.036162309342703,
+    "steps_per_s_median": 461777.6522435734
+   }
+  ],
+  "gpu": [
+   {
+    "worlds": 32,
+    "episodes_per_s": 0.3426170671310995,
+    "world_steps_per_s_median": 5851.899506599179
+   },
+   {
+    "worlds": 64,
+    "episodes_per_s": 0.6504096611561653,
+    "world_steps_per_s_median": 11108.997012547303
+   },
+   {
+    "worlds": 128,
+    "episodes_per_s": 1.057843725210004,
+    "world_steps_per_s_median": 18067.97082658687
+   },
+   {
+    "worlds": 256,
+    "episodes_per_s": 1.692838450450196,
+    "world_steps_per_s_median": 28913.68073368935
+   },
+   {
+    "worlds": 512,
+    "episodes_per_s": 2.713611900945765,
+    "world_steps_per_s_median": 46348.49126815366
+   },
+   {
+    "worlds": 1024,
+    "episodes_per_s": 3.5601116201605048,
+    "world_steps_per_s_median": 60806.70647234142
+   },
+   {
+    "worlds": 2048,
+    "episodes_per_s": 4.136579424858886,
+    "world_steps_per_s_median": 70652.77657658976
+   },
+   {
+    "worlds": 4096,
+    "episodes_per_s": 4.557571235631634,
+    "world_steps_per_s_median": 77843.3167045883
+   }
+  ]
+ },
+ "hybrid_127": {
+  "cpu_only_steps_per_s": 35944.06341565518,
+  "gpu_only_world_steps_per_s": 41383.530682053104,
+  "together_cpu_steps_per_s": 35333.395872149966,
+  "together_gpu_world_steps_per_s": 36377.14987332946,
+  "together_total": 71891.8060449642,
+  "sum_of_separate": 77390.18528306989,
+  "together_over_sum_of_separate": 0.9154003700202817,
+  "together_over_best_single": 1.7064905935362418
+ },
+ "hybrid_27": {
+  "cpu_only_steps_per_s": 129448.1828334577,
+  "gpu_only_world_steps_per_s": 51866.50193183289,
+  "together_cpu_steps_per_s": 130272.59346462235,
+  "together_gpu_world_steps_per_s": 46395.138003412176,
+  "together_total": 175496.62429585127,
+  "sum_of_separate": 182460.08667235443,
+  "together_over_sum_of_separate": 0.9548527200885297,
+  "together_over_best_single": 1.328995270615006
+ },
  "unit_cost_core_s_per_part": {
   "measured, workstation core": 0.11916950597224059,
   "measured, on the assumed HPC core": 0.29792376493060146,
-  "with the allowance for unmeasured physics, HPC core": 2.9792376493060146,
-  "planning value used so far": 45.0
+  "with the allowance for unmeasured physics, HPC core": 2.9792376493060146
  },
  "episode_core_s": 0.47667802388896235,
  "requirements": [
+  {
+   "workload": "1,000 rehearsals of one batch of 4 parts (repeated trials, parameter sweep)",
+   "part_handlings": 4000,
+   "core_hours": {
+    "measured, workstation core": 0.13241056219137842,
+    "measured, on the assumed HPC core": 0.3310264054784461,
+    "with the allowance for unmeasured physics, HPC core": 3.3102640547844606
+   }
+  },
   {
    "workload": "One work area (average of the reference facility: 14,161 components in 52 areas)",
    "part_handlings": 272.3269230769231,
    "core_hours": {
     "measured, workstation core": 0.009014740246115913,
     "measured, on the assumed HPC core": 0.022536850615289785,
-    "with the allowance for unmeasured physics, HPC core": 0.22536850615289786,
-    "planning value used so far": 3.4040865384615384
+    "with the allowance for unmeasured physics, HPC core": 0.22536850615289786
    }
   },
   {
-   "workload": "One complete facility rehearsal, current model (14,161 components)",
+   "workload": "One complete rehearsal of the reference facility (14,161 components)",
    "part_handlings": 14161,
    "core_hours": {
     "measured, workstation core": 0.46876649279802746,
     "measured, on the assumed HPC core": 1.1719162319950687,
-    "with the allowance for unmeasured physics, HPC core": 11.719162319950687,
-    "planning value used so far": 177.0125
+    "with the allowance for unmeasured physics, HPC core": 11.719162319950687
    }
   },
   {
-   "workload": "One complete facility rehearsal, planned size (20,000 parts)",
-   "part_handlings": 20000,
+   "workload": "100 rehearsals of the reference facility (variations of one operational plan)",
+   "part_handlings": 1416100,
    "core_hours": {
-    "measured, workstation core": 0.6620528109568922,
-    "measured, on the assumed HPC core": 1.6551320273922303,
-    "with the allowance for unmeasured physics, HPC core": 16.551320273922304,
-    "planning value used so far": 250.0
+    "measured, workstation core": 46.87664927980275,
+    "measured, on the assumed HPC core": 117.19162319950686,
+    "with the allowance for unmeasured physics, HPC core": 1171.9162319950688
    }
   },
   {
-   "workload": "Variations of one operational plan (100 rehearsals)",
-   "part_handlings": 2000000,
+   "workload": "1,000 rehearsals of the reference facility",
+   "part_handlings": 14161000,
    "core_hours": {
-    "measured, workstation core": 66.20528109568922,
-    "measured, on the assumed HPC core": 165.51320273922303,
-    "with the allowance for unmeasured physics, HPC core": 1655.1320273922304,
-    "planning value used so far": 25000.0
-   }
-  },
-  {
-   "workload": "1,500 complete rehearsals (15 plans x 100)",
-   "part_handlings": 30000000,
-   "core_hours": {
-    "measured, workstation core": 993.0792164353383,
-    "measured, on the assumed HPC core": 2482.6980410883457,
-    "with the allowance for unmeasured physics, HPC core": 24826.980410883454,
-    "planning value used so far": 375000.0
-   }
-  },
-  {
-   "workload": "Skill development and uncertainty analysis: 50,000 test batches of 40 parts",
-   "part_handlings": 2000000,
-   "core_hours": {
-    "measured, workstation core": 66.20528109568922,
-    "measured, on the assumed HPC core": 165.51320273922303,
-    "with the allowance for unmeasured physics, HPC core": 1655.1320273922304,
-    "planning value used so far": 25000.0
-   }
-  },
-  {
-   "workload": "Engineer-in-the-loop changes: 40 changes x 1,000 test batches of 40 parts",
-   "part_handlings": 1600000,
-   "core_hours": {
-    "measured, workstation core": 52.96422487655137,
-    "measured, on the assumed HPC core": 132.41056219137843,
-    "with the allowance for unmeasured physics, HPC core": 1324.1056219137843,
-    "planning value used so far": 20000.0
+    "measured, workstation core": 468.76649279802746,
+    "measured, on the assumed HPC core": 1171.9162319950688,
+    "with the allowance for unmeasured physics, HPC core": 11719.162319950687
    }
   }
  ],
  "projections": [
   {
    "basis": "measured, on the assumed HPC core",
-   "workload": "1,000 test batches of 40 parts",
+   "workload": "1,000 rehearsals of one batch of 4 parts (repeated trials, parameter sweep)",
+   "core_hours": 0.3310264054784461,
+   "time_s": {
+    "128": 130.95307959303682,
+    "512": 122.7382698982592,
+    "1024": 121.3691349491296,
+    "3072": 120.45637831637653
+   }
+  },
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "One work area (average of the reference facility: 14,161 components in 52 areas)",
+   "core_hours": 0.022536850615289785,
+   "time_s": {
+    "128": 120.74570461594709,
+    "512": 120.18642615398677,
+    "1024": 120.09321307699338,
+    "3072": 120.03107102566446
+   }
+  },
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "One complete rehearsal of the reference facility (14,161 components)",
+   "core_hours": 1.1719162319950687,
+   "time_s": {
+    "128": 158.7766400292486,
+    "512": 129.69416000731215,
+    "1024": 124.84708000365607,
+    "3072": 121.61569333455202
+   }
+  },
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "100 rehearsals of the reference facility (variations of one operational plan)",
+   "core_hours": 117.19162319950686,
+   "time_s": {
+    "128": 3997.6640029248597,
+    "512": 1089.4160007312148,
+    "1024": 604.7080003656074,
+    "3072": 281.56933345520247
+   }
+  },
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "1,000 rehearsals of the reference facility",
+   "core_hours": 1171.9162319950688,
+   "time_s": {
+    "128": 38896.6400292486,
+    "512": 9814.16000731215,
+    "1024": 4967.080003656075,
+    "3072": 1735.693334552025
+   }
+  },
+  {
+   "basis": "with the allowance for unmeasured physics, HPC core",
+   "workload": "1,000 rehearsals of one batch of 4 parts (repeated trials, parameter sweep)",
    "core_hours": 3.3102640547844606,
    "time_s": {
     "128": 229.53079593036819,
@@ -400,125 +557,53 @@
    }
   },
   {
-   "basis": "measured, on the assumed HPC core",
-   "workload": "One facility rehearsal (20,000 parts)",
-   "core_hours": 1.6551320273922303,
+   "basis": "with the allowance for unmeasured physics, HPC core",
+   "workload": "One work area (average of the reference facility: 14,161 components in 52 areas)",
+   "core_hours": 0.22536850615289786,
    "time_s": {
-    "128": 174.7653979651841,
-    "512": 133.69134949129602,
-    "1024": 126.84567474564801,
-    "3072": 122.28189158188268
-   }
-  },
-  {
-   "basis": "measured, on the assumed HPC core",
-   "workload": "100 rehearsals of one plan",
-   "core_hours": 165.51320273922303,
-   "time_s": {
-    "128": 5596.539796518409,
-    "512": 1489.1349491296023,
-    "1024": 804.5674745648012,
-    "3072": 348.1891581882671
-   }
-  },
-  {
-   "basis": "measured, on the assumed HPC core",
-   "workload": "1,500 rehearsals",
-   "core_hours": 2482.6980410883457,
-   "time_s": {
-    "128": 82268.09694777614,
-    "512": 20657.024236944035,
-    "1024": 10388.512118472017,
-    "3072": 3542.8373728240063
+    "128": 127.45704615947089,
+    "512": 121.86426153986773,
+    "1024": 120.93213076993386,
+    "3072": 120.31071025664463
    }
   },
   {
    "basis": "with the allowance for unmeasured physics, HPC core",
-   "workload": "1,000 test batches of 40 parts",
-   "core_hours": 33.10264054784461,
+   "workload": "One complete rehearsal of the reference facility (14,161 components)",
+   "core_hours": 11.719162319950687,
    "time_s": {
-    "128": 1215.3079593036819,
-    "512": 393.82698982592046,
-    "1024": 256.91349491296023,
-    "3072": 165.63783163765342
+    "128": 507.76640029248597,
+    "512": 216.9416000731215,
+    "1024": 168.47080003656075,
+    "3072": 136.15693334552026
    }
   },
   {
    "basis": "with the allowance for unmeasured physics, HPC core",
-   "workload": "One facility rehearsal (20,000 parts)",
-   "core_hours": 16.551320273922304,
+   "workload": "100 rehearsals of the reference facility (variations of one operational plan)",
+   "core_hours": 1171.9162319950688,
    "time_s": {
-    "128": 667.6539796518409,
-    "512": 256.91349491296023,
-    "1024": 188.45674745648012,
-    "3072": 142.8189158188267
+    "128": 38896.6400292486,
+    "512": 9814.16000731215,
+    "1024": 4967.080003656075,
+    "3072": 1735.693334552025
    }
   },
   {
    "basis": "with the allowance for unmeasured physics, HPC core",
-   "workload": "100 rehearsals of one plan",
-   "core_hours": 1655.1320273922304,
+   "workload": "1,000 rehearsals of the reference facility",
+   "core_hours": 11719.162319950687,
    "time_s": {
-    "128": 54885.39796518409,
-    "512": 13811.349491296023,
-    "1024": 6965.674745648012,
-    "3072": 2401.891581882671
-   }
-  },
-  {
-   "basis": "with the allowance for unmeasured physics, HPC core",
-   "workload": "1,500 rehearsals",
-   "core_hours": 24826.980410883454,
-   "time_s": {
-    "128": 821600.9694777614,
-    "512": 205490.24236944036,
-    "1024": 102805.12118472018,
-    "3072": 34348.37372824006
-   }
-  },
-  {
-   "basis": "planning value used so far",
-   "workload": "1,000 test batches of 40 parts",
-   "core_hours": 500.0,
-   "time_s": {
-    "128": 16664.117647058825,
-    "512": 4256.029411764706,
-    "1024": 2188.014705882353,
-    "3072": 809.3382352941177
-   }
-  },
-  {
-   "basis": "planning value used so far",
-   "workload": "One facility rehearsal (20,000 parts)",
-   "core_hours": 250.0,
-   "time_s": {
-    "128": 8392.058823529413,
-    "512": 2188.014705882353,
-    "1024": 1154.0073529411766,
-    "3072": 464.66911764705884
-   }
-  },
-  {
-   "basis": "planning value used so far",
-   "workload": "100 rehearsals of one plan",
-   "core_hours": 25000.0,
-   "time_s": {
-    "128": 827325.8823529412,
-    "512": 206921.4705882353,
-    "1024": 103520.73529411765,
-    "3072": 34586.91176470589
-   }
-  },
-  {
-   "basis": "planning value used so far",
-   "workload": "1,500 rehearsals",
-   "core_hours": 375000.0,
-   "time_s": {
-    "128": 12408208.235294119,
-    "512": 3102142.0588235296,
-    "1024": 1551131.0294117648,
-    "3072": 517123.67647058825
+    "128": 387886.40029248595,
+    "512": 97061.60007312149,
+    "1024": 48590.800036560744,
+    "3072": 16276.93334552025
    }
   }
- ]
+ ],
+ "gpu_hour": {
+  "env_steps_per_gpu_hour_rtx4090": 280235940.1365179,
+  "episodes_per_gpu_hour_rtx4090": 16407.25644827388,
+  "worlds": 4096
+ }
 }

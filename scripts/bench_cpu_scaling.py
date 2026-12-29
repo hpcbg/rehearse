@@ -54,11 +54,11 @@ def run_once(p, cpus, wl_name, wl_kw, mode, n_tasks, per_worker):
     ps = [ctx.Process(target=worker, args=(k, cpus[k], wl_name, wl_kw, lists[k], q, ready, start, results)) for k in range(p)]
     t_launch = time.perf_counter()
     [x.start() for x in ps]
-    inits = [ready.get() for _ in ps]
+    inits = WL.collect(ready, ps, what="worker initialisation")
     init_wall = time.perf_counter() - t_launch
     t0 = time.perf_counter()
     start.set()
-    res = [results.get() for _ in ps]
+    res = WL.collect(results, ps, what="worker results")
     [x.join() for x in ps]
     tasks = [t for r in res for t in r["tasks"]]
     T = max(r["end"] for r in res) - t0

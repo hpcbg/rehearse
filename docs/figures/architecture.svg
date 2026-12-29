@@ -31,8 +31,8 @@
 <rect x="60" y="450" width="320" height="140" fill="white" stroke="#3f8a3a" stroke-width="3"/>
 <text x="74" y="480" font-size="18" font-weight="bold" fill="#1d2733">Work package</text>
 <text x="74" y="510" font-size="16" fill="#5b6875">select area and detached parts,</text>
-<text x="74" y="534" font-size="16" fill="#5b6875">check payload and grip limits</text>
-<text x="74" y="558" font-size="16" fill="#5b6875">scripts/run_work_package.py</text>
+<text x="74" y="534" font-size="16" fill="#5b6875">check limits, build skill scenes</text>
+<text x="74" y="558" font-size="16" fill="#5b6875">from the facility parts</text>
 <rect x="400" y="450" width="320" height="140" fill="white" stroke="#3f8a3a" stroke-width="3"/>
 <text x="414" y="480" font-size="18" font-weight="bold" fill="#1d2733">Robot controller</text>
 <text x="414" y="510" font-size="16" fill="#5b6875">WISEPACK placement sequence</text>
@@ -40,9 +40,9 @@
 <text x="414" y="558" font-size="16" fill="#5b6875">code drives both simulators</text>
 <rect x="740" y="450" width="320" height="140" fill="white" stroke="#3f8a3a" stroke-width="3"/>
 <text x="754" y="480" font-size="18" font-weight="bold" fill="#1d2733">Robot skill: pick and place</text>
-<text x="754" y="510" font-size="16" fill="#5b6875">detached tubes, compact arm,</text>
-<text x="754" y="534" font-size="16" fill="#5b6875">one container: developed and</text>
-<text x="754" y="558" font-size="16" fill="#5b6875">measured in both simulators</text>
+<text x="754" y="510" font-size="16" fill="#5b6875">the selected facility tubes,</text>
+<text x="754" y="534" font-size="16" fill="#5b6875">compact arm, one container:</text>
+<text x="754" y="558" font-size="16" fill="#5b6875">run in both simulators</text>
 <rect x="1080" y="450" width="320" height="140" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
 <text x="1094" y="480" font-size="18" font-weight="bold" fill="#5b6875">Further skills</text>
 <text x="1094" y="510" font-size="16" fill="#5b6875">cutting, tool change,</text>
@@ -71,14 +71,14 @@
 <rect x="1000" y="850" width="400" height="62" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
 <text x="1014" y="889" font-size="18" font-weight="bold" fill="#5b6875">H200-class GPUs (not tested here)</text>
 <rect x="40" y="1020" width="680" height="190" fill="white" stroke="#8a4a93" stroke-width="3"/>
-<text x="54" y="1050" font-size="18" font-weight="bold" fill="#1d2733">Parallel evaluation</text>
-<text x="54" y="1080" font-size="16" fill="#5b6875">independent instances of one area model:</text>
-<text x="54" y="1104" font-size="16" fill="#5b6875">N processes on CPU cores, N worlds on a GPU</text>
-<text x="54" y="1128" font-size="16" fill="#5b6875">scripts/bench_instances.py</text>
+<text x="54" y="1050" font-size="18" font-weight="bold" fill="#1d2733">Parallel evaluation on one workstation</text>
+<text x="54" y="1080" font-size="16" fill="#5b6875">independent rehearsal scenarios: strong and weak scaling</text>
+<text x="54" y="1104" font-size="16" fill="#5b6875">on CPU cores, batched environments on one GPU</text>
+<text x="54" y="1128" font-size="16" fill="#5b6875">scripts/run_hpc_benchmarks.sh, scripts/run_scenarios.py</text>
 <rect x="740" y="1020" width="680" height="190" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
 <text x="754" y="1050" font-size="18" font-weight="bold" fill="#5b6875">Scenario studies at scale</text>
-<text x="754" y="1080" font-size="16" fill="#5b6875">many dismantling sequences, layouts and robot</text>
-<text x="754" y="1104" font-size="16" fill="#5b6875">positions evaluated side by side on a supercomputer;</text>
+<text x="754" y="1080" font-size="16" fill="#5b6875">the same scenarios as job arrays on many nodes of a</text>
+<text x="754" y="1104" font-size="16" fill="#5b6875">supercomputer (Slurm examples prepared, not yet run);</text>
 <text x="754" y="1128" font-size="16" fill="#5b6875">learning of robot skills</text>
 <rect x="1480" y="90" width="380" height="250" fill="white" stroke="#2c8585" stroke-width="3"/>
 <text x="1494" y="120" font-size="18" font-weight="bold" fill="#1d2733">Interactive visualization</text>

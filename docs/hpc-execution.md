@@ -25,7 +25,7 @@ The facility ties scenarios together at a few points, and the execution model ke
 | Shared resources of the plan | cranes, transport routes, containers and buffer areas are used by several areas | decided at the facility planning level before the physics runs; a plan variant fixes them |
 | Repetitions and plan variants | none | fully independent: this is the bulk of the work |
 
-So one rehearsal of the facility is a set of chains (one per area), each chain a sequence of batches, each batch a set of independent perturbed scenarios. A study of R repetitions of P plans multiplies everything by R x P without adding any dependency. With 1,500 rehearsals of a facility with about 50 areas, many tens of thousands of chains are open at any time, far more than the cores of any allocation considered here, so the dependencies do not limit the use of the cores. They do set a floor on the wall time of a single rehearsal: the longest chain of one area.
+So one rehearsal of the facility is a set of chains (one per area), each chain a sequence of batches, each batch a set of independent perturbed scenarios. A study of R repetitions of P plans multiplies everything by R x P without adding any dependency. With a thousand rehearsals of a facility with about 50 areas, tens of thousands of chains are open at any time, far more than the cores of any allocation considered here, so the dependencies do not limit the use of the cores. They do set a floor on the wall time of a single rehearsal: the longest chain of one area.
 
 ## The unit of execution
 
@@ -66,7 +66,25 @@ Where a site limits array sizes, `hpc/slurm/scenarios_multinode.sbatch` does the
 
 ## Projected execution time
 
-PROJECTION_TABLE
+These are **projections, not measurements**. They are calculated by `scripts/make_hpc_tables.py` from one measured value and three assumptions:
+
+- measured: one batch rehearsal (four tubes planned, picked and placed) takes 0.477 core-seconds on one performance core of the workstation, 0.119 core-seconds per part;
+- assumed: one core of a supercomputer node does 0.40 of the work of that core;
+- assumed: independent scenarios on many nodes run with an efficiency of 0.85;
+- assumed: 120 s of fixed overhead per job.
+
+T(N) = W / (N x 0.85) + 120 s, without queue waiting.
+
+| Workload | Core-hours | 128 cores | 512 cores | 1,024 cores | 3,072 cores |
+|---|---|---|---|---|---|
+| 1,000 rehearsals of one batch of 4 parts | 0.33 | 2.2 min | 2.0 min | 2.0 min | 2.0 min |
+| One rehearsal of the reference facility (14,161 components) | 1.2 | 2.6 min | 2.2 min | 2.1 min | 2.0 min |
+| 100 rehearsals of the reference facility | 117 | 67 min | 18 min | 10 min | 4.7 min |
+| 1,000 rehearsals of the reference facility | 1,172 | 10.8 h | 2.7 h | 83 min | 29 min |
+
+This table covers only the skill that exists (pick and place of small tubes with a weld grasp). Cutting, friction grasping, heavy handling and transport are not in it and will cost more. [../results/hpc-resource-requirements.md](../results/hpc-resource-requirements.md) gives the same projection with an allowance factor of 10 for the unmeasured physics.
+
+Two things follow from the form of T(N). Small workloads are dominated by the fixed overhead, so more cores do not shorten them. And a single facility rehearsal has only about as many independent chains as areas in work, so the large core counts serve the studies with many repetitions and plan variants.
 
 ## Steps before any claim of multi-node scaling
 

@@ -23,6 +23,6 @@ The table, container and pipe segments of the reference workcell, and the planne
 
 ## Software used, not redistributed
 
-NVIDIA Isaac Sim 6.0.1 (NVIDIA licence terms), Newton 1.9.0, MuJoCo 4.2.0, MuJoCo Warp 4.1.0, Warp 1.20.1, OpenUSD 25.11, Viser 1.1.1. Each is installed separately under its own licence.
+NVIDIA Isaac Sim 6.0.1 (NVIDIA licence terms), Newton 1.9.0, MuJoCo 4.2.0, MuJoCo Warp 4.1.0, Warp 1.20.1, OpenUSD 25.11, Viser 1.1.1, Matplotlib 3.10.8 (figures of the scalability study). Each is installed separately under its own licence.
 
 Pictures and videos in this repository are outputs of these simulators showing REHEARSE's own models, the WISEPACK cell and the Franka Panda model.

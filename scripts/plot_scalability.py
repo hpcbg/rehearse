@@ -173,7 +173,8 @@ def gpu():
             ax.plot(ns, y, color=c, lw=2, marker=mk, ms=6, label=label)
     for n in ns:
         best = max(data[n]["gpu"], key=lambda r: r["world_steps_per_s_median"])
-        ax.annotate(f"{best['worlds']} env.", (n, best["world_steps_per_s_median"]), textcoords="offset points", xytext=(0, 7), fontsize=8, ha="center", color=MUTED)
+        top = best["world_steps_per_s_median"] > max(r["steps_per_s_median"] for r in data[n]["cpu"])
+        ax.annotate(f"{best['worlds']:,} env.", (n, best["world_steps_per_s_median"]), textcoords="offset points", xytext=(0, 8 if top else -19), fontsize=8, ha="center", color=MUTED)
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xticks(ns); ax.set_xticklabels([str(n) for n in ns]); ax.minorticks_off()
     ax.set(xlabel="Active loose parts in the work area (log scale)", ylabel="Environment steps per second (log scale)")
@@ -186,23 +187,26 @@ def manipulation():
     man = raw("manipulation_replay")
     if not man or not man["gpu"]:
         return
-    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    fig, ax = plt.subplots(figsize=(7.6, 4.8))
     g = man["gpu"]; w = [r["worlds"] for r in g]; y = [r["episodes_per_s"] for r in g]
-    ax.plot(w, y, color=ORANGE, lw=2, marker="s", ms=6, label="MuJoCo Warp, 1 GPU (replay)")
+    xr = w[-1] * 1.12
     styles = {1: (MUTED, "1 CPU core"), 8: (AQUA, "8 performance cores"), 24: (BLUE, "all 24 logical CPUs")}
     for r in man["cpu"]:
         c, lab = styles.get(r["workers"], (INK, f"{r['workers']} workers"))
-        ax.axhline(r["episodes_per_s_median"], color=c, lw=2, label=f"MuJoCo, {lab} (replay)")
-        ax.text(w[0] * 0.92, r["episodes_per_s_median"] * 1.08, f"{r['episodes_per_s_median']:.1f} /s", fontsize=8, color=MUTED)
+        v = r["episodes_per_s_median"]
+        ax.axhline(v, color=c, lw=2, label=f"MuJoCo, {lab}: recorded run replayed, {v:.1f} per second")
     cl = raw("strong_manipulation")
     if cl:
-        ax.axhline(cl["rows"][-1]["tasks_per_s_median"], color=BLUE, lw=1.5, ls=(0, (4, 3)), label=f"MuJoCo, {cl['rows'][-1]['workers']} logical CPUs, with planner and controller")
-    ax.annotate(f"{y[-1]:.1f} /s", (w[-1], y[-1]), textcoords="offset points", xytext=(-4, -14), fontsize=9, ha="right")
+        v = cl["rows"][-1]["tasks_per_s_median"]
+        ax.axhline(v, color=BLUE, lw=1.5, ls=(0, (4, 3)), label=f"MuJoCo, {cl['rows'][-1]['workers']} logical CPUs: closed loop with planner and controller, {v:.1f} per second")
+    ax.plot(w, y, color=ORANGE, lw=2, marker="s", ms=6, label=f"MuJoCo Warp, 1 GPU: recorded run replayed, up to {y[-1]:.1f} per second")
+    ax.text(xr, y[-1], f"{y[-1]:.1f}", fontsize=9, va="center")
     ax.set_xscale("log", base=2); ax.set_yscale("log")
-    ax.set_xticks(w); ax.set_xticklabels([str(x) for x in w])
+    ax.set_xticks(w); ax.set_xticklabels([f"{x:,}" for x in w]); ax.set_xlim(w[0] * 0.8, w[-1] * 1.5)
     ax.set(xlabel="Parallel environments on the GPU (log scale)", ylabel="Rehearsals of one batch per second (log scale)")
     ax.set_title("Active robotic manipulation: CPU against GPU")
-    ax.legend(loc="upper left", fontsize=8.5)
+    fig.tight_layout()
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=1, bbox_to_anchor=(0.5, 0.0), fontsize=9)
     save(fig, "cpu_vs_gpu_manipulation")
 
 

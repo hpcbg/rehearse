@@ -84,7 +84,7 @@ Files: `raw/instances_npp_036_add0.json`, `raw/instances_npp_036_add100.json`. N
 - A single world on the GPU is far slower than a single CPU core. The GPU pays off only with many worlds.
 - The worlds are identical copies at rest. No robot acts in them.
 
-## 5. Robotic handling of detached parts: one work package
+## 5. Robotic handling of detached parts: first work package (stand-in parts)
 
 `scripts/run_work_package.py`, work package `wp_npp_036_001`: the 27 detached parts of area `npp_036`, of which 11 are straight tubes within the limits of the compact arm and have a skill. The WISEPACK controller packs four tubes per run into the single container of the reference cell (weld grasp); three runs with perturbation seeds 0 to 2.
 
@@ -106,6 +106,32 @@ Assumptions and limits:
 - Three runs show that the chain works end to end. They are not a success rate. Phase 0 has the larger samples for this skill.
 - Picking, lifting, moving and placing are simulated. Cutting and transport between areas are not.
 - The two simulators do not give identical physics. The placement errors above differ, as they did in Phase 0.
+
+## 5b. Work package with the parts of the facility
+
+Work package `wp_npp_036_002`, made with the current `scripts/run_work_package.py`. Section 5 is kept as it was measured; this section replaces its first limit. The 11 selected tubes are read from the facility USD and put into the skill cell with their identifier, radius, length and estimated mass (`scripts/build_skill_scene.py`, scenes in `scenes/npp/stage_2_primary_circuit/skill/wp_npp_036_002/`), in three batches of 4, 4 and 3. Each batch is run once unperturbed and five times with perturbed start poses. A part is set to `packaged` only if the unperturbed run placed it.
+
+| | MuJoCo 4.2.0 | Isaac Sim 6.0.1 (PhysX, CPU) |
+|---|---|---|
+| Parts selected / placed in the unperturbed runs | 11 / 11 | 11 / 11 |
+| Parts set to `packaged` in the facility state | 11 | 11 |
+| Parts placed in the perturbed runs | 55 of 55 | 48 of 55 |
+| Position error of the placed tube, median per batch | 45, 37, 19 mm | 48, 20, 38 mm |
+| Computing time per pick, median per batch | 0.11, 0.10, 0.09 s CPU | 2.2, 2.3, 2.4 s wall |
+| Same seed repeated twice | identical, bit for bit | final positions differ by up to 9 mm |
+
+Parts: 3 tubes of 21 mm x 0.20 m (0.13 kg), 4 of 34 mm x 0.20 m (0.35 kg), 2 of 34 mm x 0.30 m (0.52 kg), 2 of 48 mm x 0.25 m (0.86 kg). MuJoCo reports the same radius, length and mass for the bodies it simulated; `tests/test_npp.py` compares the skill scenes with the facility model.
+
+Files: `raw/work_package_wp_npp_036_002_{mujoco,isaac}_batch_{1,2,3}.json`, `work-packages/wp_npp_036_002_{mujoco,isaac}.json`, state layers `scenes/npp/stage_2_primary_circuit/updates/wp_npp_036_002_*.usda`.
+
+Assumptions and limits:
+
+- Masses are estimates from size and an assumed density. Friction is that of the item material of the reference cell.
+- In Isaac Sim the WISEPACK scene builder creates the parts from the same list; it does not load the USD skill layer.
+- In six of the seven failed placements in Isaac Sim the tube had left the table before the arm came for it. No tube did so in MuJoCo. The cause was not investigated.
+- The other limits of section 5 hold: weld grasp, no cutting, no transport, no identical physics, an illustration of the chain and not a success rate.
+
+The computing cost of this skill over many scenarios, on CPU cores and on the GPU, is measured in [hpc-scalability-report.md](hpc-scalability-report.md).
 
 ## 6. Pictures and video
 

@@ -1,0 +1,101 @@
+{
+ "xml": "local_assets/bench/npp_036_add0.xml",
+ "hardware": {
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "physical_cores": 1,
+  "logical_cpus": 2,
+  "performance_cores_first_thread": [
+   0
+  ],
+  "performance_cores_second_thread": [
+   1
+  ],
+  "efficiency_cores": [],
+  "max_mhz": {
+   "performance_core": "5300"
+  },
+  "governor": "powersave",
+  "memory_mb": 64009,
+  "kernel": "7.0.0-43-generic",
+  "python": "3.12.3",
+  "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB, 580.196.07",
+  "load_average_at_start": 10.89990234375,
+  "time": "2026-12-29 14:16:02"
+ },
+ "mujoco": "4.1.0",
+ "mujoco_warp": "4.1.0",
+ "warp": "1.20.1",
+ "timestep_s": 0.004166666666666667,
+ "free_bodies": 27,
+ "worlds": 4096,
+ "cpu_workers": 23,
+ "cpu_worker_cpus": [
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  1,
+  3,
+  5,
+  7,
+  9,
+  11,
+  13,
+  15
+ ],
+ "gpu_process_cpu": 0,
+ "phase_seconds": 8.0,
+ "repeats": [
+  {
+   "cpu_only_steps_per_s": 129448.1828334577,
+   "gpu_only_world_steps_per_s": 53011.903838896746,
+   "together_cpu_steps_per_s": 130272.59346462235,
+   "together_gpu_world_steps_per_s": 49808.32099608822,
+   "together_total": 180080.91446071057,
+   "sum_of_separate": 182460.08667235443,
+   "together_over_sum_of_separate": 0.9869605881755599,
+   "together_over_best_single": 1.3911428536033967
+  },
+  {
+   "cpu_only_steps_per_s": 136071.91959616827,
+   "gpu_only_world_steps_per_s": 51866.50193183289,
+   "together_cpu_steps_per_s": 130495.23618573164,
+   "together_gpu_world_steps_per_s": 45001.388110119624,
+   "together_total": 175496.62429585127,
+   "sum_of_separate": 187938.42152800117,
+   "together_over_sum_of_separate": 0.9337985435282792,
+   "together_over_best_single": 1.289734317092659
+  },
+  {
+   "cpu_only_steps_per_s": 128537.76560843358,
+   "gpu_only_world_steps_per_s": 50365.3039384492,
+   "together_cpu_steps_per_s": 124430.94458561623,
+   "together_gpu_world_steps_per_s": 46395.138003412176,
+   "together_total": 170826.0825890284,
+   "sum_of_separate": 178903.06954688276,
+   "together_over_sum_of_separate": 0.9548527200885297,
+   "together_over_best_single": 1.328995270615006
+  }
+ ],
+ "median": {
+  "cpu_only_steps_per_s": 129448.1828334577,
+  "gpu_only_world_steps_per_s": 51866.50193183289,
+  "together_cpu_steps_per_s": 130272.59346462235,
+  "together_gpu_world_steps_per_s": 46395.138003412176,
+  "together_total": 175496.62429585127,
+  "sum_of_separate": 182460.08667235443,
+  "together_over_sum_of_separate": 0.9548527200885297,
+  "together_over_best_single": 1.328995270615006
+ }
+}
