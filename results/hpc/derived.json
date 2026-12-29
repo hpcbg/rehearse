@@ -1,0 +1,524 @@
+{
+ "assumptions": {
+  "hpc_core_speed_relative_to_workstation_performance_core": 0.4,
+  "multi_node_efficiency_independent_scenarios": 0.85,
+  "fixed_overhead_per_job_s": 120.0,
+  "allowance_factor_for_unmeasured_physics": 10.0,
+  "planning_value_core_hours_per_batch_of_40_parts": 0.5,
+  "parts_per_batch": 40,
+  "reference_facility_parts": 20000,
+  "rehearsals_per_plan": 100,
+  "plans": 15
+ },
+ "strong_manipulation": [
+  {
+   "workers": 1,
+   "T_s": 228.80545146670192,
+   "speedup": 1.0,
+   "efficiency": 1.0,
+   "steps_per_s": 33935.590040475894,
+   "tasks_per_s": 2.097852113763358
+  },
+  {
+   "workers": 2,
+   "T_s": 113.69388792011887,
+   "speedup": 2.012469233416138,
+   "efficiency": 1.006234616708069,
+   "steps_per_s": 68294.33087428084,
+   "tasks_per_s": 4.221862835205769
+  },
+  {
+   "workers": 4,
+   "T_s": 56.67265533283353,
+   "speedup": 4.037316588096104,
+   "efficiency": 1.009329147024026,
+   "steps_per_s": 137008.72059724224,
+   "tasks_per_s": 8.469693138269278
+  },
+  {
+   "workers": 8,
+   "T_s": 30.910825319122523,
+   "speedup": 7.402113955370671,
+   "efficiency": 0.9252642444213339,
+   "steps_per_s": 251195.10462234457,
+   "tasks_per_s": 15.528540407591613
+  },
+  {
+   "workers": 12,
+   "T_s": 25.868286629207432,
+   "speedup": 8.845017636705853,
+   "efficiency": 0.7370848030588211,
+   "steps_per_s": 300160.89242002874,
+   "tasks_per_s": 18.55553894543755
+  },
+  {
+   "workers": 16,
+   "T_s": 22.27582062780857,
+   "speedup": 10.271471264275982,
+   "efficiency": 0.6419669540172489,
+   "steps_per_s": 348568.4379369984,
+   "tasks_per_s": 21.54802770322096
+  },
+  {
+   "workers": 24,
+   "T_s": 20.391555208247155,
+   "speedup": 11.220598386442045,
+   "efficiency": 0.46752493276841856,
+   "steps_per_s": 380777.62685112254,
+   "tasks_per_s": 23.539156042687168
+  }
+ ],
+ "weak_manipulation": [
+  {
+   "workers": 1,
+   "T_s": 9.408566235098988,
+   "weak_efficiency": 1.0,
+   "tasks_per_s": 2.1257224002302597
+  },
+  {
+   "workers": 2,
+   "T_s": 9.44019954605028,
+   "weak_efficiency": 0.9966490845032479,
+   "tasks_per_s": 4.23719856819507
+  },
+  {
+   "workers": 4,
+   "T_s": 9.51901681907475,
+   "weak_efficiency": 0.988396849582781,
+   "tasks_per_s": 8.404229293900546
+  },
+  {
+   "workers": 8,
+   "T_s": 10.417149274144322,
+   "weak_efficiency": 0.9031805139292122,
+   "tasks_per_s": 15.359288399286436
+  },
+  {
+   "workers": 12,
+   "T_s": 20.011971773114055,
+   "weak_efficiency": 0.4701468871617804,
+   "tasks_per_s": 11.9928212332599
+  },
+  {
+   "workers": 16,
+   "T_s": 20.231286142021418,
+   "weak_efficiency": 0.46505032695657017,
+   "tasks_per_s": 15.8170863559358
+  },
+  {
+   "workers": 24,
+   "T_s": 22.226725097745657,
+   "weak_efficiency": 0.42329970761429225,
+   "tasks_per_s": 21.595624091678893
+  }
+ ],
+ "strong_area_127": [
+  {
+   "workers": 1,
+   "T_s": 63.121325860731304,
+   "speedup": 1.0,
+   "efficiency": 1.0,
+   "steps_per_s": 3650.113441982295,
+   "tasks_per_s": 3.0417612016519127
+  },
+  {
+   "workers": 2,
+   "T_s": 31.551755922846496,
+   "speedup": 2.0005645966291663,
+   "efficiency": 1.0002822983145832,
+   "steps_per_s": 7302.287725710007,
+   "tasks_per_s": 6.085239771425006
+  },
+  {
+   "workers": 4,
+   "T_s": 16.19171531824395,
+   "speedup": 3.898371767295686,
+   "efficiency": 0.9745929418239215,
+   "steps_per_s": 14229.49918965026,
+   "tasks_per_s": 11.857915991375217
+  },
+  {
+   "workers": 8,
+   "T_s": 8.764312255196273,
+   "speedup": 7.202085460077863,
+   "efficiency": 0.9002606825097329,
+   "steps_per_s": 26288.42894813545,
+   "tasks_per_s": 21.90702412344621
+  },
+  {
+   "workers": 12,
+   "T_s": 7.095437541604042,
+   "speedup": 8.89604418200004,
+   "efficiency": 0.7413370151666699,
+   "steps_per_s": 32471.570449186736,
+   "tasks_per_s": 27.059642040988948
+  },
+  {
+   "workers": 16,
+   "T_s": 6.276681846007705,
+   "speedup": 10.056480065319821,
+   "efficiency": 0.6285300040824888,
+   "steps_per_s": 36707.293065450875,
+   "tasks_per_s": 30.589410887875726
+  },
+  {
+   "workers": 24,
+   "T_s": 5.9598267138935626,
+   "speedup": 10.59113442234532,
+   "efficiency": 0.44129726759772164,
+   "steps_per_s": 38658.84212084404,
+   "tasks_per_s": 32.215701767370035
+  }
+ ],
+ "weak_area_127": [
+  {
+   "workers": 1,
+   "T_s": 3.2721612406894565,
+   "weak_efficiency": 1.0,
+   "tasks_per_s": 3.056084118242585
+  },
+  {
+   "workers": 2,
+   "T_s": 3.2807687669992447,
+   "weak_efficiency": 0.9973763691009345,
+   "tasks_per_s": 6.09613216303964
+  },
+  {
+   "workers": 4,
+   "T_s": 3.3350962423719466,
+   "weak_efficiency": 0.9811294795985467,
+   "tasks_per_s": 11.993656882162922
+  },
+  {
+   "workers": 8,
+   "T_s": 3.6647325879894197,
+   "weak_efficiency": 0.8928785831232124,
+   "tasks_per_s": 21.82969645921433
+  },
+  {
+   "workers": 12,
+   "T_s": 6.5478326310403645,
+   "weak_efficiency": 0.49973196095110833,
+   "tasks_per_s": 18.32667491089087
+  },
+  {
+   "workers": 16,
+   "T_s": 6.68338825320825,
+   "weak_efficiency": 0.4895961624133851,
+   "tasks_per_s": 23.939952900865013
+  },
+  {
+   "workers": 24,
+   "T_s": 7.804595269262791,
+   "weak_efficiency": 0.41926084925586915,
+   "tasks_per_s": 30.751114147482244
+  }
+ ],
+ "cores_manipulation": {
+  "1 performance core": {
+   "workers": 1,
+   "tasks_per_s": 2.1082543730952104,
+   "relative": 1.0
+  },
+  "1 efficiency core": {
+   "workers": 1,
+   "tasks_per_s": 1.1268841727106014,
+   "relative": 0.5345105349200243
+  },
+  "1 performance core, both hardware threads": {
+   "workers": 2,
+   "tasks_per_s": 2.5728949316145093,
+   "relative": 1.2203911275835002
+  },
+  "8 performance cores, one thread each": {
+   "workers": 8,
+   "tasks_per_s": 15.70176554753282,
+   "relative": 7.447756659686396
+  },
+  "8 efficiency cores": {
+   "workers": 8,
+   "tasks_per_s": 8.613863635853598,
+   "relative": 4.085780039534437
+  },
+  "4 performance cores, both threads": {
+   "workers": 8,
+   "tasks_per_s": 9.734769599556843,
+   "relative": 4.617454954102549
+  },
+  "8 performance + 8 efficiency cores": {
+   "workers": 16,
+   "tasks_per_s": 21.04309251444757,
+   "relative": 9.981287259731085
+  },
+  "8 performance cores, both threads": {
+   "workers": 16,
+   "tasks_per_s": 17.524238166966285,
+   "relative": 8.312202925132922
+  },
+  "all 24 logical CPUs": {
+   "workers": 24,
+   "tasks_per_s": 23.20881312401103,
+   "relative": 11.00854499352337
+  }
+ },
+ "cores_area": {
+  "1 performance core": {
+   "workers": 1,
+   "tasks_per_s": 3.041167328901549,
+   "relative": 1.0
+  },
+  "1 efficiency core": {
+   "workers": 1,
+   "tasks_per_s": 1.8322049121739543,
+   "relative": 0.602467642855987
+  },
+  "1 performance core, both hardware threads": {
+   "workers": 2,
+   "tasks_per_s": 3.5460115231168987,
+   "relative": 1.1660034255325558
+  },
+  "8 performance cores, one thread each": {
+   "workers": 8,
+   "tasks_per_s": 21.93363448803819,
+   "relative": 7.212241917632492
+  },
+  "8 efficiency cores": {
+   "workers": 8,
+   "tasks_per_s": 13.039348364861898,
+   "relative": 4.28761293104238
+  },
+  "4 performance cores, both threads": {
+   "workers": 8,
+   "tasks_per_s": 13.327542466520939,
+   "relative": 4.382377233854727
+  },
+  "8 performance + 8 efficiency cores": {
+   "workers": 16,
+   "tasks_per_s": 31.00165257314759,
+   "relative": 10.193997639829046
+  },
+  "8 performance cores, both threads": {
+   "workers": 16,
+   "tasks_per_s": 25.002010916038216,
+   "relative": 8.221188843649978
+  },
+  "all 24 logical CPUs": {
+   "workers": 24,
+   "tasks_per_s": 32.656022745200744,
+   "relative": 10.737989467023473
+  }
+ },
+ "unit_cost_core_s_per_part": {
+  "measured, workstation core": 0.11916950597224059,
+  "measured, on the assumed HPC core": 0.29792376493060146,
+  "with the allowance for unmeasured physics, HPC core": 2.9792376493060146,
+  "planning value used so far": 45.0
+ },
+ "episode_core_s": 0.47667802388896235,
+ "requirements": [
+  {
+   "workload": "One work area (average of the reference facility: 14,161 components in 52 areas)",
+   "part_handlings": 272.3269230769231,
+   "core_hours": {
+    "measured, workstation core": 0.009014740246115913,
+    "measured, on the assumed HPC core": 0.022536850615289785,
+    "with the allowance for unmeasured physics, HPC core": 0.22536850615289786,
+    "planning value used so far": 3.4040865384615384
+   }
+  },
+  {
+   "workload": "One complete facility rehearsal, current model (14,161 components)",
+   "part_handlings": 14161,
+   "core_hours": {
+    "measured, workstation core": 0.46876649279802746,
+    "measured, on the assumed HPC core": 1.1719162319950687,
+    "with the allowance for unmeasured physics, HPC core": 11.719162319950687,
+    "planning value used so far": 177.0125
+   }
+  },
+  {
+   "workload": "One complete facility rehearsal, planned size (20,000 parts)",
+   "part_handlings": 20000,
+   "core_hours": {
+    "measured, workstation core": 0.6620528109568922,
+    "measured, on the assumed HPC core": 1.6551320273922303,
+    "with the allowance for unmeasured physics, HPC core": 16.551320273922304,
+    "planning value used so far": 250.0
+   }
+  },
+  {
+   "workload": "Variations of one operational plan (100 rehearsals)",
+   "part_handlings": 2000000,
+   "core_hours": {
+    "measured, workstation core": 66.20528109568922,
+    "measured, on the assumed HPC core": 165.51320273922303,
+    "with the allowance for unmeasured physics, HPC core": 1655.1320273922304,
+    "planning value used so far": 25000.0
+   }
+  },
+  {
+   "workload": "1,500 complete rehearsals (15 plans x 100)",
+   "part_handlings": 30000000,
+   "core_hours": {
+    "measured, workstation core": 993.0792164353383,
+    "measured, on the assumed HPC core": 2482.6980410883457,
+    "with the allowance for unmeasured physics, HPC core": 24826.980410883454,
+    "planning value used so far": 375000.0
+   }
+  },
+  {
+   "workload": "Skill development and uncertainty analysis: 50,000 test batches of 40 parts",
+   "part_handlings": 2000000,
+   "core_hours": {
+    "measured, workstation core": 66.20528109568922,
+    "measured, on the assumed HPC core": 165.51320273922303,
+    "with the allowance for unmeasured physics, HPC core": 1655.1320273922304,
+    "planning value used so far": 25000.0
+   }
+  },
+  {
+   "workload": "Engineer-in-the-loop changes: 40 changes x 1,000 test batches of 40 parts",
+   "part_handlings": 1600000,
+   "core_hours": {
+    "measured, workstation core": 52.96422487655137,
+    "measured, on the assumed HPC core": 132.41056219137843,
+    "with the allowance for unmeasured physics, HPC core": 1324.1056219137843,
+    "planning value used so far": 20000.0
+   }
+  }
+ ],
+ "projections": [
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "1,000 test batches of 40 parts",
+   "core_hours": 3.3102640547844606,
+   "time_s": {
+    "128": 229.53079593036819,
+    "512": 147.38269898259205,
+    "1024": 133.69134949129602,
+    "3072": 124.56378316376534
+   }
+  },
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "One facility rehearsal (20,000 parts)",
+   "core_hours": 1.6551320273922303,
+   "time_s": {
+    "128": 174.7653979651841,
+    "512": 133.69134949129602,
+    "1024": 126.84567474564801,
+    "3072": 122.28189158188268
+   }
+  },
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "100 rehearsals of one plan",
+   "core_hours": 165.51320273922303,
+   "time_s": {
+    "128": 5596.539796518409,
+    "512": 1489.1349491296023,
+    "1024": 804.5674745648012,
+    "3072": 348.1891581882671
+   }
+  },
+  {
+   "basis": "measured, on the assumed HPC core",
+   "workload": "1,500 rehearsals",
+   "core_hours": 2482.6980410883457,
+   "time_s": {
+    "128": 82268.09694777614,
+    "512": 20657.024236944035,
+    "1024": 10388.512118472017,
+    "3072": 3542.8373728240063
+   }
+  },
+  {
+   "basis": "with the allowance for unmeasured physics, HPC core",
+   "workload": "1,000 test batches of 40 parts",
+   "core_hours": 33.10264054784461,
+   "time_s": {
+    "128": 1215.3079593036819,
+    "512": 393.82698982592046,
+    "1024": 256.91349491296023,
+    "3072": 165.63783163765342
+   }
+  },
+  {
+   "basis": "with the allowance for unmeasured physics, HPC core",
+   "workload": "One facility rehearsal (20,000 parts)",
+   "core_hours": 16.551320273922304,
+   "time_s": {
+    "128": 667.6539796518409,
+    "512": 256.91349491296023,
+    "1024": 188.45674745648012,
+    "3072": 142.8189158188267
+   }
+  },
+  {
+   "basis": "with the allowance for unmeasured physics, HPC core",
+   "workload": "100 rehearsals of one plan",
+   "core_hours": 1655.1320273922304,
+   "time_s": {
+    "128": 54885.39796518409,
+    "512": 13811.349491296023,
+    "1024": 6965.674745648012,
+    "3072": 2401.891581882671
+   }
+  },
+  {
+   "basis": "with the allowance for unmeasured physics, HPC core",
+   "workload": "1,500 rehearsals",
+   "core_hours": 24826.980410883454,
+   "time_s": {
+    "128": 821600.9694777614,
+    "512": 205490.24236944036,
+    "1024": 102805.12118472018,
+    "3072": 34348.37372824006
+   }
+  },
+  {
+   "basis": "planning value used so far",
+   "workload": "1,000 test batches of 40 parts",
+   "core_hours": 500.0,
+   "time_s": {
+    "128": 16664.117647058825,
+    "512": 4256.029411764706,
+    "1024": 2188.014705882353,
+    "3072": 809.3382352941177
+   }
+  },
+  {
+   "basis": "planning value used so far",
+   "workload": "One facility rehearsal (20,000 parts)",
+   "core_hours": 250.0,
+   "time_s": {
+    "128": 8392.058823529413,
+    "512": 2188.014705882353,
+    "1024": 1154.0073529411766,
+    "3072": 464.66911764705884
+   }
+  },
+  {
+   "basis": "planning value used so far",
+   "workload": "100 rehearsals of one plan",
+   "core_hours": 25000.0,
+   "time_s": {
+    "128": 827325.8823529412,
+    "512": 206921.4705882353,
+    "1024": 103520.73529411765,
+    "3072": 34586.91176470589
+   }
+  },
+  {
+   "basis": "planning value used so far",
+   "workload": "1,500 rehearsals",
+   "core_hours": 375000.0,
+   "time_s": {
+    "128": 12408208.235294119,
+    "512": 3102142.0588235296,
+    "1024": 1551131.0294117648,
+    "3072": 517123.67647058825
+   }
+  }
+ ]
+}

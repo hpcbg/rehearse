@@ -1,0 +1,95 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Heavy crane runway girder with rail, 12 m along X"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-6, -0.35, 0), (6, 0.35, 1.55)]
+    custom string rehearse:assetName = "crane_runway_girder_12m"
+    custom string rehearse:assetType = "crane_rail"
+    custom string rehearse:category = "architecture"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "girder_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (12, 0.7, 1.4)
+            double3 xformOp:translate = (0, 0, 0.7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "concrete_aged"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/concrete_aged/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.5, 0.48, 0.43)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.95
+                    token outputs:surface
+                }
+            }
+
+            def Material "steel_dark"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/steel_dark/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.27, 0.29, 0.31)
+                    float inputs:metallic = 0.8
+                    float inputs:roughness = 0.55
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "rail_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (12, 0.12, 0.15)
+            double3 xformOp:translate = (0, 0, 1.475)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (12, 0.7, 1.55)
+            double3 xformOp:translate = (0, 0, 0.775)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

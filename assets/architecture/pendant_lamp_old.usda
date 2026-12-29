@@ -1,0 +1,124 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Period enamel pendant luminaire (geometry only)"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.35, -0.35, -0.3), (0.35, 0.35, 1)]
+    custom string rehearse:assetName = "pendant_lamp_old"
+    custom string rehearse:assetType = "light_fitting"
+    custom string rehearse:category = "architecture"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cylinder "rod_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.01, -0.01, -0.5), (0.01, 0.01, 0.5)]
+            double height = 1
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.01
+            double3 xformOp:translate = (0, 0, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "black"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/black/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.06, 0.06, 0.07)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+
+            def Material "machine_green"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/machine_green/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.27, 0.42, 0.36)
+                    float inputs:metallic = 0.2
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "lamp"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/lamp/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (1, 0.97, 0.88)
+                    color3f inputs:emissiveColor = (4, 3.8, 3.4)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.3
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cone "shade_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.35, -0.35, -0.125), (0.35, 0.35, 0.125)]
+            double height = 0.25
+            rel material:binding = </Asset/Geometry/Looks/machine_green>
+            color3f[] primvars:displayColor = [(0.27, 0.42, 0.36)]
+            double radius = 0.35
+            double3 xformOp:translate = (0, 0, -0.1)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "bulb_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Asset/Geometry/Looks/lamp>
+            color3f[] primvars:displayColor = [(1, 0.97, 0.88)]
+            double radius = 0.1
+            double3 xformOp:translate = (0, 0, -0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.7, 0.7, 1.3)
+            double3 xformOp:translate = (0, 0, 0.35)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

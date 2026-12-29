@@ -11,7 +11,7 @@ import argparse, json, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser()
 ap.add_argument("--stage", default=os.path.join(ROOT, "scenes", "facility", "facility.usda"))
-ap.add_argument("--view", default="auto", help="full | cutaway | auto (cutaway for every view except the two exterior ones)")
+ap.add_argument("--view", default="auto", help="full | cutaway | section | auto (the view the camera names, otherwise cutaway)")
 ap.add_argument("--cameras", default="", help="comma separated camera names; default all under <root>/Cameras")
 ap.add_argument("--out", default=os.path.join(ROOT, "docs", "screenshots"))
 ap.add_argument("--res", default="1920x1080")
@@ -21,6 +21,7 @@ ap.add_argument("--suffix", default="")
 ap.add_argument("--stats", default="")
 ap.add_argument("--fps-frames", type=int, default=0, help="if >0, time this many rendered frames per camera")
 a = ap.parse_args()
+a.stage = os.path.abspath(a.stage)                # a relative stage path breaks "../" references inside Isaac Sim
 W, H = (int(v) for v in a.res.split("x"))
 
 t0 = time.perf_counter()
@@ -34,36 +35,58 @@ import omni.replicator.core as rep
 from PIL import Image
 from pxr import Usd, UsdGeom
 
-t1 = time.perf_counter()
-ctx = omni.usd.get_context()
-ctx.open_stage(a.stage)
-stage = ctx.get_stage()
-for _ in range(10):
-    app.update()
-while ctx.get_stage_loading_status()[2] > 0:
-    app.update()
-t_load = time.perf_counter() - t1
-print("stage open", round(t_load, 2), "s; prims", len(list(stage.Traverse())), flush=True)
-root = stage.GetDefaultPrim()
-rp = root.GetPath().pathString
-
-for p in stage.Traverse():                       # robot payload of the workcell
-    if p.GetName() == "Robot" and p.HasPayload():
-        p.Unload() if a.no_robot else p.Load()
-# Annotators deliver frames only while the timeline plays; physics is switched off so nothing moves.
 import carb, omni.timeline
-carb.settings.get_settings().set("/app/player/playSimulations", False)
-omni.timeline.get_timeline_interface().play()
+ctx = omni.usd.get_context()
+EXTERIOR = ("facility_overview_exterior",)
+
+
+def open_stage(view):
+    """Open the stage and select the view before anything is drawn. Isaac Sim 6.0.1 stopped drawing the
+    instanced models when the view was switched after a first picture, so every view gets a fresh stage."""
+    t1 = time.perf_counter()
+    if ctx.get_stage():
+        omni.timeline.get_timeline_interface().stop()
+        ctx.close_stage()
+    ctx.open_stage(a.stage)
+    stage = ctx.get_stage()
+    root = stage.GetDefaultPrim()
+    if view and root.HasVariantSets() and "view" in root.GetVariantSets().GetNames():
+        root.GetVariantSet("view").SetVariantSelection(view)
+    for _ in range(10):
+        app.update()
+    while ctx.get_stage_loading_status()[2] > 0:
+        app.update()
+    for p in stage.Traverse():                       # robot payloads
+        if p.GetName() == "Robot" and p.HasPayload():
+            p.Unload() if a.no_robot else p.Load()
+    # Annotators deliver frames only while the timeline plays; physics is switched off so nothing moves.
+    carb.settings.get_settings().set("/app/player/playSimulations", False)
+    omni.timeline.get_timeline_interface().play()
+    return stage, root.GetPath().pathString, time.perf_counter() - t1
+
+
+stage, rp, t_load = open_stage(None)
+print("stage open", round(t_load, 2), "s; prims", len(list(stage.Traverse())), flush=True)
 cams = [c for c in a.cameras.split(",") if c] or [p.GetName() for p in stage.GetPrimAtPath(rp + "/Cameras").GetChildren()]
 os.makedirs(a.out, exist_ok=True)
-vs = root.GetVariantSet("view") if root.HasVariantSets() and "view" in root.GetVariantSets().GetNames() else None
 stats = {"stage": os.path.relpath(a.stage, ROOT), "resolution": [W, H], "isaac_start_s": round(t_app, 2), "stage_load_s": round(t_load, 2),
          "robot_loaded": not a.no_robot, "views": {}}
-EXTERIOR = ("facility_overview_exterior",)
-for name in cams:
-    view = a.view if a.view != "auto" else ("full" if name in EXTERIOR else "cutaway")
-    if vs:
-        vs.SetVariantSelection(view)
+
+
+def view_of(name):
+    cam = stage.GetPrimAtPath(f"{rp}/Cameras/{name}")
+    if not cam:
+        sys.exit(f"no camera {name} in {a.stage}")
+    own = cam.GetAttribute("rehearse:view")          # a camera may name its own view
+    return a.view if a.view != "auto" else (own.Get() if own and own.Get() else ("full" if name in EXTERIOR else "cutaway"))
+
+
+plan = [(name, view_of(name)) for name in cams]
+current = None
+for name, view in sorted(plan, key=lambda nv: [v for _, v in plan].index(nv[1])):       # grouped by view, first use first
+    if view != current:
+        stage, rp, _ = open_stage(view)
+        current = view
     r = rep.create.render_product(f"{rp}/Cameras/{name}", (W, H))
     ann = rep.AnnotatorRegistry.get_annotator("rgb")
     ann.attach([r])

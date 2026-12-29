@@ -2,8 +2,12 @@
 
     /path/to/isaac-sim/python.sh scripts/record_walkthrough.py [--out docs/videos/facility-walkthrough.mp4] [--gif docs/gifs/facility-walkthrough.gif]
 
-Needs ffmpeg on PATH. The camera path is the list KEYS below (time s, eye, target). The roof is hidden
-(view = cutaway). --no-robot leaves the WISEPACK cell's robot out.
+Needs ffmpeg on PATH. The camera path is the list KEYS below (time s, eye, target), or the list "walkthrough"
+of a facility description given with --keys. The roof is hidden (view = cutaway) unless --view says otherwise.
+--no-robot leaves the robots that are loaded as payloads out.
+
+    python.sh scripts/record_walkthrough.py --stage scenes/npp/stage_2_primary_circuit/facility.usda --keys configs/npp.yaml --view full \
+        --out docs/videos/npp-walkthrough.mp4 --gif docs/gifs/npp-walkthrough.gif --gif-window 33,43
 """
 import argparse, os, subprocess, sys, time
 
@@ -16,7 +20,11 @@ ap.add_argument("--fps", type=int, default=30)
 ap.add_argument("--res", default="1280x720")
 ap.add_argument("--no-robot", action="store_true", help="leave the workcell robot payload unloaded")
 ap.add_argument("--subframes", type=int, default=2)
+ap.add_argument("--keys", default="", help="facility description (YAML) with a list 'walkthrough' of [time, eye, target]")
+ap.add_argument("--view", default="cutaway")
+ap.add_argument("--gif-window", default="11.5,19.5", help="start,end in seconds of the part that becomes the GIF")
 a = ap.parse_args()
+a.stage = os.path.abspath(a.stage)
 W, H = (int(v) for v in a.res.split("x"))
 
 KEYS = [
@@ -35,6 +43,10 @@ KEYS = [
     (49.0, (190, -62, 80), (72, 40, 2)),         # site from the south-east
 ]
 
+if a.keys:
+    import yaml
+    KEYS = [(float(t), tuple(e), tuple(g)) for t, e, g in yaml.safe_load(open(a.keys))["walkthrough"]]
+
 from isaacsim import SimulationApp
 app = SimulationApp({"headless": True, "renderer": "RaytracedLighting", "width": W, "height": H})
 import carb, numpy as np, omni.timeline, omni.usd
@@ -49,7 +61,7 @@ for p in stage.Traverse():
     if p.GetName() == "Robot" and p.HasPayload():
         p.Unload() if a.no_robot else p.Load()
 if "view" in root.GetVariantSets().GetNames():
-    root.GetVariantSet("view").SetVariantSelection("cutaway")
+    root.GetVariantSet("view").SetVariantSelection(a.view)
 stage.SetEditTarget(stage.GetSessionLayer())           # the flight camera is not saved into the facility file
 cam = UsdGeom.Camera.Define(stage, "/FlightCamera")
 cam.CreateFocalLengthAttr(18.0); cam.CreateHorizontalApertureAttr(36.0); cam.CreateVerticalApertureAttr(20.25)
@@ -95,7 +107,8 @@ print(f"[walkthrough] {n} frames, {T[-1]:.0f} s of video, rendered in {time.perf
 if a.gif:
     os.makedirs(os.path.dirname(a.gif), exist_ok=True)
     pal = a.gif + ".palette.png"
-    vf = "select='between(t,11.5,19.5)',setpts=PTS-STARTPTS,fps=8,scale=480:-1:flags=lanczos"
+    g0, g1 = a.gif_window.split(",")
+    vf = f"select='between(t,{g0},{g1})',setpts=PTS-STARTPTS,fps=8,scale=480:-1:flags=lanczos"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.out, "-vf", vf + ",palettegen=max_colors=96", pal], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.out, "-i", pal, "-lavfi", vf + "[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4", a.gif], check=True)
     os.remove(pal)

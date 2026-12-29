@@ -1,0 +1,204 @@
+# REHEARSE nuclear decommissioning reference facility.
+# A synthetic plant in the style of older pressurised-water units with horizontal steam generators:
+# two units in one reactor building, a long turbine hall, an intermediate building, annexes, a stack.
+# The layout, all dimensions and all components are invented. It is not a model of any real site.
+# Units: metres. Z up. X runs east, Y north. scripts/build_facility.py --config configs/npp.yaml
+name: REHEARSE nuclear decommissioning reference facility
+output: npp
+seed: 4401
+density: 1.0
+ground: {size: [620, 520], centre: [66, 20], material: gravel}
+
+# Building envelopes: outer walls and roofs around the areas. sides: which sides get a wall.
+# gates: per side, [position along the wall, width, height, optional door model].
+buildings:
+  - {id: building_b01, name: Turbine hall, rect: [0, 0, 156, 36], height: 26, sides: snwe, cut: sen, inner: n, pilasters: 12, monitors: true,
+     gates: {s: [[78, 7.0, 7.0, gate_transport_6x6]]},
+     windows: [{asset: window_grid_5x6, z: 3.0, pitch: 6, sides: swe}, {asset: window_grid_5x6, z: 12.0, pitch: 6, sides: swe}, {asset: window_grid_5x3, z: 20.5, pitch: 6, sides: swe}]}
+  - {id: building_b02, name: Intermediate building, rect: [0, 36, 156, 48], height: 24, sides: we, pilasters: 12, plinth: false,
+     windows: [{asset: window_grid_2x2, z: 2.2, pitch: 4, sides: we}, {asset: window_grid_2x2, z: 9.2, pitch: 4, sides: we}, {asset: window_grid_2x2, z: 16.5, pitch: 4, sides: we}]}
+  - {id: building_b03, name: Reactor building, rect: [30, 48, 126, 90], height: 38, sides: snwe, inner: s, wall: concrete_aged, pilasters: 12,
+     gates: {n: [[78, 7.0, 7.0, gate_transport_6x6]]}, windows: [{asset: window_grid_5x3, z: 31.0, pitch: 12, sides: nwe}]}
+  - {id: building_b04, name: Workshop annex, rect: [0, 48, 30, 90], height: 14, sides: nw, pilasters: 6,
+     gates: {w: [[69, 6.0, 6.0, door_roller_6x5]]}, windows: [{asset: window_grid_5x3, z: 7.5, pitch: 6, sides: nw}]}
+  - {id: building_b05, name: Auxiliary building, rect: [126, 48, 156, 90], height: 14, sides: ne, pilasters: 6,
+     windows: [{asset: window_grid_5x3, z: 7.5, pitch: 6, sides: ne}]}
+  - {id: building_b06, name: Diesel generator station, rect: [172, 52, 200, 76], height: 9, sides: snwe, wall: brick,
+     gates: {w: [[64, 4.0, 4.5]]}, windows: [{asset: window_grid_2x2, z: 4.5, pitch: 5, sides: sne}]}
+  - {id: building_b07, name: Cooling water pump house, rect: [10, -64, 60, -44], height: 12, sides: snwe, wall: brick,
+     gates: {e: [[-54, 4.0, 4.5]]}, windows: [{asset: window_grid_5x3, z: 5.0, pitch: 8, sides: snw}]}
+  - {id: building_b08, name: Waste package store, rect: [-72, 50, -22, 86], height: 12, sides: snwe, pilasters: 10, plinth: true,
+     gates: {e: [[68, 6.0, 6.0, door_roller_6x5]]}}
+  - {id: building_b09, name: Material clearance building, rect: [-72, 14, -42, 40], height: 8, sides: snwe, wall: brick,
+     gates: {e: [[27, 4.0, 4.5]]}, windows: [{asset: window_grid_2x2, z: 3.5, pitch: 5, sides: snw}]}
+  - {id: building_b10, name: Administration and access building, rect: [172, 0, 200, 30], height: 15, sides: snwe, floors: [3.75, 7.5, 11.25],
+     windows: [{asset: window_grid_2x2, z: 1.0, pitch: 3.5, sides: snwe}, {asset: window_grid_2x2, z: 4.75, pitch: 3.5, sides: snwe},
+               {asset: window_grid_2x2, z: 8.5, pitch: 3.5, sides: snwe}, {asset: window_grid_2x2, z: 12.25, pitch: 3.5, sides: snwe}]}
+
+areas:
+  # ---- turbine hall (four turbine sets, a laydown bay with the rail access)
+  - {id: npp_001, name: Turbine hall - turbine set 1, type: turbine_bay, rect: [0, 0, 36, 36], height: 26, crane: true}
+  - {id: npp_002, name: Turbine hall - turbine set 2, type: turbine_bay, rect: [36, 0, 72, 36], height: 26}
+  - {id: npp_003, name: Turbine hall - laydown and rail bay, type: th_laydown, rect: [72, 0, 84, 36], height: 26}
+  - {id: npp_004, name: Turbine hall - turbine set 3, type: turbine_bay, rect: [84, 0, 120, 36], height: 26}
+  - {id: npp_005, name: Turbine hall - turbine set 4, type: turbine_bay, rect: [120, 0, 156, 36], height: 26, crane: true, last: true}
+  - {id: npp_006, name: Turbine hall - service gallery west, type: th_gallery, rect: [0, 31, 72, 36], height: 6, level: 7.0}
+  - {id: npp_007, name: Turbine hall - service gallery east, type: th_gallery, rect: [84, 31, 156, 36], height: 6, level: 7.0}
+  # ---- intermediate building (three storeys)
+  - {id: npp_008, name: Switchgear rooms west, type: switchgear, rect: [0, 36, 52, 48], height: 6.5}
+  - {id: npp_009, name: Unit 1 control room, type: unit_control_room, rect: [52, 36, 78, 48], height: 6.5}
+  - {id: npp_010, name: Unit 2 control room, type: unit_control_room, rect: [78, 36, 104, 48], height: 6.5}
+  - {id: npp_011, name: Switchgear rooms east, type: switchgear, rect: [104, 36, 156, 48], height: 6.5}
+  - {id: npp_012, name: Pipe and cable gallery west, type: pipe_gallery, rect: [0, 36, 78, 48], height: 6.5, level: 7.0}
+  - {id: npp_013, name: Pipe and cable gallery east, type: pipe_gallery, rect: [78, 36, 156, 48], height: 6.5, level: 7.0}
+  - {id: npp_014, name: Deaerator deck west, type: deaerator_deck, rect: [0, 36, 78, 48], height: 10, level: 14.0}
+  - {id: npp_015, name: Deaerator deck east, type: deaerator_deck, rect: [78, 36, 156, 48], height: 10, level: 14.0}
+  # ---- reactor building, ground level
+  - {id: npp_016, name: Unit 1 steam generator compartment, type: sg_compartment, rect: [36, 54, 72, 84], height: 10, door_side: e}
+  - {id: npp_017, name: Unit 2 steam generator compartment, type: sg_compartment, rect: [84, 54, 120, 84], height: 10, door_side: w}
+  - {id: npp_018, name: Transport corridor with rail access, type: transport_corridor, rect: [72, 48, 84, 90], height: 10}
+  - {id: npp_019, name: Unit 1 pump and vessel rooms, type: service_rooms, rect: [30, 48, 72, 54], height: 10, content: pumps}
+  - {id: npp_020, name: Unit 2 pump and vessel rooms, type: service_rooms, rect: [84, 48, 126, 54], height: 10, content: pumps}
+  - {id: npp_021, name: Unit 1 ventilation rooms, type: service_rooms, rect: [30, 84, 72, 90], height: 10, content: ventilation}
+  - {id: npp_022, name: Unit 2 ventilation rooms, type: service_rooms, rect: [84, 84, 126, 90], height: 10, content: ventilation}
+  - {id: npp_023, name: West process rooms, type: service_rooms, rect: [30, 54, 36, 84], height: 10, content: process}
+  - {id: npp_024, name: East process rooms, type: service_rooms, rect: [120, 54, 126, 84], height: 10, content: process}
+  # ---- reactor building, operating level
+  - {id: npp_025, name: Reactor hall - unit 1, type: reactor_hall, rect: [30, 54, 72, 84], height: 27, level: 10.5, unit_rect: [36, 54, 72, 84], crane: true}
+  - {id: npp_026, name: Reactor hall - central laydown and hatch, type: hall_central, rect: [72, 54, 84, 84], height: 27, level: 10.5}
+  - {id: npp_027, name: Reactor hall - unit 2, type: reactor_hall, rect: [84, 54, 126, 84], height: 27, level: 10.5, unit_rect: [84, 54, 120, 84], mirror: true, last: true}
+  - {id: npp_028, name: Instrument gallery, type: upper_gallery, rect: [30, 48, 126, 54], height: 6, level: 10.5, hall_side: n, content: instruments}
+  - {id: npp_029, name: Ventilation gallery, type: upper_gallery, rect: [30, 84, 126, 90], height: 6, level: 10.5, hall_side: s, content: ventilation}
+  # ---- workshop annex (west): becomes the segmentation, characterisation, sorting and packaging line
+  - {id: npp_030, name: Segmentation workshop, type: segmentation_workshop, rect: [0, 48, 30, 58.5], height: 13}
+  - {id: npp_031, name: Decontamination bay, type: decontamination, rect: [0, 58.5, 30, 69], height: 13}
+  - {id: npp_032, name: Material characterisation hall, type: characterization, rect: [0, 69, 30, 79.5], height: 13}
+  - {id: npp_033, name: Sorting and packaging hall, type: sorting_packaging, rect: [0, 79.5, 30, 90], height: 13, partition: none}
+  # ---- auxiliary building (east)
+  - {id: npp_034, name: Water treatment room, type: water_treatment, rect: [126, 48, 156, 60], height: 13}
+  - {id: npp_035, name: Tank room, type: tank_room, rect: [126, 60, 141, 76], height: 13}
+  - {id: npp_036, name: Auxiliary vessel room - robotic intervention area, type: intervention_area, rect: [141, 60, 156, 76], height: 13}
+  - {id: npp_037, name: Ventilation and filter plant, type: ventilation_plant, rect: [126, 76, 156, 90], height: 13, partition: none}
+  # ---- outdoor areas and separate buildings
+  - {id: npp_038, name: Ventilation stack, type: stack_area, rect: [130, 90.6, 152, 114], height: 0, outdoor: true}
+  - {id: npp_039, name: Rail spur, type: rail_spur, rect: [72, 90.6, 84, 150.6], height: 0, outdoor: true}
+  - {id: npp_040, name: Diesel generator station, type: diesel_station, rect: [172, 52, 200, 76], height: 9}
+  - {id: npp_041, name: Cooling water pump house, type: pump_house, rect: [10, -64, 60, -44], height: 12}
+  - {id: npp_042, name: Transformer yard, type: transformer_yard, rect: [0, -28, 156, -4], height: 0, outdoor: true}
+  - {id: npp_043, name: Switchyard, type: switchyard, rect: [84, -64, 156, -32], height: 0, outdoor: true}
+  - {id: npp_044, name: Waste package store, type: waste_store, rect: [-72, 50, -22, 86], height: 12}
+  - {id: npp_045, name: Material clearance building, type: clearance_building, rect: [-72, 14, -42, 40], height: 8}
+  - {id: npp_046, name: Dismantled material yard, type: dismantled_material_yard, rect: [-72, -34, -12, 8], height: 0, outdoor: true}
+  - {id: npp_047, name: Heavy lift hardstand, type: heavy_lift_hardstand, rect: [-20, 48, -1, 90], height: 0, outdoor: true}
+  - {id: npp_048, name: Contractor compound, type: contractor_compound, rect: [172, -40, 204, -6], height: 0, outdoor: true}
+  - {id: npp_049, name: Scrap dispatch area, type: scrap_dispatch, rect: [-72, 92, -22, 122], height: 0, outdoor: true}
+  - {id: npp_051, name: Yard pipe bridge to the diesel station, type: yard_pipe_bridge, rect: [156.6, 61, 171.4, 67], height: 0, outdoor: true}
+  - {id: npp_052, name: Yard pipe bridge to the pump house, type: yard_pipe_bridge, rect: [62, -43.4, 68, -0.6], height: 0, outdoor: true, clearance: 6.5}
+  - {id: npp_050, name: Cooling water canal and intake, type: cooling_canal, rect: [-90, -86, 220, -70], height: 0, outdoor: true, intake_x: 35}
+
+# Dismantling stages of the same project. phase: inactive | awaiting | dismantling | cleared.
+# progress: how far the area is along its dismantling sequence (components earlier in the sequence are removed).
+# works: equipment of the dismantling project is present.
+# fill: how full the stores and yards are. These are planning abstractions, not regulatory states.
+stages:
+  stage_0_shutdown:
+    title: Plant shut down, before dismantling
+    default: {phase: inactive, fill: 0.0}
+  stage_1_turbine_hall:
+    title: Dismantling of the turbine hall under way
+    default: {phase: inactive, fill: 0.3}
+    areas:
+      npp_001: {phase: dismantling, progress: 0.7, works: true}
+      npp_002: {phase: dismantling, progress: 0.4, works: true}
+      npp_003: {phase: awaiting, works: true}
+      npp_004: {phase: awaiting}
+      npp_005: {phase: awaiting}
+      npp_006: {phase: dismantling, progress: 0.5}
+      npp_012: {phase: awaiting}
+      npp_030: {phase: cleared, works: true}
+      npp_031: {phase: cleared, works: true}
+      npp_032: {phase: cleared, works: true}
+      npp_033: {phase: cleared, works: true}
+      npp_036: {phase: awaiting}
+      npp_045: {phase: cleared, works: true}
+      npp_047: {works: true}
+      npp_048: {works: true}
+  stage_2_primary_circuit:
+    title: Turbine hall half cleared, dismantling of the unit 1 primary circuit under way
+    default: {phase: inactive, fill: 0.65}
+    areas:
+      npp_001: {phase: cleared, works: true}
+      npp_002: {phase: cleared, works: true}
+      npp_003: {phase: awaiting, works: true}
+      npp_004: {phase: dismantling, progress: 0.65, works: true}
+      npp_005: {phase: dismantling, progress: 0.35, works: true}
+      npp_006: {phase: cleared}
+      npp_007: {phase: dismantling, progress: 0.5}
+      npp_008: {phase: dismantling, progress: 0.5, works: true}
+      npp_009: {phase: awaiting}
+      npp_012: {phase: dismantling, progress: 0.45, works: true}
+      npp_014: {phase: awaiting}
+      npp_016: {phase: dismantling, progress: 0.58, works: true}
+      npp_017: {phase: awaiting}
+      npp_018: {phase: inactive, works: true}
+      npp_019: {phase: dismantling, progress: 0.5, works: true}
+      npp_023: {phase: awaiting}
+      npp_025: {phase: dismantling, progress: 0.6, works: true, lift: true}
+      npp_026: {phase: inactive, works: true}
+      npp_027: {phase: awaiting}
+      npp_030: {phase: cleared, works: true}
+      npp_031: {phase: cleared, works: true}
+      npp_032: {phase: cleared, works: true}
+      npp_033: {phase: cleared, works: true}
+      npp_034: {phase: awaiting}
+      npp_035: {phase: awaiting}
+      npp_036: {phase: dismantling, progress: 0.45, works: true}
+      npp_039: {works: true}
+      npp_045: {phase: cleared, works: true}
+      npp_046: {sg_out: 1}
+      npp_047: {works: true, sg_out: 1}
+      npp_048: {works: true}
+
+# The WISEPACK reference workcell (one container) is placed by reference where the project packs small parts.
+workcells:
+  - {id: workcell_wisepack_01, area: npp_033, scene: scenes/workcells/wisepack_cell.usda, position: [17.5, 83.0, 0.0], yaw: 90,
+     stages: [stage_1_turbine_hall, stage_2_primary_circuit]}
+  - {id: workcell_wisepack_02, area: npp_036, scene: scenes/workcells/wisepack_cell.usda, position: [152.0, 63.2, 0.0], yaw: 180,
+     stages: [stage_2_primary_circuit]}
+
+# Area whose loose parts are given rigid bodies when physics is switched on for it.
+physics_active_area: npp_036
+
+# view: full (roofs on), cutaway (roofs hidden) or section (roofs and the south and east outer walls hidden)
+cameras:
+  site_exterior:        {eye: [-150, -185, 110], target: [66, 30, 8],   focal: 30, view: full}
+  site_sectional:       {eye: [250, -150, 150],  target: [72, 40, 0],   focal: 34, view: section}
+  reactor_hall:         {eye: [33, 57, 22],      target: [70, 70, 12],  focal: 15, view: full}
+  primary_equipment:    {eye: [70.3, 82.3, 7.6], target: [52, 66, 2.0], focal: 14, view: full}
+  turbine_hall:         {eye: [153, 3, 16],      target: [95, 20, 5],   focal: 15, view: full}
+  dismantling_work_area: {eye: [86, 4, 9],       target: [104, 17, 3],  focal: 16, view: full}
+  heavy_handling:       {eye: [-17, 27, 13],     target: [-11, 70, 4],  focal: 18, view: full}
+  packaging_area:       {eye: [14.2, 81.2, 2.3], target: [17.6, 83.2, 0.8], focal: 18, view: full}
+  intervention_area:    {eye: [153.6, 61.2, 3.6], target: [147.2, 67.2, 0.9], focal: 17, view: full}
+  intervention_detail:  {eye: [147.9, 64.5, 1.8], target: [146.2, 67.3, 1.15], focal: 20, view: full}
+
+# Camera flight for scripts/record_walkthrough.py: [time s, eye, target]
+walkthrough:
+  - [0,  [-150, -185, 110], [66, 30, 8]]        # the site from the south-west
+  - [6,  [60, -75, 30],     [78, 10, 10]]       # towards the turbine hall
+  - [10, [78, -14, 6],      [78, 18, 6]]        # the rail gate
+  - [13, [78, 6, 9],        [110, 18, 6]]       # laydown bay, looking at the sets being dismantled
+  - [18, [100, 8, 12],      [130, 20, 5]]       # over turbine set 3
+  - [22, [122, 14, 14],     [70, 18, 3]]        # turning back towards the cleared bays
+  - [27, [80, 20, 15],      [40, 18, 2]]        # cleared bays used for segmentation and buffer storage
+  - [31, [78, 40, 19],      [70, 60, 14]]       # through the deaerator deck
+  - [35, [80, 58, 21],      [55, 69, 11]]       # reactor hall: a steam generator on the crane
+  - [40, [66, 60, 16],      [48, 70, 8]]
+  - [44, [41, 64, 14],      [52, 70, 4]]        # down through the open slab field
+  - [48, [41, 64, 6],       [56, 72, 2]]        # steam generator compartment of unit 1
+  - [54, [128, 66, 7],      [146, 68, 1]]       # across to the auxiliary building
+  - [58, [150.5, 63.5, 3.2], [146.2, 67, 1.0]]  # the robotic intervention area
+  - [62, [148.3, 64.6, 1.9], [146.2, 67.2, 1.1]]  # the compact arm at the pipe frame
+  - [66, [153.6, 61.2, 3.6], [151.6, 64.6, 0.8]]  # sorting table and the packaging cell
+  - [70, [150, 60, 45],     [100, 55, 0]]       # up through the roof
+  - [76, [250, -150, 150],  [72, 40, 0]]        # the site from the south-east

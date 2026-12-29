@@ -1,0 +1,152 @@
+#usda 1.0
+(
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @../../../../../experiments/interoperability/local_assets/panda_1bin/workcell_flat.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Items"
+    {
+        over "item_001" (
+            active = false
+        )
+        {
+        }
+
+        over "item_002" (
+            active = false
+        )
+        {
+        }
+
+        over "item_003" (
+            active = false
+        )
+        {
+        }
+
+        over "item_004" (
+            active = false
+        )
+        {
+        }
+
+        def Cylinder "component_036_t0010" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.017, -0.017, -0.1), (0.017, 0.017, 0.1)]
+            double height = 0.2
+            rel material:binding = </World/Looks/Steel>
+            rel material:binding:physics = </World/PhysicsMaterials/Item>
+            float physics:mass = 0.347
+            color3f[] primvars:displayColor = [(0.56, 0.58, 0.6)]
+            double radius = 0.017
+            custom string rehearse:areaId = "npp_036"
+            custom string rehearse:assetName = "tube_cut_d34_l200"
+            custom string rehearse:assetType = "cut_small_tube"
+            custom string rehearse:category = "components"
+            custom string rehearse:derivedFrom = "component_036_0010"
+            custom string rehearse:handling = "compact_arm"
+            custom string rehearse:id = "component_036_t0010"
+            custom string rehearse:origin = "project"
+            custom string rehearse:sourcePrim = "/Facility/Areas/npp_036/Components/Detached/component_036_t0010"
+            custom string rehearse:state = "segmented"
+            quatd xformOp:orient = (0.7071067811865476, 0, 0.7071067811865476, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.48, -0.32, 0.41700000000000004)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cylinder "component_036_t0012" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.017, -0.017, -0.1), (0.017, 0.017, 0.1)]
+            double height = 0.2
+            rel material:binding = </World/Looks/Steel>
+            rel material:binding:physics = </World/PhysicsMaterials/Item>
+            float physics:mass = 0.347
+            color3f[] primvars:displayColor = [(0.56, 0.58, 0.6)]
+            double radius = 0.017
+            custom string rehearse:areaId = "npp_036"
+            custom string rehearse:assetName = "tube_cut_d34_l200"
+            custom string rehearse:assetType = "cut_small_tube"
+            custom string rehearse:category = "components"
+            custom string rehearse:derivedFrom = "component_036_0012"
+            custom string rehearse:handling = "compact_arm"
+            custom string rehearse:id = "component_036_t0012"
+            custom string rehearse:origin = "project"
+            custom string rehearse:sourcePrim = "/Facility/Areas/npp_036/Components/Detached/component_036_t0012"
+            custom string rehearse:state = "segmented"
+            quatd xformOp:orient = (0.7071067811865476, 0, 0.7071067811865476, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.48, -0.21000000000000002, 0.41700000000000004)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cylinder "component_036_t0014" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.0105, -0.0105, -0.1), (0.0105, 0.0105, 0.1)]
+            double height = 0.2
+            rel material:binding = </World/Looks/Steel>
+            rel material:binding:physics = </World/PhysicsMaterials/Item>
+            float physics:mass = 0.132
+            color3f[] primvars:displayColor = [(0.56, 0.58, 0.6)]
+            double radius = 0.0105
+            custom string rehearse:areaId = "npp_036"
+            custom string rehearse:assetName = "tube_cut_d21_l200"
+            custom string rehearse:assetType = "cut_small_tube"
+            custom string rehearse:category = "components"
+            custom string rehearse:derivedFrom = "component_036_0027"
+            custom string rehearse:handling = "compact_arm"
+            custom string rehearse:id = "component_036_t0014"
+            custom string rehearse:origin = "project"
+            custom string rehearse:sourcePrim = "/Facility/Areas/npp_036/Components/Detached/component_036_t0014"
+            custom string rehearse:state = "segmented"
+            quatd xformOp:orient = (0.7071067811865476, 0, 0.7071067811865476, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.48, -0.1, 0.41050000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cylinder "component_036_t0016" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.024, -0.024, -0.125), (0.024, 0.024, 0.125)]
+            double height = 0.25
+            rel material:binding = </World/Looks/Steel>
+            rel material:binding:physics = </World/PhysicsMaterials/Item>
+            float physics:mass = 0.864
+            color3f[] primvars:displayColor = [(0.56, 0.58, 0.6)]
+            double radius = 0.024
+            custom string rehearse:areaId = "npp_036"
+            custom string rehearse:assetName = "tube_cut_d48_l250"
+            custom string rehearse:assetType = "cut_small_tube"
+            custom string rehearse:category = "components"
+            custom string rehearse:derivedFrom = "component_036_0029"
+            custom string rehearse:handling = "compact_arm"
+            custom string rehearse:id = "component_036_t0016"
+            custom string rehearse:origin = "project"
+            custom string rehearse:sourcePrim = "/Facility/Areas/npp_036/Components/Detached/component_036_t0016"
+            custom string rehearse:state = "segmented"
+            quatd xformOp:orient = (0.7071067811865476, 0, 0.7071067811865476, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.48, 0.010000000000000009, 0.42400000000000004)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+}
+

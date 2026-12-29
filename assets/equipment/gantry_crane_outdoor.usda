@@ -1,0 +1,345 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Outdoor portal gantry crane on rails, span 22 m along Y, with trolley and hook"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-4.5, -13, 0), (4.5, 13, 14.4)]
+    custom string rehearse:assetName = "gantry_crane_outdoor"
+    custom string rehearse:assetType = "gantry_crane"
+    custom string rehearse:category = "equipment"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "leg_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -9, 0)
+            float3 xformOp:scale = (0.5, 0.6, 12)
+            double3 xformOp:translate = (-2.625, -11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "crane_yellow"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/crane_yellow/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.78, 0.6, 0.14)
+                    float inputs:metallic = 0.1
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+
+            def Material "galvanised"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/galvanised/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.68, 0.7, 0.69)
+                    float inputs:metallic = 0.7
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "machine_grey"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/machine_grey/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.42, 0.48, 0.52)
+                    float inputs:metallic = 0.2
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "black"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/black/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.06, 0.06, 0.07)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+
+            def Material "paint_cream"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/paint_cream/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.76, 0.72, 0.58)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.7
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "leg_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, 9, 0)
+            float3 xformOp:scale = (0.5, 0.6, 12)
+            double3 xformOp:translate = (2.625, -11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "bogie_beam_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (9, 0.8, 0.8)
+            double3 xformOp:translate = (0, -11, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ladder_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (1.6, 0.06, 6)
+            double3 xformOp:translate = (0, -11, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "leg_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -9, 0)
+            float3 xformOp:scale = (0.5, 0.6, 12)
+            double3 xformOp:translate = (-2.625, 11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "leg_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, 9, 0)
+            float3 xformOp:scale = (0.5, 0.6, 12)
+            double3 xformOp:translate = (2.625, 11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "bogie_beam_007" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (9, 0.8, 0.8)
+            double3 xformOp:translate = (0, 11, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ladder_008" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/galvanised>
+            color3f[] primvars:displayColor = [(0.68, 0.7, 0.69)]
+            double size = 1
+            float3 xformOp:scale = (1.6, 0.06, 6)
+            double3 xformOp:translate = (0, 11, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "girder_009" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (0.7, 26, 1.6)
+            double3 xformOp:translate = (-1, 0, 12.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "girder_010" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (0.7, 26, 1.6)
+            double3 xformOp:translate = (1, 0, 12.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "trolley_011" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/machine_grey>
+            color3f[] primvars:displayColor = [(0.42, 0.48, 0.52)]
+            double size = 1
+            float3 xformOp:scale = (3.4, 3, 1)
+            double3 xformOp:translate = (0, 3, 13.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "rope_012" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.025, -0.025, -3.5), (0.025, 0.025, 3.5)]
+            double height = 7
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.025
+            double3 xformOp:translate = (-0.2, 3, 9.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rope_013" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.025, -0.025, -3.5), (0.025, 0.025, 3.5)]
+            double height = 7
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.025
+            double3 xformOp:translate = (0.2, 3, 9.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "hook_block_014" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (0.9, 0.6, 1)
+            double3 xformOp:translate = (0, 3, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "cab_015" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/paint_cream>
+            color3f[] primvars:displayColor = [(0.76, 0.72, 0.58)]
+            double size = 1
+            float3 xformOp:scale = (1.8, 1.6, 2)
+            double3 xformOp:translate = (2, -9, 10.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.8, 0.8, 12)
+            double3 xformOp:translate = (-3, -11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "box_01" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.8, 0.8, 12)
+            double3 xformOp:translate = (-3, 11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "box_02" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.8, 0.8, 12)
+            double3 xformOp:translate = (3, -11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "box_03" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.8, 0.8, 12)
+            double3 xformOp:translate = (3, 11, 6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

@@ -1,0 +1,604 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "transformer_yard"
+    custom double rehearse:height = 0
+    custom string rehearse:id = "npp_042"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Transformer yard"
+    custom bool rehearse:outdoor = 1
+    custom string rehearse:rect = "[0, -28, 156, -4]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "apron_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/gravel>
+                color3f[] primvars:displayColor = [(0.42, 0.41, 0.37)]
+                double size = 1
+                float3 xformOp:scale = (156, 24, 0.2)
+                double3 xformOp:translate = (78, -16, -0.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "gravel"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/gravel/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.42, 0.41, 0.37)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 1
+                        token outputs:surface
+                    }
+                }
+
+                def Material "concrete_aged"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/concrete_aged/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.5, 0.48, 0.43)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.95
+                        token outputs:surface
+                    }
+                }
+            }
+
+            def Cube "fire_wall_002" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (13, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "fire_wall_003" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (23, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "fire_wall_004" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (49, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "fire_wall_005" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (59, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "fire_wall_006" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (85, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "fire_wall_007" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (95, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "fire_wall_008" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (121, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "fire_wall_009" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.4, 7, 6.5)
+                double3 xformOp:translate = (131, -12, 3.25)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def "Equipment"
+    {
+        def "Power"
+        {
+            def Xform "equipment_042_0001" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/transformer_unit.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "transformer_unit"
+                custom string rehearse:assetType = "power_transformer"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_042_0001"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (18, -12, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0002" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_042_0002"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (18, -22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_042_0004" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/transformer_unit.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "transformer_unit"
+                custom string rehearse:assetType = "power_transformer"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_042_0004"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (54, -12, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0005" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_042_0005"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (54, -22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_042_0007" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/transformer_unit.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "transformer_unit"
+                custom string rehearse:assetType = "power_transformer"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_042_0007"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (90, -12, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0008" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_042_0008"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (90, -22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_042_0010" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/transformer_unit.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "transformer_unit"
+                custom string rehearse:assetType = "power_transformer"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_042_0010"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (126, -12, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0011" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_042_0011"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (126, -22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+
+        def "Electrical"
+        {
+            def Xform "equipment_042_0003" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/cabinet_electrical_3door.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "cabinet_electrical_3door"
+                custom string rehearse:assetType = "electrical_cabinet"
+                custom string rehearse:id = "equipment_042_0003"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (26, -7, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0006" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/cabinet_electrical_3door.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "cabinet_electrical_3door"
+                custom string rehearse:assetType = "electrical_cabinet"
+                custom string rehearse:id = "equipment_042_0006"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (62, -7, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0009" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/cabinet_electrical_3door.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "cabinet_electrical_3door"
+                custom string rehearse:assetType = "electrical_cabinet"
+                custom string rehearse:id = "equipment_042_0009"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (98, -7, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0012" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/cabinet_electrical_3door.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "cabinet_electrical_3door"
+                custom string rehearse:assetType = "electrical_cabinet"
+                custom string rehearse:id = "equipment_042_0012"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (134, -7, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def "Guarding"
+        {
+            def Xform "equipment_042_0013" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0013"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (6, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0014" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0014"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (18, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0015" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0015"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (30, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0016" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0016"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (42, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0017" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0017"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (54, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0018" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0018"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (66, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0019" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0019"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (78, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0020" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0020"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (90, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0021" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0021"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (102, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0022" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0022"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (114, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0023" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0023"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (126, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0024" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0024"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (138, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_042_0025" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_fence_panel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_042"
+                custom string rehearse:assetName = "safety_fence_panel"
+                custom string rehearse:assetType = "safety_fence"
+                custom string rehearse:id = "equipment_042_0025"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (150, -27.5, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}
+

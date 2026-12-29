@@ -1,0 +1,147 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Flexible bulk bag, about 0.9 m cube, filled"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.45, -0.45, 0), (0.45, 0.45, 1.125)]
+    custom string rehearse:assetName = "big_bag"
+    custom string rehearse:assetType = "flexible_container"
+    custom string rehearse:category = "containers"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "bag_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/sheeting>
+            color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+            double size = 1
+            float3 xformOp:scale = (0.9, 0.9, 0.85)
+            double3 xformOp:translate = (0, 0, 0.425)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "sheeting"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/sheeting/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.9, 0.9, 0.86)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+
+            def Material "blue"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/blue/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.33, 0.62)
+                    float inputs:metallic = 0.1
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "top_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/sheeting>
+            color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+            double size = 1
+            float3 xformOp:scale = (0.75, 0.75, 0.12)
+            double3 xformOp:translate = (0, 0, 0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "loop_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/blue>
+            color3f[] primvars:displayColor = [(0.12, 0.33, 0.62)]
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.25)
+            double3 xformOp:translate = (-0.4, -0.4, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "loop_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/blue>
+            color3f[] primvars:displayColor = [(0.12, 0.33, 0.62)]
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.25)
+            double3 xformOp:translate = (-0.4, 0.4, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "loop_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/blue>
+            color3f[] primvars:displayColor = [(0.12, 0.33, 0.62)]
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.25)
+            double3 xformOp:translate = (0.4, -0.4, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "loop_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/blue>
+            color3f[] primvars:displayColor = [(0.12, 0.33, 0.62)]
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.25)
+            double3 xformOp:translate = (0.4, 0.4, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.9, 0.9, 1.125)
+            double3 xformOp:translate = (0, 0, 0.5625)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

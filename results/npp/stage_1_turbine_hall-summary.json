@@ -1,0 +1,141 @@
+{
+ "name": "REHEARSE nuclear decommissioning reference facility",
+ "config": "configs/npp.yaml",
+ "seed": 4401,
+ "density": 1.0,
+ "generation_time_s": 7.3,
+ "facility_file": "scenes/npp/stage_1_turbine_hall/facility.usda",
+ "areas": 52,
+ "areas_by_type": {
+  "characterization": 1,
+  "clearance_building": 1,
+  "contractor_compound": 1,
+  "cooling_canal": 1,
+  "deaerator_deck": 2,
+  "decontamination": 1,
+  "diesel_station": 1,
+  "dismantled_material_yard": 1,
+  "hall_central": 1,
+  "heavy_lift_hardstand": 1,
+  "intervention_area": 1,
+  "pipe_gallery": 2,
+  "pump_house": 1,
+  "rail_spur": 1,
+  "reactor_hall": 2,
+  "scrap_dispatch": 1,
+  "segmentation_workshop": 1,
+  "service_rooms": 6,
+  "sg_compartment": 2,
+  "sorting_packaging": 1,
+  "stack_area": 1,
+  "switchgear": 2,
+  "switchyard": 1,
+  "tank_room": 1,
+  "th_gallery": 2,
+  "th_laydown": 1,
+  "transformer_yard": 1,
+  "transport_corridor": 1,
+  "turbine_bay": 4,
+  "unit_control_room": 2,
+  "upper_gallery": 2,
+  "ventilation_plant": 1,
+  "waste_store": 1,
+  "water_treatment": 1,
+  "yard_pipe_bridge": 2
+ },
+ "asset_models_in_library": 347,
+ "unique_asset_models_used": 232,
+ "placed_object_instances": 15635,
+ "instances_by_category": {
+  "architecture": 1049,
+  "components": 13437,
+  "containers": 79,
+  "equipment": 1048,
+  "robots": 22
+ },
+ "individually_represented_components": 13437,
+ "containers": 79,
+ "equipment_items": 1048,
+ "robots_and_vehicles": {
+  "compact_manipulator": 4,
+  "demolition_machine": 3,
+  "heavy_manipulator": 3,
+  "material_handling_vehicle": 4,
+  "mobile_manipulator": 1,
+  "mobile_transport_platform": 3,
+  "rail_manipulator": 2,
+  "rail_wagon": 2
+ },
+ "logical_inventory_entries": 14586,
+ "architecture_instances": 1049,
+ "shell_primitives_floors_walls_roofs": 467,
+ "geometry_instances_primitives_and_meshes": 72760,
+ "lights": 251,
+ "objects_by_mobility": {
+  "fixed": 15210,
+  "mobile": 10,
+  "movable": 415
+ },
+ "objects_by_state": {
+  "awaiting_dismantling": 3218,
+  "awaiting_transport": 49,
+  "in_use": 181,
+  "inactive": 8769,
+  "installed": 1169,
+  "packaged": 31,
+  "removed": 2056,
+  "segmented": 162
+ },
+ "static_objects": 15210,
+ "movable_objects_no_physics_by_default": 425,
+ "workcells": [
+  {
+   "id": "workcell_wisepack_01",
+   "area_id": "npp_033",
+   "type": "wisepack_packaging_cell",
+   "scene": "scenes/workcells/wisepack_cell.usda",
+   "position_m": [
+    17.5,
+    83.0,
+    0.0
+   ]
+  }
+ ],
+ "wisepack_cell": {
+  "file": "scenes/workcells/wisepack_cell.usda",
+  "cell_reference": "experiments/interoperability/models/panda_1bin/cell_only_neutral.usda",
+  "robot_payload": "experiments/interoperability/local_assets/panda_1bin/workcell_flat.usda",
+  "robot_payload_present": true
+ },
+ "cameras": [
+  "site_exterior",
+  "site_sectional",
+  "reactor_hall",
+  "primary_equipment",
+  "turbine_hall",
+  "dismantling_work_area",
+  "heavy_handling",
+  "packaging_area",
+  "intervention_area",
+  "intervention_detail"
+ ],
+ "stage": "stage_1_turbine_hall",
+ "stage_title": "Dismantling of the turbine hall under way",
+ "buildings": 10,
+ "areas_by_state": {
+  "awaiting_dismantling": 5,
+  "cleared_area": 5,
+  "dismantling_in_progress": 3,
+  "inactive": 39
+ },
+ "plant_components_and_equipment": 14161,
+ "plant_items_by_state": {
+  "awaiting_dismantling": 3174,
+  "inactive": 8750,
+  "installed": 181,
+  "removed": 2056
+ },
+ "project_items_introduced": 424,
+ "objects_present_in_the_scene": 13579,
+ "state_note": "States are simulation abstractions for planning. They are not regulatory or radiological classifications. A removed item stays in the USD as an inactive prim with its identifier."
+}

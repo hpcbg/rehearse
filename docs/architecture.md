@@ -4,20 +4,34 @@
 
 One authoritative facility model in OpenUSD. Simulation backends and viewers read it, or read a file generated from it by a script. Nothing downstream is edited by hand.
 
+![Architecture: implemented and planned parts](figures/architecture.png)
+
+The diagram is drawn by `scripts/make_architecture_diagram.py`. Solid boxes are implemented and measured in this repository; dashed boxes are planned.
+
 ```
-configs/facility.yaml        areas, workcells, cameras, seed
-        │
-scripts/build_assets.py  ──► assets/<category>/<name>.usda      193 models, assets/catalog.json
+scripts/build_assets.py  ──► assets/<category>/<name>.usda      347 models, assets/catalog.json
+
+configs/npp.yaml             nuclear decommissioning reference facility: areas, buildings, stages, workcells, cameras
+scripts/build_facility.py --config configs/npp.yaml
+                         ──► scenes/npp/<stage>/areas/*.usda    52 areas and 10 building envelopes per stage
+                             scenes/npp/<stage>/facility.usda   references them and the packaging cells
+                             results/npp/<stage>-inventory.json, results/npp/<stage>-summary.json
+
+configs/facility.yaml        generic industrial facility (first version): areas, workcells, cameras, seed
 scripts/build_facility.py ─► scenes/areas/area_NNN.usda         50 files, one per area
                              scenes/facility/facility.usda      references the areas and the workcell
                              scenes/workcells/wisepack_cell.usda
                              results/facility-inventory.json, results/facility-summary.json
 ```
 
+There are two facility descriptions. The nuclear decommissioning reference facility is the current one and is described in [npp-facility.md](npp-facility.md) and [intervention-area.md](intervention-area.md). The generic industrial facility is the first version; it is kept, still generates the same inventory, and its measurements stand as recorded. The sections below describe what both share and give the numbers of the generic facility. Where the two differ, the text says so.
+
 ## Files
 
 | File | Content |
 |---|---|
+| `scripts/recipes_npp.py`, `scripts/assets_npp.py` | Area recipes and equipment models of the nuclear facility. They register with the generator and the asset library; the generic facility does not use them. |
+| `scenes/npp/<stage>/**` | The nuclear facility, one folder per dismantling stage, and `updates/*.usda`: state layers written by work packages. |
 | `assets/**.usda` | One model per file: primitives (boxes, cylinders, spheres, one bend mesh), UsdPreviewSurface materials, coarse collision boxes. Origin on the floor at the footprint centre; pipes and beams start at the origin and run along +X. |
 | `scenes/areas/area_NNN.usda` | One logical area in facility coordinates: floor, walls and roof as boxes, lights, and one instanceable reference per placed object. Can be opened alone. |
 | `scenes/facility/facility.usda` | References all 50 areas, places the workcell, defines sky, sun, ground, eight cameras, a physics scene and the `view` variant. |
@@ -65,7 +79,7 @@ What the counts mean:
 
 | Term | Meaning | Count |
 |---|---|---|
-| Unique asset models | Files in `assets/` that are referenced at least once | 159 of 193 |
+| Unique asset models | Files in `assets/` that are referenced at least once | 159 of 347 |
 | Placed objects | Instanceable references, each with its own id | 16,523 |
 | Individually represented components | Placed objects of category `components` | 14,899 |
 | Logical inventory entries | Components, containers, equipment and robots (no architecture) | 16,236 |
@@ -85,7 +99,13 @@ Simulating every object of the site at once is neither needed nor affordable. Th
 
 The WISEPACK reference cell is always at the active level: it keeps the physics it had in Phase 0.
 
-Masses in the activated layer come from the bounding box and an assumed density per category. They are placeholders of the right order of magnitude, not measured values.
+Masses in the activated layer come from the bounding box and an assumed density per category (`estimated_mass_kg` in `scripts/usdkit.py`). They are placeholders of the right order of magnitude, not measured values.
+
+In the nuclear facility the choice can be narrowed to one handling class, for example the detached parts that a compact arm may lift: `--areas-dir scenes/npp/<stage>/areas --area npp_036 --handling compact_arm`. `--add-parts N` lays N further detached parts on the floor as a load for measurements; they belong to that layer only and never enter the inventory.
+
+## Dismantling stages and state updates
+
+The nuclear facility is generated once per stage. A plant component keeps its identifier in every stage; when it is removed its prim stays in the file, deactivated, with its metadata. A work package (`scripts/run_work_package.py`) does not regenerate anything: it writes a small USD layer over the stage that changes the state and the position of the parts it packaged, and an inventory that matches. Details: [npp-facility.md](npp-facility.md), [intervention-area.md](intervention-area.md).
 
 ## Backends
 
@@ -93,7 +113,7 @@ Masses in the activated layer come from the bounding box and an assumed density 
 |---|---|---|
 | Isaac Sim 6.0.1 | the USD directly, with instancing | rendering, PhysX |
 | MuJoCo 4.2.0 | MJCF made by Newton from a flat export | CPU physics |
-| MuJoCo Warp | the same MJCF (Phase 0, workcell only) | GPU-parallel physics |
+| MuJoCo Warp | the same MJCF (the workcell in Phase 0, one area of the nuclear facility) | GPU-parallel physics, many independent worlds |
 | Newton Viser viewer | a flat export | browser view of the collision model |
 
 Newton's importer does not follow USD instancing, so `scripts/export_area_flat.py` first writes the collision model of an area as explicit prims (USD to USD). Newton then converts that file to MJCF, the same route as in Phase 0. The facility MJCF contains collision boxes only.
@@ -104,9 +124,13 @@ Newton's importer does not follow USD instancing, so `scripts/export_area_flat.p
 
 The variant set `view` on `/Facility` has two values. `full` shows everything. `cutaway` makes the roofs invisible so the interior can be seen from above. The roofs stay in the model.
 
+The nuclear facility has a third value, `section`, which also takes out the south and east outer walls, and its cameras name the view they are meant for. `scripts/render_facility.py` opens the stage afresh for each view: in Isaac Sim 6.0.1 the instanced models were no longer drawn when the view was switched after a first picture.
+
 ## What is not modelled
 
 - No robot outside the reference workcell moves. The other manipulators, vehicles and cranes are static display models with no joints.
+- The reactor systems of the nuclear facility are inactive shapes: no reactor operation, no fuel behaviour, no radiation transport, no plant operating systems.
+- Cutting is not simulated. A dismantling stage shows the parts already detached.
 - Pipes are straight runs with flanges, valves and supports. They are not connected into process systems.
 - Collision is boxes. A pipe collides as its bounding box.
 - No real plant, no real component data, no radiological data.

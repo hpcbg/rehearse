@@ -1,0 +1,66 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "contractor_compound"
+    custom double rehearse:height = 0
+    custom string rehearse:id = "npp_048"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Contractor compound"
+    custom bool rehearse:outdoor = 1
+    custom string rehearse:rect = "[172, -40, 204, -6]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "apron_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/gravel>
+                color3f[] primvars:displayColor = [(0.42, 0.41, 0.37)]
+                double size = 1
+                float3 xformOp:scale = (32, 34, 0.2)
+                double3 xformOp:translate = (188, -23, -0.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "gravel"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/gravel/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.42, 0.41, 0.37)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 1
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+}
+

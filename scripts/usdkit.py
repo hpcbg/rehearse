@@ -46,6 +46,31 @@ PALETTE = {
     "copper": ((0.72, 0.45, 0.25), 1.0, 0.35),
     "insulation": ((0.85, 0.85, 0.80), 0.2, 0.6),
     "lamp": ((1.0, 0.97, 0.88), 0.0, 0.3),
+    # older power plant: aged concrete, painted walls and floors, period machinery colours
+    "concrete_aged": ((0.50, 0.48, 0.43), 0.0, 0.95),
+    "concrete_panel": ((0.58, 0.56, 0.51), 0.0, 0.9),
+    "concrete_heavy": ((0.38, 0.38, 0.36), 0.0, 0.95),
+    "paint_green": ((0.30, 0.44, 0.37), 0.0, 0.6),
+    "paint_cream": ((0.76, 0.72, 0.58), 0.0, 0.7),
+    "floor_ochre": ((0.46, 0.27, 0.20), 0.0, 0.45),
+    "floor_green": ((0.24, 0.36, 0.30), 0.0, 0.45),
+    "floor_grey": ((0.40, 0.41, 0.40), 0.0, 0.5),
+    "machine_green": ((0.27, 0.42, 0.36), 0.2, 0.5),
+    "machine_grey": ((0.42, 0.48, 0.52), 0.2, 0.5),
+    "cladding_alu": ((0.70, 0.70, 0.66), 0.6, 0.45),
+    "insulation_yellow": ((0.74, 0.66, 0.44), 0.0, 0.8),
+    "crane_yellow": ((0.78, 0.60, 0.14), 0.1, 0.6),
+    "stack_red": ((0.66, 0.15, 0.11), 0.0, 0.8),
+    "water": ((0.08, 0.22, 0.26), 0.0, 0.08),
+    "sheeting": ((0.90, 0.90, 0.86), 0.0, 0.5),
+    "sheeting_yellow": ((0.88, 0.78, 0.20), 0.0, 0.5),
+    "glass_block": ((0.56, 0.66, 0.63), 0.0, 0.25),
+    "brick": ((0.50, 0.30, 0.23), 0.0, 0.9),
+    "bitumen": ((0.17, 0.17, 0.18), 0.0, 0.9),
+    "gravel": ((0.42, 0.41, 0.37), 0.0, 1.0),
+    "grass": ((0.24, 0.31, 0.17), 0.0, 1.0),
+    "alu_profile": ((0.74, 0.75, 0.76), 0.8, 0.35),
+    "ceramic": ((0.50, 0.30, 0.22), 0.0, 0.3),
 }
 
 
@@ -199,3 +224,14 @@ def place(stage: Usd.Stage, path: str, asset: str, pos, yaw=0.0, rot=None, insta
     elif yaw:
         xf.AddRotateZOp().Set(float(yaw))
     return prim
+
+
+# Effective density of the bounding box, kg/m3 (assumed, order of magnitude only): tubes and plates are hollow or thin.
+BOX_DENSITY = {"components": 1500.0, "containers": 150.0, "equipment": 300.0, "robots": 400.0}
+TYPE_DENSITY = {"insulation_piece": 150.0}          # mineral wool shell with a thin cover
+
+
+def estimated_mass_kg(entry):
+    """Mass estimate of a catalogue model from its bounding box. An assumption, not a measured value."""
+    sx, sy, sz = entry["size_m"]
+    return max(0.05, round(sx * sy * sz * TYPE_DENSITY.get(entry["asset_type"], BOX_DENSITY[entry["category"]]), 3))

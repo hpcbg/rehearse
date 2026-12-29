@@ -3,7 +3,7 @@
  "config": "configs/facility.yaml",
  "seed": 2027,
  "density": 1.0,
- "generation_time_s": 7.94,
+ "generation_time_s": 8.13,
  "facility_file": "scenes/facility/facility.usda",
  "areas": 50,
  "areas_by_type": {
@@ -38,7 +38,7 @@
   "wisepack_cells": 1,
   "workshop": 2
  },
- "asset_models_in_library": 193,
+ "asset_models_in_library": 347,
  "unique_asset_models_used": 159,
  "placed_object_instances": 16523,
  "instances_by_category": {
@@ -100,8 +100,6 @@
  },
  "static_objects": 4848,
  "movable_objects_no_physics_by_default": 11675,
- "objects_with_dynamic_physics_enabled_in_the_facility_file": 4,
- "dynamic_physics_note": "Only the four pipes of the WISEPACK reference cell carry a rigid body in the facility file. scripts/activate_area_physics.py gives the movable objects of one area rigid bodies in a separate layer.",
  "workcells": [
   {
    "id": "workcell_wisepack_01",
@@ -130,5 +128,7 @@
   "wisepack_integration",
   "component_staging",
   "container_area"
- ]
+ ],
+ "objects_with_dynamic_physics_enabled_in_the_facility_file": 4,
+ "dynamic_physics_note": "Only the four pipes of the WISEPACK reference cell carry a rigid body in the facility file. scripts/activate_area_physics.py gives the movable objects of one area rigid bodies in a separate layer."
 }

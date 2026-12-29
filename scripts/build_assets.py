@@ -975,4 +975,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # Run through the importable module, so that scripts/assets_npp.py registers into the same list.
+    import build_assets as _lib
+    import assets_npp  # noqa: F401  (nuclear decommissioning reference facility models)
+    _lib.main()

@@ -1,0 +1,552 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    doc = "Representative crawler crane with lattice boom raised along +X (static display model)"
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-6, -3.15, 0), (20.7899, 3.15, 39.1046)]
+    custom string rehearse:assetName = "crawler_crane"
+    custom string rehearse:assetType = "mobile_crane"
+    custom string rehearse:category = "equipment"
+    custom string rehearse:generator = "scripts/build_assets.py"
+    custom string rehearse:licence = "original REHEARSE work"
+
+    def Xform "Geometry"
+    {
+        def Cube "track_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/rubber>
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.1)]
+            double size = 1
+            float3 xformOp:scale = (8, 1.1, 1.2)
+            double3 xformOp:translate = (0, -2.6, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "rubber"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/rubber/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.1, 0.1, 0.1)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.95
+                    token outputs:surface
+                }
+            }
+
+            def Material "steel_dark"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/steel_dark/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.27, 0.29, 0.31)
+                    float inputs:metallic = 0.8
+                    float inputs:roughness = 0.55
+                    token outputs:surface
+                }
+            }
+
+            def Material "crane_yellow"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/crane_yellow/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.78, 0.6, 0.14)
+                    float inputs:metallic = 0.1
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+
+            def Material "paint_cream"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/paint_cream/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.76, 0.72, 0.58)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.7
+                    token outputs:surface
+                }
+            }
+
+            def Material "black"
+            {
+                token outputs:surface.connect = </Asset/Geometry/Looks/black/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.06, 0.06, 0.07)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.6
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "track_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/rubber>
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.1)]
+            double size = 1
+            float3 xformOp:scale = (8, 1.1, 1.2)
+            double3 xformOp:translate = (0, 2.6, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "car_body_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (5, 4.2, 0.8)
+            double3 xformOp:translate = (0, 0, 1.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "upper_works_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (7, 3.6, 2.2)
+            double3 xformOp:translate = (-1, 0, 2.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "counterweight_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:scale = (2, 3.8, 1.6)
+            double3 xformOp:translate = (-5, 0, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "cab_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/paint_cream>
+            color3f[] primvars:displayColor = [(0.76, 0.72, 0.58)]
+            double size = 1
+            float3 xformOp:scale = (1.8, 1.2, 2)
+            double3 xformOp:translate = (2, -2.2, 3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "chord_007" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 0)
+            float3 xformOp:scale = (38, 0.14, 0.14)
+            double3 xformOp:translate = (12.038023007933175, -0.9, 19.447374170369486)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "chord_008" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 0)
+            float3 xformOp:scale = (38, 0.14, 0.14)
+            double3 xformOp:translate = (10.801896377930676, -0.9, 20.104634358269735)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "chord_009" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 0)
+            float3 xformOp:scale = (38, 0.14, 0.14)
+            double3 xformOp:translate = (12.038023007933175, 0.9, 19.447374170369486)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "chord_010" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 0)
+            float3 xformOp:scale = (38, 0.14, 0.14)
+            double3 xformOp:translate = (10.801896377930676, 0.9, 20.104634358269735)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_011" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (2.995553316273996, 0, 3.932000236906645)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_012" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (3.9866599488219876, 0, 5.796000710719936)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_013" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (4.97776658136998, 0, 7.660001184533225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_014" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (5.968873213917972, 0, 9.524001658346515)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_015" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (6.959979846465963, 0, 11.388002132159805)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_016" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (7.951086479013956, 0, 13.252002605973097)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_017" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (8.942193111561947, 0, 15.116003079786385)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_018" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (9.933299744109938, 0, 16.980003553599676)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_019" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (10.92440637665793, 0, 18.844004027412964)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_020" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (11.915513009205924, 0, 20.708004501226256)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_021" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (12.906619641753915, 0, 22.572004975039548)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_022" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (13.897726274301904, 0, 24.436005448852832)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_023" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (14.888832906849897, 0, 26.300005922666127)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_024" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (15.87993953939789, 0, 28.164006396479415)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_025" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (16.87104617194588, 0, 30.028006870292707)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_026" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (17.862152804493874, 0, 31.892007344105995)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_027" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, -35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (18.853259437041864, 0, 33.75600781791928)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cube "lacing_028" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, -62, 35)
+            float3 xformOp:scale = (0.08, 1.9, 0.08)
+            double3 xformOp:translate = (19.844366069589856, 0, 35.620008291732574)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+
+        def Cylinder "hoist_rope_029" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.03, -0.03, -13.776004), (0.03, 0.03, 13.776004)]
+            double height = 27.55200852863922
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.03
+            double3 xformOp:translate = (20.189919385863853, 0, 22.77600426431961)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "hoist_rope_030" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            float3[] extent = [(-0.03, -0.03, -13.776004), (0.03, 0.03, 13.776004)]
+            double height = 27.55200852863922
+            rel material:binding = </Asset/Geometry/Looks/black>
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.07)]
+            double radius = 0.03
+            double3 xformOp:translate = (20.48991938586385, 0, 22.77600426431961)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "hook_block_031" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/crane_yellow>
+            color3f[] primvars:displayColor = [(0.78, 0.6, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (0.9, 0.6, 1.2)
+            double3 xformOp:translate = (20.33991938586385, 0, 8.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "mast_032" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Asset/Geometry/Looks/steel_dark>
+            color3f[] primvars:displayColor = [(0.27, 0.29, 0.31)]
+            double size = 1
+            float3 xformOp:rotateXYZ = (0, 40, 0)
+            float3 xformOp:scale = (7, 0.1, 0.1)
+            double3 xformOp:translate = (-1, 0, 6.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Collision"
+    {
+        def Cube "box_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (8, 6.3, 4)
+            double3 xformOp:translate = (0, 0, 2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

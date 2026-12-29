@@ -47,9 +47,14 @@ def main():
                     help="frames the controller waits after closing the gripper before it lifts (0 = WISEPACK unchanged)")
     ap.add_argument("--tag", default="")
     ap.add_argument("--procs", type=int, default=8)
+    ap.add_argument("--parts", default="", help="list of parts that replace the preset's pipes (with --xml and --name-map of the cell that holds them)")
+    ap.add_argument("--xml", default=""); ap.add_argument("--name-map", default="")
+    ap.add_argument("--out", default="", help="result file (default results/raw/mujoco_manip_<robot>_<tag>.json)")
     a = ap.parse_args()
     ov = parse_set(a.set)
     base = dict(robot=a.robot, grip=a.grip, count=a.count, substeps=a.substeps, overrides=ov or None, grip_dwell=a.grip_dwell)
+    if a.parts:
+        base.update(parts=os.path.abspath(a.parts), cell_kwargs={"xml": os.path.abspath(a.xml), "name_map": os.path.abspath(a.name_map)})
     jobs = ([dict(base, perturb_seed=None)] + [dict(base, perturb_seed=s) for s in range(a.seeds)]
             + [dict(base, perturb_seed=a.repeat_seed) for _ in range(a.repeats)])
     t = time.time()
@@ -68,10 +73,10 @@ def main():
         "pipes_per_run": a.count, "runs": len(seeded), "overrides": ov, "grip_dwell_frames": a.grip_dwell,
         "timestep_s": runs[0]["timestep_s"],
         "success_pipes": int(sum(ok)), "attempted_pipes": len(ok), "success_rate": float(np.mean(ok)),
-        "runs_all_pipes_ok": int(sum(r["n_success"] == a.count for r in seeded)),
+        "runs_all_pipes_ok": int(sum(r["n_success"] == len(r["items"]) for r in seeded)),
         "wisepack_ok_pipes": int(sum(it["wisepack_ok"] for it in items)),
         "settled_pipes": int(sum(it["settled"] for it in items)),
-        "nominal_run_success": f"{nominal['n_success']}/{a.count}",
+        "nominal_run_success": f"{nominal['n_success']}/{len(nominal['items'])}",
         "position_error_mm": {"median": float(np.median(perr)), "p10": float(np.percentile(perr, 10)), "p90": float(np.percentile(perr, 90)), "min": float(np.min(perr)), "max": float(np.max(perr))} if perr else None,
         "axis_error_deg": {"median": float(np.median(aerr)), "p10": float(np.percentile(aerr, 10)), "p90": float(np.percentile(aerr, 90)), "max": float(np.max(aerr))} if aerr else None,
         "sim_s_per_pick": {"median": float(np.median([it["sim_s"] for it in items])), "min": float(np.min([it["sim_s"] for it in items])), "max": float(np.max([it["sim_s"] for it in items]))},
@@ -87,7 +92,7 @@ def main():
         "wall_s_total": time.time() - t,
     }
     tag = a.tag or f"{a.grip}_{a.count}pipes" + ("".join(f"_{k}-{v}" for k, v in ov.items())) + (f"_dwell{a.grip_dwell}" if a.grip_dwell else "")
-    path = os.path.join(EXP, "results", "raw", f"mujoco_manip_{a.robot}_{tag}.json")
+    path = os.path.abspath(a.out) if a.out else os.path.join(EXP, "results", "raw", f"mujoco_manip_{a.robot}_{tag}.json")
     json.dump({"summary": summary, "nominal": nominal, "seeded": seeded, "repeats": rep}, open(path, "w"), indent=1)
     print(json.dumps(summary, indent=1))
     print("wrote", path)

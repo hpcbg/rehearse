@@ -1,0 +1,539 @@
+{
+ "work_package": "wp_npp_036_002_mujoco",
+ "stage": "stage_2_primary_circuit",
+ "area": {
+  "area": "npp_036",
+  "name": "Auxiliary vessel room - robotic intervention area",
+  "plant_items": 81,
+  "removed": 28,
+  "detached_parts_for_compact_arms": 27,
+  "compact_arms": 2,
+  "packaging_cell": true
+ },
+ "simulator": "mujoco",
+ "limits_assumed": {
+  "payload_kg": 3.0,
+  "gripper_opening_m": 0.08,
+  "mass_estimate": "bounding box volume x an assumed effective density (scripts/usdkit.py)"
+ },
+ "assumptions": [
+  "The parts in the skill scene are the selected facility parts: identifier, radius and length of the asset's cylinder, estimated mass.",
+  "Friction is the item material of the reference cell; the facility model carries none. Tubes are solid cylinders for collision.",
+  "Each batch starts with an empty container in the skill cell; the receiving container of the area takes the result.",
+  "Only straight tubes have a skill. Other detached parts stay segmented.",
+  "A part becomes packaged only if the unperturbed run placed that part at rest inside the container.",
+  "Cutting is not simulated: the parts are already detached in this dismantling stage."
+ ],
+ "detached_parts_in_area": 27,
+ "checks": [
+  {
+   "id": "component_036_t0001",
+   "asset": "tube_cut_d34_l200",
+   "derived_from": "component_036_0001",
+   "estimated_mass_kg": 0.347,
+   "smallest_dimension_m": 0.034,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0002",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0002",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0003",
+   "asset": "tube_cut_d34_l300",
+   "derived_from": "component_036_0003",
+   "estimated_mass_kg": 0.52,
+   "smallest_dimension_m": 0.034,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0004",
+   "asset": "sheet_bracket_cut",
+   "derived_from": "component_036_0004",
+   "estimated_mass_kg": 2.475,
+   "smallest_dimension_m": 0.044,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0005",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0005",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0006",
+   "asset": "tube_cut_d34_l300",
+   "derived_from": "component_036_0006",
+   "estimated_mass_kg": 0.52,
+   "smallest_dimension_m": 0.034,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0007",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0007",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0008",
+   "asset": "tube_cut_d21_l200",
+   "derived_from": "component_036_0008",
+   "estimated_mass_kg": 0.132,
+   "smallest_dimension_m": 0.021,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0009",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0009",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0010",
+   "asset": "tube_cut_d34_l200",
+   "derived_from": "component_036_0010",
+   "estimated_mass_kg": 0.347,
+   "smallest_dimension_m": 0.034,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0011",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0011",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0012",
+   "asset": "tube_cut_d34_l200",
+   "derived_from": "component_036_0012",
+   "estimated_mass_kg": 0.347,
+   "smallest_dimension_m": 0.034,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0013",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0014",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0014",
+   "asset": "tube_cut_d21_l200",
+   "derived_from": "component_036_0027",
+   "estimated_mass_kg": 0.132,
+   "smallest_dimension_m": 0.021,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0015",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0028",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0016",
+   "asset": "tube_cut_d48_l250",
+   "derived_from": "component_036_0029",
+   "estimated_mass_kg": 0.864,
+   "smallest_dimension_m": 0.048,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0017",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0030",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0018",
+   "asset": "tube_cut_d21_l200",
+   "derived_from": "component_036_0031",
+   "estimated_mass_kg": 0.132,
+   "smallest_dimension_m": 0.021,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0019",
+   "asset": "support_bracket_cut",
+   "derived_from": "component_036_0032",
+   "estimated_mass_kg": 1.512,
+   "smallest_dimension_m": 0.04,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0020",
+   "asset": "tube_cut_d34_l200",
+   "derived_from": "component_036_0035",
+   "estimated_mass_kg": 0.347,
+   "smallest_dimension_m": 0.034,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0021",
+   "asset": "sheet_bracket_cut",
+   "derived_from": "component_036_0036",
+   "estimated_mass_kg": 2.475,
+   "smallest_dimension_m": 0.044,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0022",
+   "asset": "tube_cut_d48_l250",
+   "derived_from": "component_036_0037",
+   "estimated_mass_kg": 0.864,
+   "smallest_dimension_m": 0.048,
+   "within_arm_limits": true,
+   "skill_available": true
+  },
+  {
+   "id": "component_036_t0023",
+   "asset": "sheet_bracket_cut",
+   "derived_from": "component_036_0038",
+   "estimated_mass_kg": 2.475,
+   "smallest_dimension_m": 0.044,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0024",
+   "asset": "insulation_half_shell",
+   "derived_from": "component_036_0041",
+   "estimated_mass_kg": 0.64,
+   "smallest_dimension_m": 0.065,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0025",
+   "asset": "insulation_half_shell",
+   "derived_from": "component_036_0042",
+   "estimated_mass_kg": 0.64,
+   "smallest_dimension_m": 0.065,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0026",
+   "asset": "insulation_half_shell",
+   "derived_from": "component_036_0043",
+   "estimated_mass_kg": 0.64,
+   "smallest_dimension_m": 0.065,
+   "within_arm_limits": true,
+   "skill_available": false
+  },
+  {
+   "id": "component_036_t0027",
+   "asset": "insulation_half_shell",
+   "derived_from": "component_036_0044",
+   "estimated_mass_kg": 0.64,
+   "smallest_dimension_m": 0.065,
+   "within_arm_limits": true,
+   "skill_available": false
+  }
+ ],
+ "selected": 11,
+ "batches": 3,
+ "parts_per_batch": 4,
+ "skill_scenes": [
+  {
+   "usd": "scenes/npp/stage_2_primary_circuit/skill/wp_npp_036_002/batch_1.usda",
+   "mjcf": "scenes/npp/stage_2_primary_circuit/skill/wp_npp_036_002/batch_1.xml"
+  },
+  {
+   "usd": "scenes/npp/stage_2_primary_circuit/skill/wp_npp_036_002/batch_2.usda",
+   "mjcf": "scenes/npp/stage_2_primary_circuit/skill/wp_npp_036_002/batch_2.xml"
+  },
+  {
+   "usd": "scenes/npp/stage_2_primary_circuit/skill/wp_npp_036_002/batch_3.usda",
+   "mjcf": "scenes/npp/stage_2_primary_circuit/skill/wp_npp_036_002/batch_3.xml"
+  }
+ ],
+ "skill_results": [
+  {
+   "file": "results/npp/raw/work_package_wp_npp_036_002_mujoco_batch_1.json",
+   "variant": "weld grip, WISEPACK PlacementSequence and differential IK in MuJoCo",
+   "nominal_run_success": "4/4",
+   "success_pipes": 20,
+   "attempted_pipes": 20,
+   "timestep_s": 0.0020833333333333333,
+   "reproducibility": {
+    "seed": 7,
+    "repeats": 2,
+    "max_final_position_spread_mm": 0.0,
+    "bitwise_identical": true
+   }
+  },
+  {
+   "file": "results/npp/raw/work_package_wp_npp_036_002_mujoco_batch_2.json",
+   "variant": "weld grip, WISEPACK PlacementSequence and differential IK in MuJoCo",
+   "nominal_run_success": "4/4",
+   "success_pipes": 20,
+   "attempted_pipes": 20,
+   "timestep_s": 0.0020833333333333333,
+   "reproducibility": {
+    "seed": 7,
+    "repeats": 2,
+    "max_final_position_spread_mm": 0.0,
+    "bitwise_identical": true
+   }
+  },
+  {
+   "file": "results/npp/raw/work_package_wp_npp_036_002_mujoco_batch_3.json",
+   "variant": "weld grip, WISEPACK PlacementSequence and differential IK in MuJoCo",
+   "nominal_run_success": "3/3",
+   "success_pipes": 15,
+   "attempted_pipes": 15,
+   "timestep_s": 0.0020833333333333333,
+   "reproducibility": {
+    "seed": 7,
+    "repeats": 2,
+    "max_final_position_spread_mm": 0.0,
+    "bitwise_identical": true
+   }
+  }
+ ],
+ "outcome": [
+  {
+   "id": "component_036_t0001",
+   "batch": 1,
+   "asset": "tube_cut_d34_l200",
+   "radius_m": 0.017,
+   "length_m": 0.2,
+   "mass_kg": 0.347,
+   "simulated_body": {
+    "radius_m": 0.017,
+    "length_m": 0.2,
+    "mass_kg": 0.347
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 104.9658382461479,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0003",
+   "batch": 1,
+   "asset": "tube_cut_d34_l300",
+   "radius_m": 0.017,
+   "length_m": 0.3,
+   "mass_kg": 0.52,
+   "simulated_body": {
+    "radius_m": 0.017,
+    "length_m": 0.3,
+    "mass_kg": 0.52
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 30.035851971993818,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0006",
+   "batch": 1,
+   "asset": "tube_cut_d34_l300",
+   "radius_m": 0.017,
+   "length_m": 0.3,
+   "mass_kg": 0.52,
+   "simulated_body": {
+    "radius_m": 0.017,
+    "length_m": 0.3,
+    "mass_kg": 0.52
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 33.1581948451815,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0008",
+   "batch": 1,
+   "asset": "tube_cut_d21_l200",
+   "radius_m": 0.0105,
+   "length_m": 0.2,
+   "mass_kg": 0.132,
+   "simulated_body": {
+    "radius_m": 0.0105,
+    "length_m": 0.2,
+    "mass_kg": 0.132
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 52.49414235961817,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0010",
+   "batch": 2,
+   "asset": "tube_cut_d34_l200",
+   "radius_m": 0.017,
+   "length_m": 0.2,
+   "mass_kg": 0.347,
+   "simulated_body": {
+    "radius_m": 0.017,
+    "length_m": 0.2,
+    "mass_kg": 0.347
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 109.43825447442646,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0012",
+   "batch": 2,
+   "asset": "tube_cut_d34_l200",
+   "radius_m": 0.017,
+   "length_m": 0.2,
+   "mass_kg": 0.347,
+   "simulated_body": {
+    "radius_m": 0.017,
+    "length_m": 0.2,
+    "mass_kg": 0.347
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 14.362057901909123,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0014",
+   "batch": 2,
+   "asset": "tube_cut_d21_l200",
+   "radius_m": 0.0105,
+   "length_m": 0.2,
+   "mass_kg": 0.132,
+   "simulated_body": {
+    "radius_m": 0.0105,
+    "length_m": 0.2,
+    "mass_kg": 0.132
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 19.117120647353037,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0016",
+   "batch": 2,
+   "asset": "tube_cut_d48_l250",
+   "radius_m": 0.024,
+   "length_m": 0.25,
+   "mass_kg": 0.864,
+   "simulated_body": {
+    "radius_m": 0.024,
+    "length_m": 0.25,
+    "mass_kg": 0.864
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 11.55841509664454,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0018",
+   "batch": 3,
+   "asset": "tube_cut_d21_l200",
+   "radius_m": 0.0105,
+   "length_m": 0.2,
+   "mass_kg": 0.132,
+   "simulated_body": {
+    "radius_m": 0.0105,
+    "length_m": 0.2,
+    "mass_kg": 0.132
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 14.72906134020819,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0020",
+   "batch": 3,
+   "asset": "tube_cut_d34_l200",
+   "radius_m": 0.017,
+   "length_m": 0.2,
+   "mass_kg": 0.347,
+   "simulated_body": {
+    "radius_m": 0.017,
+    "length_m": 0.2,
+    "mass_kg": 0.347
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 128.6925687084698,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  },
+  {
+   "id": "component_036_t0022",
+   "batch": 3,
+   "asset": "tube_cut_d48_l250",
+   "radius_m": 0.024,
+   "length_m": 0.25,
+   "mass_kg": 0.864,
+   "simulated_body": {
+    "radius_m": 0.024,
+    "length_m": 0.25,
+    "mass_kg": 0.864
+   },
+   "planned": true,
+   "success": true,
+   "position_error_mm": 12.683198504530708,
+   "reason_if_not": null,
+   "perturbed_runs_ok": "5/5"
+  }
+ ],
+ "packaged": 11,
+ "left_segmented": 16,
+ "receiving_container": "container_036_t0003",
+ "state_layer": "scenes/npp/stage_2_primary_circuit/updates/wp_npp_036_002_mujoco.usda",
+ "inventory_after": "results/npp/stage_2_primary_circuit-after-wp_npp_036_002_mujoco-inventory.json"
+}

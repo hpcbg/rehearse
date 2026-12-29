@@ -1,0 +1,2119 @@
+{
+ "summary": {
+  "variant": "weld grip, WISEPACK PlacementSequence in Isaac Sim (CPU PhysX, 1/60 s), stepping=physics",
+  "pipes_per_run": 4,
+  "runs": 3,
+  "success_pipes": 12,
+  "attempted_pipes": 12,
+  "success_rate": 1.0,
+  "runs_all_pipes_ok": 3,
+  "wisepack_ok_pipes": 12,
+  "settled_pipes": 12,
+  "nominal_run_success": "4/4",
+  "position_error_mm": {
+   "median": 31.37577873324268,
+   "p10": 11.805331357938062,
+   "p90": 82.26750944889274,
+   "max": 143.1391754878407
+  },
+  "axis_error_deg": {
+   "median": 4.337774923663456,
+   "p10": 1.945246092087169,
+   "p90": 20.486771331907562,
+   "max": 21.93436569970549
+  },
+  "sim_s_per_pick": {
+   "median": 7.425,
+   "min": 6.616666666666666,
+   "max": 11.416666666666666
+  },
+  "wall_s_per_pick": {
+   "median": 2.5392941078171134,
+   "min": 2.1652788049541414,
+   "max": 3.9286518818698823
+  },
+  "cpu_s_per_pick_all_threads": {
+   "median": 9.928250192999997
+  },
+  "failure_reasons": [],
+  "success_by_item": {
+   "item-001": "3/3",
+   "item-002": "3/3",
+   "item-003": "3/3",
+   "item-004": "3/3"
+  },
+  "dropped_pipes": 0,
+  "reproducibility": {
+   "seed": 7,
+   "repeats": 2,
+   "max_final_position_spread_mm": 0.7758140563964844,
+   "bitwise_identical": false
+  },
+  "wall_s_total": 67.03348803520203
+ },
+ "nominal": {
+  "robot": "panda_1bin",
+  "grip": "weld",
+  "count": 4,
+  "perturb_seed": null,
+  "offsets": {},
+  "stepping": "physics",
+  "items": [
+   {
+    "item_id": "item-001",
+    "sequence_index": 0,
+    "wisepack_ok": true,
+    "settled": true,
+    "timed_out": false,
+    "position_error_mm": 10.89066409767964,
+    "axis_error_deg": 0.4471127708300285,
+    "reasons": [],
+    "target_world_m": [
+     0.173,
+     0.35300000000000004,
+     0.43300000000000005
+    ],
+    "frames": 416,
+    "sim_s": 6.933333333333334,
+    "wall_s": 2.3041767538525164,
+    "cpu_s": 9.008298301,
+    "frames_per_state": {
+     "HOME": 55,
+     "PRE_GRASP": 31,
+     "GRASP": 46,
+     "ATTACH": 1,
+     "LIFT": 46,
+     "PRE_PLACE": 67,
+     "PLACE_ORIENTATION": 59,
+     "RELEASE": 45,
+     "DETACH": 1,
+     "RETREAT": 41,
+     "WAIT_FOR_SETTLE": 23,
+     "IDLE": 1
+    },
+    "dropped": null,
+    "inside_footprint": true,
+    "below_rim": true,
+    "at_rest": true,
+    "success": true,
+    "speed_mps": 0.0,
+    "spin_radps": 0.0,
+    "position_m": [
+     0.1809874027967453,
+     0.36040323972702026,
+     0.432998389005661
+    ],
+    "quat_wxyz": [
+     0.7070848941802979,
+     -0.0008362043299712241,
+     0.7071126699447632,
+     0.004677479155361652
+    ]
+   },
+   {
+    "item_id": "item-002",
+    "sequence_index": 1,
+    "wisepack_ok": true,
+    "settled": true,
+    "timed_out": false,
+    "position_error_mm": 172.66692731839754,
+    "axis_error_deg": 0.39117190155301096,
+    "reasons": [],
+    "target_world_m": [
+     0.323,
+     0.35300000000000004,
+     0.43300000000000005
+    ],
+    "frames": 474,
+    "sim_s": 7.9,
+    "wall_s": 2.5088179307058454,
+    "cpu_s": 10.086182164,
+    "frames_per_state": {
+     "HOME": 118,
+     "PRE_GRASP": 32,
+     "GRASP": 46,
+     "ATTACH": 1,
+     "LIFT": 46,
+     "PRE_PLACE": 58,
+     "PLACE_ORIENTATION": 60,
+     "RELEASE": 45,
+     "DETACH": 1,
+     "RETREAT": 41,
+     "WAIT_FOR_SETTLE": 25,
+     "IDLE": 1
+    },
+    "dropped": null,
+    "inside_footprint": true,
+    "below_rim": true,
+    "at_rest": true,
+    "success": true,
+    "speed_mps": 0.0,
+    "spin_radps": 0.0,
+    "position_m": [
+     0.2900315523147583,
+     0.5224902629852295,
+     0.43299999833106995
+    ],
+    "quat_wxyz": [
+     -0.44552579522132874,
+     0.5521149039268494,
+     -0.4417801797389984,
+     0.549095630645752
+    ]
+   },
+   {
+    "item_id": "item-004",
+    "sequence_index": 2,
+    "wisepack_ok": true,
+    "settled": true,
+    "timed_out": false,
+    "position_error_mm": 48.627811856162715,
+    "axis_error_deg": 31.574732558231123,
+    "reasons": [],
+    "target_world_m": [
+     0.198,
+     0.403,
+     0.43300000000000005
+    ],
+    "frames": 395,
+    "sim_s": 6.583333333333333,
+    "wall_s": 2.175011970102787,
+    "cpu_s": 8.495441742000004,
+    "frames_per_state": {
+     "HOME": 45,
+     "PRE_GRASP": 33,
+     "GRASP": 46,
+     "ATTACH": 1,
+     "LIFT": 46,
+     "PRE_PLACE": 53,
+     "PLACE_ORIENTATION": 60,
+     "RELEASE": 45,
+     "DETACH": 1,
+     "RETREAT": 41,
+     "WAIT_FOR_SETTLE": 23,
+     "IDLE": 1
+    },
+    "dropped": null,
+    "inside_footprint": true,
+    "below_rim": true,
+    "at_rest": true,
+    "success": true,
+    "speed_mps": 0.0,
+    "spin_radps": 0.0,
+    "position_m": [
+     0.196285679936409,
+     0.39484649896621704,
+     0.48090872168540955
+    ],
+    "quat_wxyz": [
+     0.372734010219574,
+     0.4917892813682556,
+     0.7180051207542419,
+     0.32199570536613464
+    ]
+   },
+   {
+    "item_id": "item-003",
+    "sequence_index": 3,
+    "wisepack_ok": true,
+    "settled": true,
+    "timed_out": false,
+    "position_error_mm": 21.658989083497428,
+    "axis_error_deg": 0.06958402298304674,
+    "reasons": [],
+    "target_world_m": [
+     0.198,
+     0.448,
+     0.42800000000000005
+    ],
+    "frames": 571,
+    "sim_s": 9.516666666666667,
+    "wall_s": 3.2709415648132563,
+    "cpu_s": 12.499847889999998,
+    "frames_per_state": {
+     "HOME": 55,
+     "PRE_GRASP": 33,
+     "GRASP": 46,
+     "ATTACH": 1,
+     "LIFT": 46,
+     "PRE_PLACE": 216,
+     "PLACE_ORIENTATION": 60,
+     "RELEASE": 45,
+     "DETACH": 1,
+     "RETREAT": 44,
+     "WAIT_FOR_SETTLE": 23,
+     "IDLE": 1
+    },
+    "dropped": null,
+    "inside_footprint": true,
+    "below_rim": true,
+    "at_rest": true,
+    "success": true,
+    "speed_mps": 0.0,
+    "spin_radps": 0.0,
+    "position_m": [
+     0.21231186389923096,
+     0.46425676345825195,
+     0.42799869179725647
+    ],
+    "quat_wxyz": [
+     0.7065247297286987,
+     -0.027898848056793213,
+     0.7065556049346924,
+     -0.028697365894913673
+    ]
+   }
+  ],
+  "n_success": 4,
+  "frames": 1976,
+  "pick_wall_s": 10.260836317203939,
+  "pick_cpu_s": 40.094891338,
+  "start_poses": {
+   "item-001": {
+    "position_m": [
+     0.4800000786781311,
+     -0.32149752974510193,
+     0.42499908804893494
+    ],
+    "quat_wxyz": [
+     0.7067882418632507,
+     0.02117752470076084,
+     0.7067908644676208,
+     0.021177666261792183
+    ]
+   },
+   "item-002": {
+    "position_m": [
+     0.4799998998641968,
+     -0.21093763411045074,
+     0.42499983310699463
+    ],
+    "quat_wxyz": [
+     0.7069835066795349,
+     0.013261036947369576,
+     0.7069813013076782,
+     0.013261212036013603
+    ]
+   },
+   "item-003": {
+    "position_m": [
+     0.48000001907348633,
+     -0.10045259445905685,
+     0.41999995708465576
+    ],
+    "quat_wxyz": [
+     0.7070614099502563,
+     0.007999873720109463,
+     0.7070615887641907,
+     0.007999829947948456
+    ]
+   },
+   "item-004": {
+    "position_m": [
+     0.47999998927116394,
+     0.009491079486906528,
+     0.42500001192092896
+    ],
+    "quat_wxyz": [
+     0.7070700526237488,
+     0.007194824516773224,
+     0.7070703506469727,
+     0.007194831967353821
+    ]
+   }
+  },
+  "final_poses": {
+   "item-001": {
+    "position_m": [
+     0.180684894323349,
+     0.3530135750770569,
+     0.4329999089241028
+    ],
+    "quat_wxyz": [
+     0.7007927894592285,
+     0.09414143115282059,
+     0.7008131146430969,
+     0.09427453577518463
+    ]
+   },
+   "item-002": {
+    "position_m": [
+     0.2900315523147583,
+     0.5224902629852295,
+     0.43299999833106995
+    ],
+    "quat_wxyz": [
+     -0.44552579522132874,
+     0.5521149039268494,
+     -0.4417801797389984,
+     0.549095630645752
+    ]
+   },
+   "item-003": {
+    "position_m": [
+     0.21231186389923096,
+     0.46425676345825195,
+     0.42799869179725647
+    ],
+    "quat_wxyz": [
+     0.7065247297286987,
+     -0.027898848056793213,
+     0.7065556049346924,
+     -0.028697365894913673
+    ]
+   },
+   "item-004": {
+    "position_m": [
+     0.196285679936409,
+     0.39484649896621704,
+     0.48090872168540955
+    ],
+    "quat_wxyz": [
+     0.372734010219574,
+     0.4917892813682556,
+     0.7180051207542419,
+     0.32199570536613464
+    ]
+   }
+  }
+ },
+ "seeded": [
+  {
+   "robot": "panda_1bin",
+   "grip": "weld",
+   "count": 4,
+   "perturb_seed": 0,
+   "offsets": {
+    "item-001": {
+     "dx_mm": -0.4948355060182955,
+     "dy_mm": 3.9596944332890107,
+     "yaw_deg": -4.590264760638053
+    },
+    "item-002": {
+     "dx_mm": 0.2488597975515593,
+     "dy_mm": -0.5926716539331237,
+     "yaw_deg": 4.127555772777217
+    },
+    "item-003": {
+     "dx_mm": -0.5003093764666808,
+     "dy_mm": -3.8620700306958464,
+     "yaw_deg": 0.4362499146542289
+    },
+    "item-004": {
+     "dx_mm": 1.9439627376624522,
+     "dy_mm": -4.426942451543064,
+     "yaw_deg": -4.9726149982985195
+    }
+   },
+   "stepping": "physics",
+   "items": [
+    {
+     "item_id": "item-001",
+     "sequence_index": 0,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 12.011593713071683,
+     "axis_error_deg": 4.08771284969703,
+     "reasons": [],
+     "target_world_m": [
+      0.173,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 417,
+     "sim_s": 6.95,
+     "wall_s": 2.3246862487867475,
+     "cpu_s": 9.102367276000003,
+     "frames_per_state": {
+      "HOME": 56,
+      "PRE_GRASP": 31,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 67,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.1809682846069336,
+      0.36198803782463074,
+      0.4330001175403595
+     ],
+     "quat_wxyz": [
+      0.7044537663459778,
+      -0.010828768834471703,
+      0.7070234417915344,
+      -0.06119992956519127
+     ]
+    },
+    {
+     "item_id": "item-002",
+     "sequence_index": 1,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 143.1391754878407,
+     "axis_error_deg": 7.83407567749937,
+     "reasons": [],
+     "target_world_m": [
+      0.323,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 481,
+     "sim_s": 8.016666666666667,
+     "wall_s": 2.592198321595788,
+     "cpu_s": 10.247106685000006,
+     "frames_per_state": {
+      "HOME": 125,
+      "PRE_GRASP": 32,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 58,
+      "PLACE_ORIENTATION": 60,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 25,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.320292592048645,
+      0.4961135685443878,
+      0.4329998791217804
+     ],
+     "quat_wxyz": [
+      -0.7057263851165771,
+      -0.052416037768125534,
+      -0.7051595449447632,
+      0.04418917000293732
+     ]
+    },
+    {
+     "item_id": "item-004",
+     "sequence_index": 2,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 83.2151699863376,
+     "axis_error_deg": 10.46960503115097,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.403,
+      0.43300000000000005
+     ],
+     "frames": 685,
+     "sim_s": 11.416666666666666,
+     "wall_s": 3.9286518818698823,
+     "cpu_s": 15.190984922000013,
+     "frames_per_state": {
+      "HOME": 48,
+      "PRE_GRASP": 32,
+      "GRASP": 291,
+      "ATTACH": 1,
+      "LIFT": 50,
+      "PRE_PLACE": 54,
+      "PLACE_ORIENTATION": 97,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 42,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.25097739696502686,
+      0.46717289090156555,
+      0.43300002813339233
+     ],
+     "quat_wxyz": [
+      0.45044341683387756,
+      -0.4541429877281189,
+      0.5419905185699463,
+      -0.5450698733329773
+     ]
+    },
+    {
+     "item_id": "item-003",
+     "sequence_index": 3,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 52.98729831053098,
+     "axis_error_deg": 0.1764216709694957,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.448,
+      0.42800000000000005
+     ],
+     "frames": 425,
+     "sim_s": 7.083333333333333,
+     "wall_s": 2.379591580014676,
+     "cpu_s": 9.290053676,
+     "frames_per_state": {
+      "HOME": 58,
+      "PRE_GRASP": 32,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 61,
+      "PLACE_ORIENTATION": 65,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 46,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.2170579731464386,
+      0.398558646440506,
+      0.4280000627040863
+     ],
+     "quat_wxyz": [
+      -0.22706985473632812,
+      0.6689619421958923,
+      -0.2291063517332077,
+      0.6696561574935913
+     ]
+    }
+   ],
+   "n_success": 4,
+   "frames": 2128,
+   "pick_wall_s": 11.226625283248723,
+   "pick_cpu_s": 43.834799222,
+   "start_poses": {
+    "item-001": {
+     "position_m": [
+      0.4794643521308899,
+      -0.31662800908088684,
+      0.4249998927116394
+     ],
+     "quat_wxyz": [
+      0.7068246006965637,
+      0.03663910925388336,
+      0.706156313419342,
+      -0.01999194733798504
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.4802550971508026,
+      -0.21072907745838165,
+      0.42499998211860657
+     ],
+     "quat_wxyz": [
+      0.7065757513046265,
+      -0.02353629283607006,
+      0.7067151665687561,
+      0.027391983196139336
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.47950416803359985,
+      -0.10447671264410019,
+      0.41999995708465576
+     ],
+     "quat_wxyz": [
+      0.7069769501686096,
+      0.008170769549906254,
+      0.707059383392334,
+      0.013554021716117859
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.4789796769618988,
+      -0.02849402092397213,
+      0.4250001013278961
+     ],
+     "quat_wxyz": [
+      0.5668323636054993,
+      0.4702637493610382,
+      0.5280645489692688,
+      0.42273008823394775
+     ]
+    }
+   },
+   "final_poses": {
+    "item-001": {
+     "position_m": [
+      0.18052996695041656,
+      0.3534621000289917,
+      0.4329969882965088
+     ],
+     "quat_wxyz": [
+      0.7070603966712952,
+      -0.004948443733155727,
+      0.7071014642715454,
+      -0.0069710263051092625
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.3196503818035126,
+      0.505913496017456,
+      0.4329996705055237
+     ],
+     "quat_wxyz": [
+      -0.6990148425102234,
+      -0.025910671800374985,
+      -0.7066256999969482,
+      0.10670914500951767
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.2170579731464386,
+      0.398558646440506,
+      0.4280000627040863
+     ],
+     "quat_wxyz": [
+      -0.22706985473632812,
+      0.6689619421958923,
+      -0.2291063517332077,
+      0.6696561574935913
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.24879446625709534,
+      0.4571562111377716,
+      0.43299832940101624
+     ],
+     "quat_wxyz": [
+      0.562537670135498,
+      -0.30937573313713074,
+      0.6358432173728943,
+      -0.42841723561286926
+     ]
+    }
+   }
+  },
+  {
+   "robot": "panda_1bin",
+   "grip": "weld",
+   "count": 4,
+   "perturb_seed": 1,
+   "offsets": {
+    "item-001": {
+     "dx_mm": 3.4052165372859564,
+     "dy_mm": -1.0954638066593791,
+     "yaw_deg": -3.5584038728036624
+    },
+    "item-002": {
+     "dx_mm": -1.8447263313642694,
+     "dy_mm": 4.50701907482123,
+     "yaw_deg": -0.766735510274243
+    },
+    "item-003": {
+     "dx_mm": -3.8284564903772758,
+     "dy_mm": 2.4567225620324242,
+     "yaw_deg": 0.49593687673059517
+    },
+    "item-004": {
+     "dx_mm": 0.01832056270809508,
+     "dy_mm": -0.8298446770684065,
+     "yaw_deg": 0.3814331321927824
+    }
+   },
+   "stepping": "physics",
+   "items": [
+    {
+     "item_id": "item-001",
+     "sequence_index": 0,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 11.78241331847877,
+     "axis_error_deg": 3.0808340149092026,
+     "reasons": [],
+     "target_world_m": [
+      0.173,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 415,
+     "sim_s": 6.916666666666667,
+     "wall_s": 2.2933237361721694,
+     "cpu_s": 8.957509449,
+     "frames_per_state": {
+      "HOME": 54,
+      "PRE_GRASP": 31,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 67,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.18103666603565216,
+      0.3616161048412323,
+      0.43299993872642517
+     ],
+     "quat_wxyz": [
+      0.7053434252738953,
+      -0.011930864304304123,
+      0.7070057988166809,
+      -0.049909237772226334
+     ]
+    },
+    {
+     "item_id": "item-002",
+     "sequence_index": 1,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 26.158009450294156,
+     "axis_error_deg": 21.5997898097694,
+     "reasons": [],
+     "target_world_m": [
+      0.323,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 411,
+     "sim_s": 6.85,
+     "wall_s": 2.249364827759564,
+     "cpu_s": 8.855406720999994,
+     "frames_per_state": {
+      "HOME": 58,
+      "PRE_GRASP": 32,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 47,
+      "PRE_PLACE": 58,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 22,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.31906643509864807,
+      0.3543461561203003,
+      0.4588254988193512
+     ],
+     "quat_wxyz": [
+      0.5622560977935791,
+      -0.008247250691056252,
+      0.8269051313400269,
+      0.0052786339074373245
+     ]
+    },
+    {
+     "item_id": "item-004",
+     "sequence_index": 2,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 25.879097527662545,
+     "axis_error_deg": 1.819069656218054,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.403,
+      0.43300000000000005
+     ],
+     "frames": 397,
+     "sim_s": 6.616666666666666,
+     "wall_s": 2.1652788049541414,
+     "cpu_s": 8.577116193999998,
+     "frames_per_state": {
+      "HOME": 45,
+      "PRE_GRASP": 33,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 49,
+      "PRE_PLACE": 53,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.19996096193790436,
+      0.4288046956062317,
+      0.4330013394355774
+     ],
+     "quat_wxyz": [
+      0.7028685212135315,
+      -0.0995744988322258,
+      0.7000604867935181,
+      -0.07730439305305481
+     ]
+    },
+    {
+     "item_id": "item-003",
+     "sequence_index": 3,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 73.73856461188889,
+     "axis_error_deg": 3.7701993676939054,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.448,
+      0.42800000000000005
+     ],
+     "frames": 552,
+     "sim_s": 9.2,
+     "wall_s": 3.19347092974931,
+     "cpu_s": 12.16289519099999,
+     "frames_per_state": {
+      "HOME": 54,
+      "PRE_GRASP": 33,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 52,
+      "PRE_PLACE": 180,
+      "PLACE_ORIENTATION": 74,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 42,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.20431536436080933,
+      0.5214676260948181,
+      0.4280000627040863
+     ],
+     "quat_wxyz": [
+      0.13132716715335846,
+      -0.7019361853599548,
+      0.08535799384117126,
+      -0.6948040127754211
+     ]
+    }
+   ],
+   "n_success": 4,
+   "frames": 1895,
+   "pick_wall_s": 9.902960948180407,
+   "pick_cpu_s": 38.55641164800001,
+   "start_poses": {
+    "item-001": {
+     "position_m": [
+      0.4833701252937317,
+      -0.3217392861843109,
+      0.424999862909317
+     ],
+     "quat_wxyz": [
+      0.7069900035858154,
+      0.031064465641975403,
+      0.7064241766929626,
+      -0.01284034177660942
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.4781440496444702,
+      -0.2063828557729721,
+      0.42499956488609314
+     ],
+     "quat_wxyz": [
+      0.7070618271827698,
+      0.01731388457119465,
+      0.7068960070610046,
+      0.007852883078157902
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.47617635130882263,
+      -0.09812098741531372,
+      0.42000001668930054
+     ],
+     "quat_wxyz": [
+      0.7069820761680603,
+      0.007149784360080957,
+      0.7070707082748413,
+      0.013269582763314247
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.4800187349319458,
+      0.009098853915929794,
+      0.42500001192092896
+     ],
+     "quat_wxyz": [
+      0.7070992588996887,
+      -0.0013458312023431063,
+      0.7071049809455872,
+      0.003361657029017806
+     ]
+    }
+   },
+   "final_poses": {
+    "item-001": {
+     "position_m": [
+      0.1785857379436493,
+      0.3595062494277954,
+      0.4330000579357147
+     ],
+     "quat_wxyz": [
+      0.7069171071052551,
+      0.02397211268544197,
+      0.7066988348960876,
+      -0.016435861587524414
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.3190658986568451,
+      0.35431525111198425,
+      0.4588262736797333
+     ],
+     "quat_wxyz": [
+      0.5622481107711792,
+      -0.007117154076695442,
+      0.8269176483154297,
+      0.005799031816422939
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.20431536436080933,
+      0.5214676260948181,
+      0.4280000627040863
+     ],
+     "quat_wxyz": [
+      0.13132716715335846,
+      -0.7019361853599548,
+      0.08535799384117126,
+      -0.6948040127754211
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.20024307072162628,
+      0.42549699544906616,
+      0.43300262093544006
+     ],
+     "quat_wxyz": [
+      0.7059721946716309,
+      -0.07740720361471176,
+      0.7028571367263794,
+      -0.04003934934735298
+     ]
+    }
+   }
+  },
+  {
+   "robot": "panda_1bin",
+   "grip": "weld",
+   "count": 4,
+   "perturb_seed": 2,
+   "offsets": {
+    "item-001": {
+     "dx_mm": -0.7671868029535746,
+     "dy_mm": 2.4396163152444243,
+     "yaw_deg": 3.1422574059428037
+    },
+    "item-002": {
+     "dx_mm": -1.2258113544159321,
+     "dy_mm": -0.8917875737878393,
+     "yaw_deg": 2.285605268117946
+    },
+    "item-003": {
+     "dx_mm": 2.0385669083290243,
+     "dy_mm": 0.7360514889808534,
+     "yaw_deg": -2.250306320939619
+    },
+    "item-004": {
+     "dx_mm": -3.7477915004524163,
+     "dy_mm": -1.545925043793017,
+     "yaw_deg": -3.499377366946639
+    }
+   },
+   "stepping": "physics",
+   "items": [
+    {
+     "item_id": "item-001",
+     "sequence_index": 0,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 9.78338688997884,
+     "axis_error_deg": 3.4349741199827286,
+     "reasons": [],
+     "target_world_m": [
+      0.173,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 417,
+     "sim_s": 6.95,
+     "wall_s": 2.486389894038439,
+     "cpu_s": 9.640792565999988,
+     "frames_per_state": {
+      "HOME": 56,
+      "PRE_GRASP": 31,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 67,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.1810336410999298,
+      0.3585834801197052,
+      0.43299558758735657
+     ],
+     "quat_wxyz": [
+      0.7063788175582886,
+      -0.010688954032957554,
+      0.7070433497428894,
+      0.03168926388025284
+     ]
+    },
+    {
+     "item_id": "item-002",
+     "sequence_index": 1,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 26.549547892618776,
+     "axis_error_deg": 21.93436569970549,
+     "reasons": [],
+     "target_world_m": [
+      0.323,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 466,
+     "sim_s": 7.766666666666667,
+     "wall_s": 2.6005187178961933,
+     "cpu_s": 10.215707820000006,
+     "frames_per_state": {
+      "HOME": 89,
+      "PRE_GRASP": 32,
+      "GRASP": 70,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 59,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 22,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.31909075379371643,
+      0.35703596472740173,
+      0.45894816517829895
+     ],
+     "quat_wxyz": [
+      0.3489847481250763,
+      0.617040753364563,
+      0.5514037013053894,
+      0.43980029225349426
+     ]
+    },
+    {
+     "item_id": "item-004",
+     "sequence_index": 2,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 62.48169796570738,
+     "axis_error_deg": 7.059582781179523,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.403,
+      0.43300000000000005
+     ],
+     "frames": 563,
+     "sim_s": 9.383333333333333,
+     "wall_s": 3.2910073273815215,
+     "cpu_s": 12.70160051000002,
+     "frames_per_state": {
+      "HOME": 51,
+      "PRE_GRASP": 33,
+      "GRASP": 208,
+      "ATTACH": 1,
+      "LIFT": 47,
+      "PRE_PLACE": 53,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.2003113478422165,
+      0.46543893218040466,
+      0.43299996852874756
+     ],
+     "quat_wxyz": [
+      -0.4651808440685272,
+      0.5856813788414001,
+      -0.39620324969291687,
+      0.5325477123260498
+     ]
+    },
+    {
+     "item_id": "item-003",
+     "sequence_index": 3,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 36.20200957386658,
+     "axis_error_deg": 4.587836997629882,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.448,
+      0.42800000000000005
+     ],
+     "frames": 581,
+     "sim_s": 9.683333333333334,
+     "wall_s": 3.109143248293549,
+     "cpu_s": 12.487789045999989,
+     "frames_per_state": {
+      "HOME": 44,
+      "PRE_GRASP": 33,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 48,
+      "PRE_PLACE": 154,
+      "PLACE_ORIENTATION": 77,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 42,
+      "WAIT_FOR_SETTLE": 89,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.19927646219730377,
+      0.41182050108909607,
+      0.4280000329017639
+     ],
+     "quat_wxyz": [
+      0.2504171133041382,
+      -0.6791917681694031,
+      0.1967226266860962,
+      -0.6612789630889893
+     ]
+    }
+   ],
+   "n_success": 4,
+   "frames": 2147,
+   "pick_wall_s": 11.488545581232756,
+   "pick_cpu_s": 45.04955018200002,
+   "start_poses": {
+    "item-001": {
+     "position_m": [
+      0.4792520999908447,
+      -0.3179934620857239,
+      0.424999862909317
+     ],
+     "quat_wxyz": [
+      0.7066468000411987,
+      -0.0132608562707901,
+      0.7069818377494812,
+      0.025512516498565674
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.4787779450416565,
+      -0.21103598177433014,
+      0.42499998211860657
+     ],
+     "quat_wxyz": [
+      0.7069221138954163,
+      -0.012065917253494263,
+      0.7070042490959167,
+      0.016139507293701172
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.47999224066734314,
+      -0.1513090580701828,
+      0.4199989438056946
+     ],
+     "quat_wxyz": [
+      0.20076920092105865,
+      0.6853774189949036,
+      0.17392589151859283,
+      0.6780111789703369
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.47331109642982483,
+      -0.039583902806043625,
+      0.42499294877052307
+     ],
+     "quat_wxyz": [
+      0.42135268449783325,
+      0.5925118327140808,
+      0.3859177827835083,
+      0.5678547620773315
+     ]
+    }
+   },
+   "final_poses": {
+    "item-001": {
+     "position_m": [
+      0.18006505072116852,
+      0.35853874683380127,
+      0.43299776315689087
+     ],
+     "quat_wxyz": [
+      0.7064814567565918,
+      -0.08271787315607071,
+      0.7022416591644287,
+      -0.029972465708851814
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.3184622824192047,
+      0.3531118929386139,
+      0.458707332611084
+     ],
+     "quat_wxyz": [
+      0.30763712525367737,
+      0.6928800940513611,
+      0.45039382576942444,
+      0.47161632776260376
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.19927646219730377,
+      0.41182050108909607,
+      0.4280000329017639
+     ],
+     "quat_wxyz": [
+      0.2504171133041382,
+      -0.6791917681694031,
+      0.1967226266860962,
+      -0.6612789630889893
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.20031102001667023,
+      0.4654562473297119,
+      0.43299946188926697
+     ],
+     "quat_wxyz": [
+      -0.46512871980667114,
+      0.5857071876525879,
+      -0.39615461230278015,
+      0.532600998878479
+     ]
+    }
+   }
+  }
+ ],
+ "repeats": [
+  {
+   "robot": "panda_1bin",
+   "grip": "weld",
+   "count": 4,
+   "perturb_seed": 7,
+   "offsets": {
+    "item-001": {
+     "dx_mm": 3.156999246275357,
+     "dy_mm": -2.3792314776274934,
+     "yaw_deg": 2.7568569024519354
+    },
+    "item-002": {
+     "dx_mm": -0.7355928808491619,
+     "dy_mm": 2.255899568555486,
+     "yaw_deg": 3.735534453962618
+    },
+    "item-003": {
+     "dx_mm": 0.1570070558488769,
+     "dy_mm": -0.3270801102987398,
+     "yaw_deg": 2.9706942875204625
+    },
+    "item-004": {
+     "dx_mm": -1.1187099432428373,
+     "dy_mm": 3.2321605597467813,
+     "yaw_deg": -2.2157438789922668
+    }
+   },
+   "stepping": "physics",
+   "items": [
+    {
+     "item_id": "item-001",
+     "sequence_index": 0,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 10.004468552172094,
+     "axis_error_deg": 3.008982590405114,
+     "reasons": [],
+     "target_world_m": [
+      0.173,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 415,
+     "sim_s": 6.916666666666667,
+     "wall_s": 2.3066166639328003,
+     "cpu_s": 9.062298627000018,
+     "frames_per_state": {
+      "HOME": 54,
+      "PRE_GRASP": 31,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 67,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.1810958981513977,
+      0.358877569437027,
+      0.4329987168312073
+     ],
+     "quat_wxyz": [
+      0.7065988183021545,
+      -0.010465971194207668,
+      0.7070344090461731,
+      0.026659656316041946
+     ]
+    },
+    {
+     "item_id": "item-002",
+     "sequence_index": 1,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 66.65992783487336,
+     "axis_error_deg": 29.45807118012902,
+     "reasons": [],
+     "target_world_m": [
+      0.323,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 421,
+     "sim_s": 7.016666666666667,
+     "wall_s": 2.323172794189304,
+     "cpu_s": 9.117334854000006,
+     "frames_per_state": {
+      "HOME": 58,
+      "PRE_GRASP": 32,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 47,
+      "PRE_PLACE": 58,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 32,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.31922343373298645,
+      0.41955286264419556,
+      0.43299978971481323
+     ],
+     "quat_wxyz": [
+      0.3598315119743347,
+      -0.35304850339889526,
+      0.6126625537872314,
+      -0.6087056398391724
+     ]
+    },
+    {
+     "item_id": "item-004",
+     "sequence_index": 2,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 44.40989835552613,
+     "axis_error_deg": 29.065272429584926,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.403,
+      0.43300000000000005
+     ],
+     "frames": 808,
+     "sim_s": 13.466666666666667,
+     "wall_s": 4.543527084868401,
+     "cpu_s": 17.92737168299999,
+     "frames_per_state": {
+      "HOME": 48,
+      "PRE_GRASP": 33,
+      "GRASP": 451,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 52,
+      "PLACE_ORIENTATION": 64,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 43,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.22789813578128815,
+      0.42551130056381226,
+      0.4569077789783478
+     ],
+     "quat_wxyz": [
+      0.7895991802215576,
+      0.2569064497947693,
+      0.5571408867835999,
+      -0.01122809387743473
+     ]
+    },
+    {
+     "item_id": "item-003",
+     "sequence_index": 3,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 72.62632856620256,
+     "axis_error_deg": 5.209956061543268,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.448,
+      0.42800000000000005
+     ],
+     "frames": 419,
+     "sim_s": 6.983333333333333,
+     "wall_s": 2.318430284038186,
+     "cpu_s": 9.136294361000012,
+     "frames_per_state": {
+      "HOME": 56,
+      "PRE_GRASP": 33,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 59,
+      "PLACE_ORIENTATION": 64,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 44,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.2132757157087326,
+      0.5190016627311707,
+      0.4280000329017639
+     ],
+     "quat_wxyz": [
+      -0.02538895606994629,
+      -0.706036388874054,
+      0.03888280317187309,
+      -0.7066512703895569
+     ]
+    }
+   ],
+   "n_success": 4,
+   "frames": 2183,
+   "pick_wall_s": 11.493491635657847,
+   "pick_cpu_s": 45.24810546399999,
+   "start_poses": {
+    "item-001": {
+     "position_m": [
+      0.4831739664077759,
+      -0.3228135406970978,
+      0.42499983310699463
+     ],
+     "quat_wxyz": [
+      0.7067283391952515,
+      -0.01086794026196003,
+      0.7070225477218628,
+      0.023150905966758728
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.4792623817920685,
+      -0.207762211561203,
+      0.42500001192092896
+     ],
+     "quat_wxyz": [
+      0.706722617149353,
+      -0.02279205434024334,
+      0.7067393660545349,
+      0.023301556706428528
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.4801569879055023,
+      -0.10034636408090591,
+      0.42000001668930054
+     ],
+     "quat_wxyz": [
+      0.7068600654602051,
+      -0.017990469932556152,
+      0.706878125667572,
+      0.018667785450816154
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.4769522249698639,
+      -0.03661070019006729,
+      0.4249996542930603
+     ],
+     "quat_wxyz": [
+      0.3947102129459381,
+      0.6015275120735168,
+      0.37170231342315674,
+      0.5866904854774475
+     ]
+    }
+   },
+   "final_poses": {
+    "item-001": {
+     "position_m": [
+      0.17733104526996613,
+      0.3689384162425995,
+      0.43299970030784607
+     ],
+     "quat_wxyz": [
+      0.6894951462745667,
+      -0.1827731728553772,
+      0.6830841302871704,
+      -0.15680038928985596
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.3205963969230652,
+      0.4218871593475342,
+      0.4329996407032013
+     ],
+     "quat_wxyz": [
+      0.3337670862674713,
+      -0.3714918792247772,
+      0.6016673445701599,
+      -0.6233695149421692
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.2132757157087326,
+      0.5190016627311707,
+      0.4280000329017639
+     ],
+     "quat_wxyz": [
+      -0.02538895606994629,
+      -0.706036388874054,
+      0.03888280317187309,
+      -0.7066512703895569
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.22808320820331573,
+      0.4245365262031555,
+      0.455764502286911
+     ],
+     "quat_wxyz": [
+      0.7856506109237671,
+      0.26362767815589905,
+      0.5596184730529785,
+      -0.008985515683889389
+     ]
+    }
+   }
+  },
+  {
+   "robot": "panda_1bin",
+   "grip": "weld",
+   "count": 4,
+   "perturb_seed": 7,
+   "offsets": {
+    "item-001": {
+     "dx_mm": 3.156999246275357,
+     "dy_mm": -2.3792314776274934,
+     "yaw_deg": 2.7568569024519354
+    },
+    "item-002": {
+     "dx_mm": -0.7355928808491619,
+     "dy_mm": 2.255899568555486,
+     "yaw_deg": 3.735534453962618
+    },
+    "item-003": {
+     "dx_mm": 0.1570070558488769,
+     "dy_mm": -0.3270801102987398,
+     "yaw_deg": 2.9706942875204625
+    },
+    "item-004": {
+     "dx_mm": -1.1187099432428373,
+     "dy_mm": 3.2321605597467813,
+     "yaw_deg": -2.2157438789922668
+    }
+   },
+   "stepping": "physics",
+   "items": [
+    {
+     "item_id": "item-001",
+     "sequence_index": 0,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 10.004468552172094,
+     "axis_error_deg": 3.008982590405114,
+     "reasons": [],
+     "target_world_m": [
+      0.173,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 415,
+     "sim_s": 6.916666666666667,
+     "wall_s": 2.3410211908631027,
+     "cpu_s": 9.115846362000013,
+     "frames_per_state": {
+      "HOME": 54,
+      "PRE_GRASP": 31,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 67,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.1810958981513977,
+      0.358877569437027,
+      0.4329987168312073
+     ],
+     "quat_wxyz": [
+      0.7065988183021545,
+      -0.010465971194207668,
+      0.7070344090461731,
+      0.026659656316041946
+     ]
+    },
+    {
+     "item_id": "item-002",
+     "sequence_index": 1,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 66.65992783487336,
+     "axis_error_deg": 29.45807118012902,
+     "reasons": [],
+     "target_world_m": [
+      0.323,
+      0.35300000000000004,
+      0.43300000000000005
+     ],
+     "frames": 421,
+     "sim_s": 7.016666666666667,
+     "wall_s": 2.271094026044011,
+     "cpu_s": 9.056272272000001,
+     "frames_per_state": {
+      "HOME": 58,
+      "PRE_GRASP": 32,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 47,
+      "PRE_PLACE": 58,
+      "PLACE_ORIENTATION": 59,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 41,
+      "WAIT_FOR_SETTLE": 32,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.31922343373298645,
+      0.41955286264419556,
+      0.43299978971481323
+     ],
+     "quat_wxyz": [
+      0.3598315119743347,
+      -0.35304850339889526,
+      0.6126625537872314,
+      -0.6087056398391724
+     ]
+    },
+    {
+     "item_id": "item-004",
+     "sequence_index": 2,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 44.40989835552613,
+     "axis_error_deg": 29.065272429584926,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.403,
+      0.43300000000000005
+     ],
+     "frames": 808,
+     "sim_s": 13.466666666666667,
+     "wall_s": 4.580739475321025,
+     "cpu_s": 18.002567305000014,
+     "frames_per_state": {
+      "HOME": 48,
+      "PRE_GRASP": 33,
+      "GRASP": 451,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 52,
+      "PLACE_ORIENTATION": 64,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 43,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.22789813578128815,
+      0.42551130056381226,
+      0.4569077789783478
+     ],
+     "quat_wxyz": [
+      0.7895991802215576,
+      0.2569064497947693,
+      0.5571408867835999,
+      -0.01122809387743473
+     ]
+    },
+    {
+     "item_id": "item-003",
+     "sequence_index": 3,
+     "wisepack_ok": true,
+     "settled": true,
+     "timed_out": false,
+     "position_error_mm": 71.7108998259124,
+     "axis_error_deg": 5.664965310559536,
+     "reasons": [],
+     "target_world_m": [
+      0.198,
+      0.448,
+      0.42800000000000005
+     ],
+     "frames": 419,
+     "sim_s": 6.983333333333333,
+     "wall_s": 2.287487167865038,
+     "cpu_s": 9.08840337099997,
+     "frames_per_state": {
+      "HOME": 56,
+      "PRE_GRASP": 33,
+      "GRASP": 46,
+      "ATTACH": 1,
+      "LIFT": 46,
+      "PRE_PLACE": 59,
+      "PLACE_ORIENTATION": 64,
+      "RELEASE": 45,
+      "DETACH": 1,
+      "RETREAT": 44,
+      "WAIT_FOR_SETTLE": 23,
+      "IDLE": 1
+     },
+     "dropped": null,
+     "inside_footprint": true,
+     "below_rim": true,
+     "at_rest": true,
+     "success": true,
+     "speed_mps": 0.0,
+     "spin_radps": 0.0,
+     "position_m": [
+      0.2125183790922165,
+      0.5182258486747742,
+      0.42799946665763855
+     ],
+     "quat_wxyz": [
+      -0.018092453479766846,
+      -0.7052100300788879,
+      0.05177133530378342,
+      -0.7068741321563721
+     ]
+    }
+   ],
+   "n_success": 4,
+   "frames": 2183,
+   "pick_wall_s": 11.482095511164516,
+   "pick_cpu_s": 45.26742777700002,
+   "start_poses": {
+    "item-001": {
+     "position_m": [
+      0.4831739664077759,
+      -0.3228135406970978,
+      0.42499983310699463
+     ],
+     "quat_wxyz": [
+      0.7067283391952515,
+      -0.01086794026196003,
+      0.7070225477218628,
+      0.023150905966758728
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.4792623817920685,
+      -0.207762211561203,
+      0.42500001192092896
+     ],
+     "quat_wxyz": [
+      0.706722617149353,
+      -0.02279205434024334,
+      0.7067393660545349,
+      0.023301556706428528
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.4801569879055023,
+      -0.10034636408090591,
+      0.42000001668930054
+     ],
+     "quat_wxyz": [
+      0.7068600654602051,
+      -0.017990469932556152,
+      0.706878125667572,
+      0.018667785450816154
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.4769522249698639,
+      -0.03661070019006729,
+      0.4249996542930603
+     ],
+     "quat_wxyz": [
+      0.3947102129459381,
+      0.6015275120735168,
+      0.37170231342315674,
+      0.5866904854774475
+     ]
+    }
+   },
+   "final_poses": {
+    "item-001": {
+     "position_m": [
+      0.17735907435417175,
+      0.36874550580978394,
+      0.43299946188926697
+     ],
+     "quat_wxyz": [
+      0.6903771758079529,
+      -0.17954398691654205,
+      0.6839205622673035,
+      -0.1529572308063507
+     ]
+    },
+    "item-002": {
+     "position_m": [
+      0.320597767829895,
+      0.4218856990337372,
+      0.4330000877380371
+     ],
+     "quat_wxyz": [
+      0.3337842524051666,
+      -0.3714553415775299,
+      0.6016908884048462,
+      -0.6233593821525574
+     ]
+    },
+    "item-003": {
+     "position_m": [
+      0.2125183790922165,
+      0.5182258486747742,
+      0.42799946665763855
+     ],
+     "quat_wxyz": [
+      -0.018092453479766846,
+      -0.7052100300788879,
+      0.05177133530378342,
+      -0.7068741321563721
+     ]
+    },
+    "item-004": {
+     "position_m": [
+      0.22805848717689514,
+      0.42452844977378845,
+      0.4556983709335327
+     ],
+     "quat_wxyz": [
+      0.7854933142662048,
+      0.26300281286239624,
+      0.5600928664207458,
+      -0.011209155432879925
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "switchyard"
+    custom double rehearse:height = 0
+    custom string rehearse:id = "npp_043"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Switchyard"
+    custom bool rehearse:outdoor = 1
+    custom string rehearse:rect = "[84, -64, 156, -32]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "apron_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/gravel>
+                color3f[] primvars:displayColor = [(0.42, 0.41, 0.37)]
+                double size = 1
+                float3 xformOp:scale = (72, 32, 0.2)
+                double3 xformOp:translate = (120, -48, -0.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "gravel"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/gravel/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.42, 0.41, 0.37)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 1
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def "Equipment"
+    {
+        def "Power"
+        {
+            def Xform "equipment_043_0001" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0001"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (93, -56, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_043_0002" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0002"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (93, -42, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_043_0003" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/transformer_unit.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "transformer_unit"
+                custom string rehearse:assetType = "power_transformer"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_043_0003"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (93, -37, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_043_0004" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0004"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (111, -56, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_043_0005" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0005"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (111, -42, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_043_0006" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0006"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (129, -56, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_043_0007" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0007"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (129, -42, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_043_0008" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/transformer_unit.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "transformer_unit"
+                custom string rehearse:assetType = "power_transformer"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_043_0008"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (129, -37, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_043_0009" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0009"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (147, -56, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_043_0010" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/switchyard_gantry.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_043"
+                custom string rehearse:assetName = "switchyard_gantry"
+                custom string rehearse:assetType = "switchyard_structure"
+                custom string rehearse:id = "equipment_043_0010"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (147, -42, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+    }
+}
+

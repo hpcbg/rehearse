@@ -85,7 +85,82 @@ scripts/run_benchmarks.sh render       # eight views with frame rates
 
 Raw results go to `results/raw/`. The report is `results/performance-report.md`. Check that nobody else is using the GPU first.
 
-## 8. The interoperability experiment (Phase 0)
+## 8. The nuclear decommissioning reference facility
+
+Generation and tests need only the environment of step 1.
+
+```bash
+$PY scripts/build_facility.py --config configs/npp.yaml                    # three stages -> scenes/npp/, results/npp/   (23 s)
+$PY scripts/build_facility.py --config configs/npp.yaml --stage stage_2_primary_circuit     # one stage
+$PY scripts/export_inventory.py --stage scenes/npp/stage_2_primary_circuit/facility.usda --inventory results/npp/stage_2_primary_circuit-inventory.json
+$PY tests/test_npp.py                # 9 checks
+$PY scripts/make_architecture_diagram.py                                   # docs/figures/architecture.png
+```
+
+Isaac Sim (give `--stage` and `--scene` as paths):
+
+```bash
+S=scenes/npp/stage_2_primary_circuit
+$ISAAC scripts/load_scene.py --scene $S/facility.usda --view section
+$ISAAC scripts/load_scene.py --scene $S/areas/npp_036.usda                 # the intervention area on its own
+$ISAAC scripts/render_facility.py --stage $S/facility.usda --out docs/screenshots/npp        # ten views, each in the view its camera names
+$ISAAC scripts/record_walkthrough.py --stage $S/facility.usda --keys configs/npp.yaml --view full --out docs/videos/npp-walkthrough.mp4 --gif docs/gifs/npp-walkthrough.gif --gif-window 33,43
+```
+
+Camera names: `site_exterior`, `site_sectional`, `reactor_hall`, `primary_equipment`, `turbine_hall`, `dismantling_work_area`, `heavy_handling`, `packaging_area`, `intervention_area`, `intervention_detail`.
+
+Work packages. The listing needs nothing more. The skill run needs the WISEPACK source and the Newton environment (step 10): the selected parts are read from the facility USD, written into a skill scene over the one-container cell and converted to MJCF. For Isaac Sim set `ISAAC`.
+
+```bash
+$PY scripts/run_work_package.py --list
+$PY scripts/run_work_package.py --area npp_036                                   # MuJoCo: scenes/npp/<stage>/skill/, results/npp/work-packages/
+ISAAC=/path/to/isaac-sim/python.sh $PY scripts/run_work_package.py --area npp_036 --simulator isaac
+$PY scripts/build_skill_scene.py --parts component_036_t0001,component_036_t0016 --out local_assets/skill_test/batch   # one skill scene on its own
+```
+
+Measurements (`results/npp-report.md`). Check that nobody else is using the GPU first.
+
+```bash
+export ISAAC=/path/to/isaac-sim/python.sh NEWTON_PY=/path/to/newton/env/bin/python
+scripts/run_npp_experiments.sh generate     # generation time, three runs
+scripts/run_npp_experiments.sh isaac        # whole facility, and the intervention area with 27 to 427 active parts
+scripts/run_npp_experiments.sh mujoco       # the same area: flat export, Newton conversion, MuJoCo
+scripts/run_npp_experiments.sh instances    # independent instances: MuJoCo processes and MuJoCo Warp worlds
+scripts/run_npp_experiments.sh skill        # one work package in MuJoCo and in Isaac Sim
+scripts/run_npp_experiments.sh render       # the ten views with frame rates
+```
+
+Composite pictures:
+
+```bash
+$PY scripts/make_composite.py --pair docs/screenshots/npp/turbine-hall-stage0.png docs/screenshots/npp/turbine-hall.png --left-caption "Stage 0" --right-caption "Stage 2" --out docs/screenshots/npp/stage-comparison.png
+```
+
+## 9. Scalability study
+
+The measurements of [results/hpc-scalability-report.md](../results/hpc-scalability-report.md). They need the MuJoCo environment (`PY`), the Newton environment with MuJoCo Warp (`NEWTON_PY`), the WISEPACK source and an idle machine. Check that nobody else is using the CPU or the GPU first.
+
+```bash
+scripts/run_hpc_benchmarks.sh prepare        # area models with 27 to 427 loose parts, skill scenes, recorded skill run
+scripts/run_hpc_benchmarks.sh strong         # CPU strong scaling, 1 to 24 worker processes (about 25 min)
+scripts/run_hpc_benchmarks.sh weak           # CPU weak scaling
+scripts/run_hpc_benchmarks.sh cores          # performance cores, efficiency cores, second hardware threads
+scripts/run_hpc_benchmarks.sh gpu            # MuJoCo Warp, 32 to 4,096 environments, against CPU processes, five scene sizes
+scripts/run_hpc_benchmarks.sh hybrid         # CPU processes and GPU environments at the same time
+scripts/run_hpc_benchmarks.sh manipulation   # the recorded skill run replayed on CPU cores and in GPU environments (about 2 h)
+$PY scripts/make_hpc_tables.py               # results/hpc/tables.md, results/hpc/derived.json
+$PY scripts/plot_scalability.py              # docs/figures/performance/
+```
+
+Scenario chunks, as a cluster job would run them ([hpc-execution.md](hpc-execution.md), Slurm examples in `hpc/slurm/`):
+
+```bash
+$PY scripts/run_scenarios.py --workload manipulation --chunk 0 --chunk-size 64 --workers 8 --out-dir results/hpc/runs/demo
+$PY scripts/run_scenarios.py --merge results/hpc/runs/demo
+```
+
+## 10. The interoperability experiment (Phase 0)
+
 
 See `experiments/interoperability/README.md`. It needs a checkout of the WISEPACK source in `experiments/interoperability/third_party/wisepack`. The robot model, the converted models and all raw results are in the repository.
 

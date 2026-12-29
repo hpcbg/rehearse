@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1290" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1900" height="1290" fill="white"/>
+<text x="40" y="56" font-size="28" font-weight="bold" fill="#1d2733">REHEARSE: one OpenUSD facility model, several simulation backends</text>
+<rect x="40" y="90" width="1380" height="250" fill="#e3edf7" stroke="#2f6aa3" stroke-width="3"/>
+<text x="54" y="123" font-size="21" font-weight="bold" fill="#1d2733">OpenUSD facility model (authoritative)</text>
+<rect x="60" y="140" width="320" height="180" fill="white" stroke="#2f6aa3" stroke-width="3"/>
+<text x="74" y="170" font-size="18" font-weight="bold" fill="#1d2733">Asset library</text>
+<text x="74" y="200" font-size="16" fill="#5b6875">347 parametric models</text>
+<text x="74" y="224" font-size="16" fill="#5b6875">visual and collision geometry</text>
+<text x="74" y="248" font-size="16" fill="#5b6875">kept apart</text>
+<text x="74" y="272" font-size="16" fill="#5b6875">scripts/build_assets.py</text>
+<rect x="400" y="140" width="320" height="180" fill="white" stroke="#2f6aa3" stroke-width="3"/>
+<text x="414" y="170" font-size="18" font-weight="bold" fill="#1d2733">Facility description</text>
+<text x="414" y="200" font-size="16" fill="#5b6875">YAML: areas, buildings,</text>
+<text x="414" y="224" font-size="16" fill="#5b6875">dismantling stages, cameras</text>
+<text x="414" y="248" font-size="16" fill="#5b6875">configs/npp.yaml</text>
+<text x="414" y="272" font-size="16" fill="#5b6875">scripts/build_facility.py</text>
+<rect x="740" y="140" width="320" height="180" fill="white" stroke="#2f6aa3" stroke-width="3"/>
+<text x="754" y="170" font-size="18" font-weight="bold" fill="#1d2733">Semantic information</text>
+<text x="754" y="200" font-size="16" fill="#5b6875">identifier, category, area,</text>
+<text x="754" y="224" font-size="16" fill="#5b6875">dismantling state, origin,</text>
+<text x="754" y="248" font-size="16" fill="#5b6875">handling class on every prim</text>
+<text x="754" y="272" font-size="16" fill="#5b6875">removed parts stay as records</text>
+<rect x="1080" y="140" width="320" height="180" fill="white" stroke="#2f6aa3" stroke-width="3"/>
+<text x="1094" y="170" font-size="18" font-weight="bold" fill="#1d2733">Facility inventory</text>
+<text x="1094" y="200" font-size="16" fill="#5b6875">read back from the USD prims</text>
+<text x="1094" y="224" font-size="16" fill="#5b6875">JSON and CSV per stage</text>
+<text x="1094" y="248" font-size="16" fill="#5b6875">scripts/export_inventory.py</text>
+<rect x="40" y="400" width="1380" height="210" fill="#e9f3e6" stroke="#3f8a3a" stroke-width="3"/>
+<text x="54" y="433" font-size="21" font-weight="bold" fill="#1d2733">Simulator-independent planning and robot control</text>
+<rect x="60" y="450" width="320" height="140" fill="white" stroke="#3f8a3a" stroke-width="3"/>
+<text x="74" y="480" font-size="18" font-weight="bold" fill="#1d2733">Work package</text>
+<text x="74" y="510" font-size="16" fill="#5b6875">select area and detached parts,</text>
+<text x="74" y="534" font-size="16" fill="#5b6875">check payload and grip limits</text>
+<text x="74" y="558" font-size="16" fill="#5b6875">scripts/run_work_package.py</text>
+<rect x="400" y="450" width="320" height="140" fill="white" stroke="#3f8a3a" stroke-width="3"/>
+<text x="414" y="480" font-size="18" font-weight="bold" fill="#1d2733">Robot controller</text>
+<text x="414" y="510" font-size="16" fill="#5b6875">WISEPACK placement sequence</text>
+<text x="414" y="534" font-size="16" fill="#5b6875">and differential IK: the same</text>
+<text x="414" y="558" font-size="16" fill="#5b6875">code drives both simulators</text>
+<rect x="740" y="450" width="320" height="140" fill="white" stroke="#3f8a3a" stroke-width="3"/>
+<text x="754" y="480" font-size="18" font-weight="bold" fill="#1d2733">Robot skill: pick and place</text>
+<text x="754" y="510" font-size="16" fill="#5b6875">detached tubes, compact arm,</text>
+<text x="754" y="534" font-size="16" fill="#5b6875">one container: developed and</text>
+<text x="754" y="558" font-size="16" fill="#5b6875">measured in both simulators</text>
+<rect x="1080" y="450" width="320" height="140" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1094" y="480" font-size="18" font-weight="bold" fill="#5b6875">Further skills</text>
+<text x="1094" y="510" font-size="16" fill="#5b6875">cutting, tool change,</text>
+<text x="1094" y="534" font-size="16" fill="#5b6875">sheets, bent tubes, brackets,</text>
+<text x="1094" y="558" font-size="16" fill="#5b6875">mobile and heavy machines</text>
+<rect x="40" y="700" width="440" height="230" fill="white" stroke="#b97a12" stroke-width="3"/>
+<text x="54" y="730" font-size="18" font-weight="bold" fill="#1d2733">Isaac Sim (PhysX, RTX rendering)</text>
+<text x="54" y="760" font-size="16" fill="#5b6875">RTX workstation</text>
+<text x="54" y="784" font-size="16" fill="#5b6875">reads the USD directly</text>
+<text x="54" y="808" font-size="16" fill="#5b6875">interactive scenes, renders, video</text>
+<text x="54" y="832" font-size="16" fill="#5b6875">needs a GPU with ray tracing cores</text>
+<rect x="510" y="700" width="440" height="230" fill="white" stroke="#b97a12" stroke-width="3"/>
+<text x="524" y="730" font-size="18" font-weight="bold" fill="#1d2733">MuJoCo on CPU cores</text>
+<text x="524" y="760" font-size="16" fill="#5b6875">USD to MJCF with Newton</text>
+<text x="524" y="784" font-size="16" fill="#5b6875">one area or one cell per process</text>
+<text x="524" y="808" font-size="16" fill="#5b6875">measured on workstation cores</text>
+<text x="524" y="832" font-size="16" fill="#5b6875"></text>
+<rect x="980" y="700" width="440" height="230" fill="white" stroke="#b97a12" stroke-width="3"/>
+<text x="994" y="730" font-size="18" font-weight="bold" fill="#1d2733">MuJoCo Warp on a GPU</text>
+<text x="994" y="760" font-size="16" fill="#5b6875">same MJCF, many worlds</text>
+<text x="994" y="784" font-size="16" fill="#5b6875">measured on one RTX 4090</text>
+<text x="994" y="808" font-size="16" fill="#5b6875"></text>
+<text x="994" y="832" font-size="16" fill="#5b6875"></text>
+<rect x="530" y="850" width="400" height="62" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="544" y="889" font-size="18" font-weight="bold" fill="#5b6875">CPU nodes of a supercomputer</text>
+<rect x="1000" y="850" width="400" height="62" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1014" y="889" font-size="18" font-weight="bold" fill="#5b6875">H200-class GPUs (not tested here)</text>
+<rect x="40" y="1020" width="680" height="190" fill="white" stroke="#8a4a93" stroke-width="3"/>
+<text x="54" y="1050" font-size="18" font-weight="bold" fill="#1d2733">Parallel evaluation</text>
+<text x="54" y="1080" font-size="16" fill="#5b6875">independent instances of one area model:</text>
+<text x="54" y="1104" font-size="16" fill="#5b6875">N processes on CPU cores, N worlds on a GPU</text>
+<text x="54" y="1128" font-size="16" fill="#5b6875">scripts/bench_instances.py</text>
+<rect x="740" y="1020" width="680" height="190" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="754" y="1050" font-size="18" font-weight="bold" fill="#5b6875">Scenario studies at scale</text>
+<text x="754" y="1080" font-size="16" fill="#5b6875">many dismantling sequences, layouts and robot</text>
+<text x="754" y="1104" font-size="16" fill="#5b6875">positions evaluated side by side on a supercomputer;</text>
+<text x="754" y="1128" font-size="16" fill="#5b6875">learning of robot skills</text>
+<rect x="1480" y="90" width="380" height="250" fill="white" stroke="#2c8585" stroke-width="3"/>
+<text x="1494" y="120" font-size="18" font-weight="bold" fill="#1d2733">Interactive visualization</text>
+<text x="1494" y="150" font-size="16" fill="#5b6875">Isaac Sim viewer and renders</text>
+<text x="1494" y="174" font-size="16" fill="#5b6875">walkthrough video</text>
+<text x="1494" y="198" font-size="16" fill="#5b6875">Viser web viewer (MuJoCo)</text>
+<text x="1494" y="222" font-size="16" fill="#5b6875">bound to the local machine</text>
+<rect x="1480" y="400" width="380" height="210" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1494" y="430" font-size="18" font-weight="bold" fill="#5b6875">XR integration</text>
+<text x="1494" y="460" font-size="16" fill="#5b6875">immersive review of a work</text>
+<text x="1494" y="484" font-size="16" fill="#5b6875">area before an intervention</text>
+<rect x="1480" y="700" width="380" height="230" fill="white" stroke="#3f8a3a" stroke-width="3"/>
+<text x="1494" y="730" font-size="18" font-weight="bold" fill="#1d2733">Feedback to the facility state</text>
+<text x="1494" y="760" font-size="16" fill="#5b6875">skill result written as a USD</text>
+<text x="1494" y="784" font-size="16" fill="#5b6875">layer over the stage: state,</text>
+<text x="1494" y="808" font-size="16" fill="#5b6875">container, new position;</text>
+<text x="1494" y="832" font-size="16" fill="#5b6875">inventory after the package</text>
+<rect x="1480" y="1020" width="380" height="190" fill="#ffffff" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1494" y="1050" font-size="18" font-weight="bold" fill="#5b6875">Operational planning</text>
+<text x="1494" y="1080" font-size="16" fill="#5b6875">sequence, logistics and</text>
+<text x="1494" y="1104" font-size="16" fill="#5b6875">resource planning tools fed</text>
+<text x="1494" y="1128" font-size="16" fill="#5b6875">with simulated outcomes</text>
+<polyline points="730,340 730,400" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="730.0,400.0 735.5,389.0 724.5,389.0" fill="#3a4654"/>
+<text x="740" y="375" font-size="16" fill="#1d2733">areas, components, states</text>
+<polyline points="260,610 260,700" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="260.0,700.0 265.5,689.0 254.5,689.0" fill="#3a4654"/>
+<text x="270" y="660" font-size="16" fill="#1d2733">USD</text>
+<polyline points="730,610 730,700" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="730.0,700.0 735.5,689.0 724.5,689.0" fill="#3a4654"/>
+<text x="740" y="660" font-size="16" fill="#1d2733">MJCF</text>
+<polyline points="1200,610 1200,700" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="1200.0,700.0 1205.5,689.0 1194.5,689.0" fill="#3a4654"/>
+<text x="1210" y="660" font-size="16" fill="#1d2733">MJCF</text>
+<polyline points="260,930 260,1020" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="260.0,1020.0 265.5,1009.0 254.5,1009.0" fill="#3a4654"/>
+<polyline points="730,930 730,965 500,965 500,1020" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="500.0,1020.0 505.5,1009.0 494.5,1009.0" fill="#3a4654"/>
+<polyline points="1200,930 1200,965 600,965 600,1020" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="600.0,1020.0 605.5,1009.0 594.5,1009.0" fill="#3a4654"/>
+<polyline points="1200,930 1200,1020" fill="none" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<polygon points="1200.0,1020.0 1205.5,1009.0 1194.5,1009.0" fill="#7c8896"/>
+<polyline points="1420,815 1480,815" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="1480.0,815.0 1469.0,809.5 1469.0,820.5" fill="#3a4654"/>
+<text x="1422" y="806" font-size="16" fill="#1d2733">results</text>
+<polyline points="1670,700 1670,655 1450,655 1450,215 1420,215" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="1420.0,215.0 1431.0,220.5 1431.0,209.5" fill="#3a4654"/>
+<text x="1680" y="682" font-size="16" fill="#1d2733">state update</text>
+<polyline points="1670,930 1670,1020" fill="none" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<polygon points="1670.0,1020.0 1675.5,1009.0 1664.5,1009.0" fill="#7c8896"/>
+<polyline points="1420,180 1480,180" fill="none" stroke="#3a4654" stroke-width="3"/>
+<polygon points="1480.0,180.0 1469.0,174.5 1469.0,185.5" fill="#3a4654"/>
+<polyline points="1670,340 1670,400" fill="none" stroke="#7c8896" stroke-width="3" stroke-dasharray="10 7"/>
+<polygon points="1670.0,400.0 1675.5,389.0 1664.5,389.0" fill="#7c8896"/>
+<rect x="40" y="1232" width="46" height="26" fill="#eef2f6" stroke="#3a4654" stroke-width="3"/>
+<text x="98" y="1251" font-size="16" fill="#1d2733">implemented and measured in this repository</text>
+<rect x="520" y="1232" width="46" height="26" fill="white" stroke="#7c8896" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="578" y="1251" font-size="16" fill="#1d2733">planned, not implemented</text>
+<text x="840" y="1251" font-size="16" fill="#5b6875">The reactor systems are inactive geometry. No fuel behaviour, radiation transport or plant operation is modelled.</text>
+</svg>

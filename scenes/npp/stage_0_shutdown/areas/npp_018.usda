@@ -1,0 +1,1684 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "transport_corridor"
+    custom double rehearse:height = 10
+    custom string rehearse:id = "npp_018"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Transport corridor with rail access"
+    custom bool rehearse:outdoor = 0
+    custom string rehearse:rect = "[72, 48, 84, 90]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "floor_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/floor_grey>
+                color3f[] primvars:displayColor = [(0.4, 0.41, 0.4)]
+                double size = 1
+                float3 xformOp:scale = (12, 42, 1)
+                double3 xformOp:translate = (78, 69, -0.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "floor_grey"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/floor_grey/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.4, 0.41, 0.4)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.5
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+
+        def "Rail"
+        {
+            def Xform "arch_018_0001" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/rail_track_12m.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "rail_track_12m"
+                custom string rehearse:assetType = "rail_track"
+                custom string rehearse:id = "arch_018_0001"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (78, 84, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_018_0002" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/rail_track_12m.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "rail_track_12m"
+                custom string rehearse:assetType = "rail_track"
+                custom string rehearse:id = "arch_018_0002"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (78, 72, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_018_0003" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/rail_track_12m.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "rail_track_12m"
+                custom string rehearse:assetType = "rail_track"
+                custom string rehearse:id = "arch_018_0003"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (78, 60, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+
+        def "Fixtures"
+        {
+            def Xform "equipment_018_0001" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/highbay_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "highbay_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_018_0001"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (78, 53, 9.45)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_018_0002" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/highbay_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "highbay_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_018_0002"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (78, 63.5, 9.45)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_018_0003" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/highbay_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "highbay_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_018_0003"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (78, 74, 9.45)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_018_0004" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/highbay_light.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "highbay_light"
+                custom string rehearse:assetType = "light_fitting"
+                custom string rehearse:id = "equipment_018_0004"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (78, 84.5, 9.45)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+        def RectLight "light_001"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 2
+            float inputs:intensity = 20000
+            float inputs:width = 2
+            double3 xformOp:translate = (78, 53, 9.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "light_002"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 2
+            float inputs:intensity = 20000
+            float inputs:width = 2
+            double3 xformOp:translate = (78, 63.5, 9.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "light_003"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 2
+            float inputs:intensity = 20000
+            float inputs:width = 2
+            double3 xformOp:translate = (78, 74, 9.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "light_004"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:height = 2
+            float inputs:intensity = 20000
+            float inputs:width = 2
+            double3 xformOp:translate = (78, 84.5, 9.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Components"
+    {
+        def "Pipework"
+        {
+            def Xform "component_018_0001" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0001"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 49, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0003" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0003"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 55, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0004" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn150.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn150"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0004"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 55, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0006" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0006"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 61, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0007" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn150.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn150"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0007"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 61, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0009" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0009"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 67, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0010" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn150.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn150"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0010"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 67, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0012" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0012"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 73, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0013" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn150.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn150"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0013"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 73, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0015" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0015"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 79, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0016" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn150.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn150"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0016"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 79, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0018" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l30.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l30"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0018"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 85, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0019" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn150.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn150"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0019"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 85, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0021" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn150_l10.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn150_l10"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0021"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 88, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0022" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn150.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn150"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0022"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 88, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0024" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0024"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 49, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0026" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0026"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 55, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0027" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn100.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn100"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0027"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 55, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0029" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0029"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 61, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0030" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn100.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn100"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0030"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 61, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0032" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0032"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 67, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0033" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn100.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn100"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0033"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 67, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0035" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0035"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 73, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0036" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn100.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn100"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0036"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 73, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0038" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l60.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l60"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0038"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 79, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0039" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn100.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn100"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0039"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 79, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0041" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l30.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l30"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0041"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 85, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0042" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn100.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn100"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0042"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 85, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0044" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_dn100_l10.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_dn100_l10"
+                custom string rehearse:assetType = "steel_pipe"
+                custom string rehearse:id = "component_018_0044"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 88, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0045" (
+                instanceable = true
+                prepend references = @../../../../assets/components/flange_dn100.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "flange_dn100"
+                custom string rehearse:assetType = "flange_pair"
+                custom string rehearse:id = "component_018_0045"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 88, 6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+
+        def "Supports"
+        {
+            def Xform "component_018_0002" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0002"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 52, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0005" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0005"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 58, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0008" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0008"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 64, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0011" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0011"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 70, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0014" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0014"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 76, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0017" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0017"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 82, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0020" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0020"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 86.5, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0023" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0023"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.8, 88.5, 6.936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0025" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0025"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 52, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0028" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0028"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 58, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0031" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0031"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 64, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0034" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0034"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 70, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0037" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0037"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 76, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0040" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0040"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 82, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0043" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0043"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 86.5, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0046" (
+                instanceable = true
+                prepend references = @../../../../assets/components/pipe_hanger.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "pipe_hanger"
+                custom string rehearse:assetType = "pipe_hanger"
+                custom string rehearse:id = "component_018_0046"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (83.2, 88.5, 6.962999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+
+        def "Electrical"
+        {
+            def Xform "component_018_0047" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0047"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 49, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0048" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0048"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 49, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0049" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0049"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 52, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0050" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0050"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 52, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0051" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0051"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 55, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0052" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0052"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 55, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0053" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0053"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 58, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0054" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0054"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 58, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0055" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0055"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 61, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0056" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0056"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 61, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0057" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0057"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 64, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0058" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0058"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 64, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0059" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0059"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 67, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0060" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0060"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 67, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0061" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0061"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 70, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0062" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0062"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 70, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0063" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0063"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 73, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0064" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0064"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 73, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0065" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0065"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 76, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0066" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0066"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 76, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0067" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0067"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 79, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0068" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0068"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 79, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0069" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0069"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 82, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0070" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0070"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 82, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0071" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_60_l3.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_60_l3"
+                custom string rehearse:assetType = "cable_tray"
+                custom string rehearse:id = "component_018_0071"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 85, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "component_018_0072" (
+                instanceable = true
+                prepend references = @../../../../assets/components/cable_tray_bracket.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "cable_tray_bracket"
+                custom string rehearse:assetType = "tray_bracket"
+                custom string rehearse:id = "component_018_0072"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (72.7, 85, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+    }
+
+    def "Equipment"
+    {
+        def "Shielding"
+        {
+            def Xform "equipment_018_0005" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0005"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 56, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0006" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0006"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 56, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0007" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0007"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 56.8, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0008" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0008"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 56.8, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0009" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0009"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 57.6, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0010" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0010"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 57.6, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0011" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0011"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 58.4, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0012" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0012"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 58.4, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0013" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0013"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 59.2, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0014" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0014"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 59.2, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0015" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0015"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 60, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_018_0016" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/shield_block.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_018"
+                custom string rehearse:assetName = "shield_block"
+                custom string rehearse:assetType = "shield_block"
+                custom string rehearse:handling = "crane"
+                custom string rehearse:id = "equipment_018_0016"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (82.6, 60, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+    }
+}
+

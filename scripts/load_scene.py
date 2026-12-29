@@ -47,7 +47,8 @@ cams = [p.GetName() for p in prims if p.IsA(UsdGeom.Camera)]
 info = {"scene": os.path.relpath(path, ROOT), "isaac_start_s": round(t_app, 2), "stage_open_s": round(t_load, 2), "prims": len(prims),
         "instances": sum(1 for p in prims if p.IsInstance()), "rigid_bodies": sum(1 for p in prims if p.HasAPI(UsdPhysics.RigidBodyAPI)),
         "articulation_links": sum(1 for p in prims if p.GetName().startswith("panda_") and p.HasAPI(UsdPhysics.RigidBodyAPI)),
-        "areas": sum(1 for p in prims if p.GetAttribute("rehearse:areaType").IsValid()), "cameras": cams, "view": a.view, "robot_loaded": not a.no_robot}
+        "areas": sum(1 for p in prims if p.GetAttribute("rehearse:areaType").IsValid() and p.GetAttribute("rehearse:areaType").Get() != "building"),
+        "buildings": sum(1 for p in prims if p.GetAttribute("rehearse:areaType").IsValid() and p.GetAttribute("rehearse:areaType").Get() == "building"), "cameras": cams, "view": a.view, "robot_loaded": not a.no_robot}
 if a.camera:
     import carb, omni.timeline, omni.replicator.core as rep
     from PIL import Image

@@ -18,6 +18,7 @@ def main():
     ap.add_argument("--stage", default="scenes/facility/facility.usda")
     ap.add_argument("--json", default="results/facility-inventory-from-usd.json")
     ap.add_argument("--csv", default="")
+    ap.add_argument("--inventory", default="results/facility-inventory.json", help="the generator's inventory to check against")
     a = ap.parse_args()
     stage = Usd.Stage.Open(os.path.join(ROOT, a.stage), Usd.Stage.LoadNone)       # payloads (the robot) are not needed
     cache = UsdGeom.XformCache()
@@ -26,7 +27,7 @@ def main():
         get = lambda k: (p.GetAttribute(f"rehearse:{k}").Get() if p.GetAttribute(f"rehearse:{k}").IsValid() else None)
         if get("areaType"):
             areas.append({"id": get("id"), "name": get("name"), "type": get("areaType"), "prim": str(p.GetPath())})
-        elif get("assetName"):
+        elif get("assetName") and get("origin") != "benchmark":
             t = cache.GetLocalToWorldTransform(p).ExtractTranslation()
             ref = p.GetPrimStack()[0].referenceList.prependedItems[0].assetPath if p.GetPrimStack() and p.GetPrimStack()[0].referenceList.prependedItems else None
             objects.append({"id": get("id"), "asset_type": get("assetType"), "asset_name": get("assetName"), "area_id": get("areaId"),
@@ -38,11 +39,13 @@ def main():
     if a.csv:
         with open(os.path.join(ROOT, a.csv), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(objects[0])); w.writeheader(); w.writerows(objects)
-    ref = json.load(open(os.path.join(ROOT, "results", "facility-inventory.json")))
-    by_id = {o["id"]: o for o in ref["objects"]}
+    ref = json.load(open(os.path.join(ROOT, a.inventory)))
+    # In a dismantling stage a removed component is an inactive prim: it is in the inventory, but not in the traversal.
+    expected = [o for o in ref["objects"] if not ("stage" in ref and o["state"] == "removed")]
+    by_id = {o["id"]: o for o in expected}
     problems = []
-    if len(objects) != len(ref["objects"]):
-        problems.append(f"object count {len(objects)} != {len(ref['objects'])}")
+    if len(objects) != len(expected):
+        problems.append(f"object count {len(objects)} != {len(expected)}")
     if len({o['id'] for o in objects}) != len(objects):
         problems.append("duplicate ids")
     for o in objects:

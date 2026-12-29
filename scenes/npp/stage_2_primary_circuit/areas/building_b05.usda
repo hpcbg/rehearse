@@ -1,0 +1,862 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "building"
+    custom double rehearse:height = 14
+    custom string rehearse:id = "building_b05"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Auxiliary building"
+    custom bool rehearse:outdoor = 0
+    custom string rehearse:rect = "[126, 48, 156, 90]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "wall_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_panel>
+                color3f[] primvars:displayColor = [(0.58, 0.56, 0.51)]
+                double size = 1
+                float3 xformOp:scale = (31, 0.5, 14)
+                double3 xformOp:translate = (141, 90.25, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "concrete_panel"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/concrete_panel/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.58, 0.56, 0.51)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.9
+                        token outputs:surface
+                    }
+                }
+
+                def Material "concrete_heavy"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/concrete_heavy/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.38, 0.38, 0.36)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.95
+                        token outputs:surface
+                    }
+                }
+
+                def Material "concrete_aged"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/concrete_aged/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.5, 0.48, 0.43)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.95
+                        token outputs:surface
+                    }
+                }
+            }
+
+            def Cube "plinth_002" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_heavy>
+                color3f[] primvars:displayColor = [(0.38, 0.38, 0.36)]
+                double size = 1
+                float3 xformOp:scale = (31, 0.06, 1.2)
+                double3 xformOp:translate = (141, 90.53, 0.6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "pilaster_003" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.7, 0.4, 14)
+                double3 xformOp:translate = (126, 90.7, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "pilaster_004" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.7, 0.4, 14)
+                double3 xformOp:translate = (132, 90.7, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "pilaster_005" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.7, 0.4, 14)
+                double3 xformOp:translate = (138, 90.7, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "pilaster_006" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.7, 0.4, 14)
+                double3 xformOp:translate = (144, 90.7, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "pilaster_007" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.7, 0.4, 14)
+                double3 xformOp:translate = (150, 90.7, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "pilaster_008" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (0.7, 0.4, 14)
+                double3 xformOp:translate = (156, 90.7, 7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "Windows"
+        {
+            def Xform "arch_b05_0001" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0001"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (129, 89.96, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0002" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0002"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (129, 90.54, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0003" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0003"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (135, 89.96, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0004" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0004"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (135, 90.54, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0005" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0005"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (141, 89.96, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0006" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0006"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (141, 90.54, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0007" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0007"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (147, 89.96, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0008" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0008"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (147, 90.54, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0009" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0009"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (153, 89.96, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "arch_b05_0010" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0010"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                double3 xformOp:translate = (153, 90.54, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+        def Cube "roof_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Roof/Looks/bitumen>
+            color3f[] primvars:displayColor = [(0.17, 0.17, 0.18)]
+            double size = 1
+            float3 xformOp:scale = (31.6, 43.6, 0.4)
+            double3 xformOp:translate = (141, 69, 14.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "bitumen"
+            {
+                token outputs:surface.connect = </Area/Roof/Looks/bitumen/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.17, 0.17, 0.18)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.9
+                    token outputs:surface
+                }
+            }
+
+            def Material "concrete_aged"
+            {
+                token outputs:surface.connect = </Area/Roof/Looks/concrete_aged/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.5, 0.48, 0.43)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.95
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "parapet_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Roof/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (31.6, 0.25, 0.9)
+            double3 xformOp:translate = (141, 47.3, 14.75)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "parapet_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Roof/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (31.6, 0.25, 0.9)
+            double3 xformOp:translate = (141, 90.7, 14.75)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "parapet_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Roof/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.25, 43.6, 0.9)
+            double3 xformOp:translate = (125.3, 69, 14.75)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "parapet_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Roof/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.25, 43.6, 0.9)
+            double3 xformOp:translate = (156.7, 69, 14.75)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def Xform "Cut"
+    {
+        def Cube "wall_001" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_panel>
+            color3f[] primvars:displayColor = [(0.58, 0.56, 0.51)]
+            double size = 1
+            float3 xformOp:scale = (0.5, 43, 14)
+            double3 xformOp:translate = (156.25, 69, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Scope "Looks"
+        {
+            def Material "concrete_panel"
+            {
+                token outputs:surface.connect = </Area/Cut/Looks/concrete_panel/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.58, 0.56, 0.51)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.9
+                    token outputs:surface
+                }
+            }
+
+            def Material "concrete_heavy"
+            {
+                token outputs:surface.connect = </Area/Cut/Looks/concrete_heavy/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.38, 0.38, 0.36)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.95
+                    token outputs:surface
+                }
+            }
+
+            def Material "concrete_aged"
+            {
+                token outputs:surface.connect = </Area/Cut/Looks/concrete_aged/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.5, 0.48, 0.43)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.95
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "plinth_002" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_heavy>
+            color3f[] primvars:displayColor = [(0.38, 0.38, 0.36)]
+            double size = 1
+            float3 xformOp:scale = (0.06, 43, 1.2)
+            double3 xformOp:translate = (156.53, 69, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_003" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 48, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_004" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 54, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_005" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 60, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_006" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 66, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_007" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 72, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_008" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 78, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_009" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 84, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pilaster_010" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </Area/Cut/Looks/concrete_aged>
+            color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+            double size = 1
+            float3 xformOp:scale = (0.4, 0.7, 14)
+            double3 xformOp:translate = (156.7, 90, 7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "Windows"
+        {
+            def Xform "arch_b05_0011" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0011"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (155.96, 51, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0012" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0012"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (156.54, 51, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0013" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0013"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (155.96, 57, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0014" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0014"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (156.54, 57, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0015" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0015"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (155.96, 63, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0016" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0016"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (156.54, 63, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0017" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0017"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (155.96, 69, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0018" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0018"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (156.54, 69, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0019" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0019"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (155.96, 75, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0020" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0020"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (156.54, 75, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0021" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0021"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (155.96, 81, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0022" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0022"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (156.54, 81, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0023" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0023"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (155.96, 87, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "arch_b05_0024" (
+                instanceable = true
+                prepend references = @../../../../assets/architecture/window_grid_5x3.usda@
+            )
+            {
+                custom string rehearse:areaId = "building_b05"
+                custom string rehearse:assetName = "window_grid_5x3"
+                custom string rehearse:assetType = "window_grid"
+                custom string rehearse:id = "arch_b05_0024"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "installed"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (156.54, 87, 7.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+    }
+}
+

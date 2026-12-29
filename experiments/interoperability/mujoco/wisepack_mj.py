@@ -126,10 +126,13 @@ class Cell:
     def __init__(self, robot: str = "panda", *, substeps: int = 8,
                  xml: Optional[str] = None, extra_items: Optional[List[dict]] = None,
                  hollow_segments: int = 0, options: Optional[dict] = None,
-                 pipe_solref: Optional[Tuple[float, float]] = None, raw: bool = False) -> None:
+                 pipe_solref: Optional[Tuple[float, float]] = None, raw: bool = False,
+                 name_map: Optional[str] = None) -> None:
+        # xml + name_map: another converted cell of the same robot (for example one whose items are
+        # parts taken from the facility model); both files come from the same conversion.
         assets = os.path.join(EXP, "local_assets", robot)
         self.xml = xml or os.path.join(assets, "workcell.xml")
-        self.name_map = json.load(open(os.path.join(EXP, "models", robot, "name_map.json")))
+        self.name_map = json.load(open(name_map or os.path.join(EXP, "models", robot, "name_map.json")))
         self.manifest = json.load(open(os.path.join(EXP, "results", "raw", f"export_manifest_{robot}.json")))
         self.profile = load_registry().resolve(explicit=robot.split("_")[0])   # "panda_1bin" -> robot "panda"
         self.layout = layout_for_robot(self.profile)
@@ -484,8 +487,8 @@ class MjAdapter(IsaacRobotAdapter):
 # --------------------------------------------------------------------------- #
 # plan (identical to WisepackIsaacApp.prepare_smoke_run, minus the ROS publish)
 # --------------------------------------------------------------------------- #
-def smoke_commands(cell: Cell, preset: str, seed: int, count: int) -> Tuple[Any, List[IsaacCommand]]:
-    scenario = build_scenario(preset, seed=seed)
+def smoke_commands(cell: Cell, preset: str, seed: int, count: int, scenario: Any = None) -> Tuple[Any, List[IsaacCommand]]:
+    scenario = scenario or build_scenario(preset, seed=seed)
     plan = pack_optimized(scenario, config=OptimizerConfig(seed=seed, restarts=6))
     PlacementValidator().validate_plan(plan, scenario)
     index_of = {i.item_id: n for n, i in enumerate(scenario.items)}
@@ -546,7 +549,8 @@ def run_episode(*, robot: str = "panda", preset: str = "isaac_cylinders_smoke", 
                 perturb_seed: Optional[int] = None, record: bool = False,
                 cell: Optional[Cell] = None, cell_kwargs: Optional[dict] = None,
                 settle_frames: int = 120, quiet: bool = True, overrides: Optional[dict] = None,
-                replay: Optional[dict] = None, frame_hook=None, grip_dwell: int = 0) -> Dict[str, Any]:
+                replay: Optional[dict] = None, frame_hook=None, grip_dwell: int = 0,
+                parts: Optional[str] = None) -> Dict[str, Any]:
     """Run `count` pick-carry-place cycles. Returns per-item results and timing.
 
     replay: {"targets": [[arm targets + gripper targets] per frame], "events": {frame: [..]}}
@@ -558,7 +562,13 @@ def run_episode(*, robot: str = "panda", preset: str = "isaac_cylinders_smoke", 
     cell.reset()
     applied = cell.apply_overrides(**overrides) if overrides else {}
     motion, scene, adapter = MotionConfig(), MjScene(cell), MjAdapter(cell, grip=grip)
-    scenario, commands = smoke_commands(cell, preset, seed, count)
+    scenario = None
+    if parts:                                   # items are given parts (scripts/parts_scenario.py), not the preset's pipes
+        sys.path.insert(0, os.path.join(EXP, "scripts"))
+        from parts_scenario import scenario_from_parts
+        scenario = scenario_from_parts(parts, preset, seed)
+    scenario, commands = smoke_commands(cell, preset, seed, count, scenario)
+    unplanned = sorted(set(cell.item_bodies) - {c.item_id for c in commands}) if parts else []
     offsets = perturb_items(cell, perturb_seed)
     results: List[Dict[str, Any]] = []
     done: Dict[str, Any] = {}
@@ -644,7 +654,8 @@ def run_episode(*, robot: str = "panda", preset: str = "isaac_cylinders_smoke", 
     return {
         "robot": robot, "preset": preset, "seed": seed, "grip": grip, "count": count,
         "overrides": applied, "grip_dwell_frames": grip_dwell, "substeps": cell.substeps, "timestep_s": cell.dt, "perturb_seed": perturb_seed, "offsets": offsets,
-        "items": results, "n_success": sum(r.get("success", False) for r in results),
+        "items": results, "n_success": sum(r.get("success", False) for r in results), "not_planned": unplanned,
+        "item_model": {i: {"radius_m": cell.item_dims[i][0], "length_m": cell.item_dims[i][1], "mass_kg": float(cell.m.body_mass[b])} for i, b in cell.item_id.items()},
         "frames": frames, "sim_s": frames / CONTROL_HZ, "wall_s": total_wall,
         "cpu_s": time.process_time() - t_cpu0,
         "pick_wall_s": time.perf_counter() - t_item_wall, "pick_cpu_s": time.process_time() - t_item_cpu,

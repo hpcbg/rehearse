@@ -1,0 +1,206 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "cooling_canal"
+    custom double rehearse:height = 0
+    custom string rehearse:id = "npp_050"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Cooling water canal and intake"
+    custom bool rehearse:outdoor = 1
+    custom string rehearse:rect = "[-90, -86, 220, -70]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "water_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/water>
+                color3f[] primvars:displayColor = [(0.08, 0.22, 0.26)]
+                double size = 1
+                float3 xformOp:scale = (310, 12, 0.1)
+                double3 xformOp:translate = (65, -78, -0.9)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "water"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/water/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.08, 0.22, 0.26)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.08
+                        token outputs:surface
+                    }
+                }
+
+                def Material "concrete_aged"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/concrete_aged/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.5, 0.48, 0.43)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.95
+                        token outputs:surface
+                    }
+                }
+            }
+
+            def Cube "bank_002" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (310, 2, 1.2)
+                double3 xformOp:translate = (65, -85, -0.4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bank_003" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (310, 2, 1.2)
+                double3 xformOp:translate = (65, -71, -0.4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "intake_structure_004" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (30, 3, 3)
+                double3 xformOp:translate = (35, -69.5, 0.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bridge_005" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_aged>
+                color3f[] primvars:displayColor = [(0.5, 0.48, 0.43)]
+                double size = 1
+                float3 xformOp:scale = (6, 16, 0.5)
+                double3 xformOp:translate = (190, -78, 0.05)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def "Equipment"
+    {
+        def "CoolingWater"
+        {
+            def Xform "equipment_050_0001" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/housing_2x1.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_050"
+                custom string rehearse:assetName = "housing_2x1"
+                custom string rehearse:assetType = "equipment_housing"
+                custom string rehearse:id = "equipment_050_0001"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:note = "intake screen drive"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (25, -69.5, 2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_050_0002" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/housing_2x1.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_050"
+                custom string rehearse:assetName = "housing_2x1"
+                custom string rehearse:assetType = "equipment_housing"
+                custom string rehearse:id = "equipment_050_0002"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:note = "intake screen drive"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (31.6, -69.5, 2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_050_0003" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/housing_2x1.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_050"
+                custom string rehearse:assetName = "housing_2x1"
+                custom string rehearse:assetType = "equipment_housing"
+                custom string rehearse:id = "equipment_050_0003"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:note = "intake screen drive"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (38.2, -69.5, 2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_050_0004" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/housing_2x1.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_050"
+                custom string rehearse:assetName = "housing_2x1"
+                custom string rehearse:assetType = "equipment_housing"
+                custom string rehearse:id = "equipment_050_0004"
+                custom string rehearse:mobility = "fixed"
+                custom string rehearse:note = "intake screen drive"
+                custom string rehearse:origin = "plant"
+                custom string rehearse:state = "inactive"
+                double3 xformOp:translate = (44.8, -69.5, 2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}
+

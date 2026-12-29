@@ -1,0 +1,391 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "contractor_compound"
+    custom double rehearse:height = 0
+    custom string rehearse:id = "npp_048"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Contractor compound"
+    custom bool rehearse:outdoor = 1
+    custom string rehearse:rect = "[172, -40, 204, -6]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "apron_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/gravel>
+                color3f[] primvars:displayColor = [(0.42, 0.41, 0.37)]
+                double size = 1
+                float3 xformOp:scale = (32, 34, 0.2)
+                double3 xformOp:translate = (188, -23, -0.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "gravel"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/gravel/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.42, 0.41, 0.37)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 1
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def "Equipment"
+    {
+        def "Site"
+        {
+            def Xform "equipment_048_t0001" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/site_cabin.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "site_cabin"
+                custom string rehearse:assetType = "site_cabin"
+                custom string rehearse:id = "equipment_048_t0001"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (177, -9, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0002" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/site_cabin.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "site_cabin"
+                custom string rehearse:assetType = "site_cabin"
+                custom string rehearse:id = "equipment_048_t0002"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (184, -9, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0003" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/site_cabin.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "site_cabin"
+                custom string rehearse:assetType = "site_cabin"
+                custom string rehearse:id = "equipment_048_t0003"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (191, -9, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0004" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/site_cabin.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "site_cabin"
+                custom string rehearse:assetType = "site_cabin"
+                custom string rehearse:id = "equipment_048_t0004"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (198, -9, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0005" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/site_cabin.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "site_cabin"
+                custom string rehearse:assetType = "site_cabin"
+                custom string rehearse:id = "equipment_048_t0005"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (177, -13, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0006" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/site_cabin.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "site_cabin"
+                custom string rehearse:assetType = "site_cabin"
+                custom string rehearse:id = "equipment_048_t0006"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (184, -13, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0007" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/gas_bottle_rack.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "gas_bottle_rack"
+                custom string rehearse:assetType = "gas_bottle_rack"
+                custom string rehearse:id = "equipment_048_t0007"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (201, -37, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0008" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/cable_reel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "cable_reel"
+                custom string rehearse:assetType = "cable_reel"
+                custom string rehearse:id = "equipment_048_t0008"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (190, -37, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0009" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/gas_bottle_rack.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "gas_bottle_rack"
+                custom string rehearse:assetType = "gas_bottle_rack"
+                custom string rehearse:id = "equipment_048_t0009"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (201, -35, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0010" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/cable_reel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "cable_reel"
+                custom string rehearse:assetType = "cable_reel"
+                custom string rehearse:id = "equipment_048_t0010"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (192, -37, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0011" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/gas_bottle_rack.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "gas_bottle_rack"
+                custom string rehearse:assetType = "gas_bottle_rack"
+                custom string rehearse:id = "equipment_048_t0011"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (201, -33, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "equipment_048_t0012" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/cable_reel.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_048"
+                custom string rehearse:assetName = "cable_reel"
+                custom string rehearse:assetType = "cable_reel"
+                custom string rehearse:id = "equipment_048_t0012"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                double3 xformOp:translate = (194, -37, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def "Containers"
+    {
+        def Xform "container_048_t0001" (
+            instanceable = true
+            prepend references = @../../../../assets/containers/transport_container_10ft.usda@
+        )
+        {
+            custom string rehearse:areaId = "npp_048"
+            custom string rehearse:assetName = "transport_container_10ft"
+            custom string rehearse:assetType = "transport_container"
+            custom string rehearse:id = "container_048_t0001"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:note = "tool store"
+            custom string rehearse:origin = "project"
+            custom string rehearse:state = "in_use"
+            double3 xformOp:translate = (175, -37, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_048_t0002" (
+            instanceable = true
+            prepend references = @../../../../assets/containers/transport_container_10ft.usda@
+        )
+        {
+            custom string rehearse:areaId = "npp_048"
+            custom string rehearse:assetName = "transport_container_10ft"
+            custom string rehearse:assetType = "transport_container"
+            custom string rehearse:id = "container_048_t0002"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:note = "tool store"
+            custom string rehearse:origin = "project"
+            custom string rehearse:state = "in_use"
+            double3 xformOp:translate = (179, -37, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "container_048_t0003" (
+            instanceable = true
+            prepend references = @../../../../assets/containers/transport_container_10ft.usda@
+        )
+        {
+            custom string rehearse:areaId = "npp_048"
+            custom string rehearse:assetName = "transport_container_10ft"
+            custom string rehearse:assetType = "transport_container"
+            custom string rehearse:id = "container_048_t0003"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:note = "tool store"
+            custom string rehearse:origin = "project"
+            custom string rehearse:state = "in_use"
+            double3 xformOp:translate = (183, -37, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Robots"
+    {
+        def Xform "robot_048_t0001" (
+            instanceable = true
+            prepend references = @../../../../assets/robots/demolition_machine_tracked.usda@
+        )
+        {
+            custom string rehearse:areaId = "npp_048"
+            custom string rehearse:assetName = "demolition_machine_tracked"
+            custom string rehearse:assetType = "demolition_machine"
+            custom string rehearse:id = "robot_048_t0001"
+            custom string rehearse:mobility = "movable"
+            custom string rehearse:origin = "project"
+            custom string rehearse:role = "parked, in reserve"
+            custom string rehearse:state = "awaiting_transport"
+            float xformOp:rotateZ = 20
+            double3 xformOp:translate = (178, -28, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "robot_048_t0002" (
+            instanceable = true
+            prepend references = @../../../../assets/robots/mobile_manipulator_tracked.usda@
+        )
+        {
+            custom string rehearse:areaId = "npp_048"
+            custom string rehearse:assetName = "mobile_manipulator_tracked"
+            custom string rehearse:assetType = "mobile_manipulator"
+            custom string rehearse:id = "robot_048_t0002"
+            custom string rehearse:mobility = "mobile"
+            custom string rehearse:origin = "project"
+            custom string rehearse:role = "parked, in reserve"
+            custom string rehearse:state = "awaiting_transport"
+            float xformOp:rotateZ = -30
+            double3 xformOp:translate = (184, -28, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "robot_048_t0003" (
+            instanceable = true
+            prepend references = @../../../../assets/robots/forklift_generic.usda@
+        )
+        {
+            custom string rehearse:areaId = "npp_048"
+            custom string rehearse:assetName = "forklift_generic"
+            custom string rehearse:assetType = "material_handling_vehicle"
+            custom string rehearse:id = "robot_048_t0003"
+            custom string rehearse:mobility = "mobile"
+            custom string rehearse:origin = "project"
+            custom string rehearse:state = "in_use"
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (190, -28, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "robot_048_t0004" (
+            instanceable = true
+            prepend references = @../../../../assets/robots/transport_platform_heavy.usda@
+        )
+        {
+            custom string rehearse:areaId = "npp_048"
+            custom string rehearse:assetName = "transport_platform_heavy"
+            custom string rehearse:assetType = "mobile_transport_platform"
+            custom string rehearse:id = "robot_048_t0004"
+            custom string rehearse:mobility = "mobile"
+            custom string rehearse:origin = "project"
+            custom string rehearse:role = "parked, in reserve"
+            custom string rehearse:state = "in_use"
+            double3 xformOp:translate = (196, -28, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

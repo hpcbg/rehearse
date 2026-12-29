@@ -36,10 +36,24 @@ DNS = (50, 80, 100, 150, 200, 300)
 DN_R = {50: 0.030, 80: 0.045, 100: 0.057, 150: 0.084, 200: 0.110, 300: 0.162}
 
 
+# Dismantling states of a component. They are simulation abstractions for planning, not regulatory or radiological classes.
+STATES = ("installed", "inactive", "awaiting_dismantling", "removed", "segmented", "awaiting_transport", "packaged", "in_use")
+AREA_STATES = {"inactive": "inactive", "awaiting": "awaiting_dismantling", "dismantling": "dismantling_in_progress", "cleared": "cleared_area"}
+OUT = {"areas": os.path.join(ROOT, "scenes", "areas"), "facility": os.path.join(ROOT, "scenes", "facility", "facility.usda"),
+       "results": os.path.join(ROOT, "results", "facility"), "staged": False}
+
+
 class Ctx:
-    def __init__(self, stage, area, seed, density):
+    def __init__(self, stage, area, seed, density, plan=None):
         self.stage, self.area, self.density = stage, area, density
         self.rng = random.Random(f"{seed}-{area['id']}")
+        self.rng2 = random.Random(f"{seed}-{area['id']}-project")     # for equipment introduced by the dismantling project
+        plan = plan or {}
+        self.phase = plan.get("phase", "inactive")                    # inactive | awaiting | dismantling | cleared
+        self.progress = float(plan.get("progress", 0.0))               # share of the plant components already removed
+        self.fill = float(plan.get("fill", 0.0))                       # how full stores and yards are at this stage
+        self.plan = plan
+        self.seq = {}
         self.x0, self.y0, self.x1, self.y1 = area["rect"]
         self.h = area.get("height", 6)
         self.z0 = float(area.get("level", 0.0))
@@ -51,8 +65,15 @@ class Ctx:
     def put(self, name, x, y, z=0.0, yaw=0.0, rot=None, state="installed", mobility="fixed", group=None, **extra):
         a = CATALOG[name]
         kind = PREFIX[a["category"]]
-        COUNTER[kind] += 1
-        oid = f"{kind}_{COUNTER[kind]:05d}"
+        origin = extra.pop("origin", None)
+        if OUT["staged"]:       # ids are counted per area and per origin, so a plant component keeps its id in every stage
+            key = (kind, origin or "plant")
+            self.seq[key] = self.seq.get(key, 0) + 1
+            oid = f"{kind}_{self.area['id'][-3:]}_{'t' if origin == 'project' else ''}{self.seq[key]:04d}"
+            extra["origin"] = origin or "plant"
+        else:
+            COUNTER[kind] += 1
+            oid = f"{kind}_{COUNTER[kind]:05d}"
         group = group or a["category"].capitalize()
         prim = place(self.stage, f"/Area/{group}/{oid}", a["file"], (x, y, self.z0 + z), yaw=yaw, rot=rot)
         set_meta(prim, id=oid, assetType=a["asset_type"], assetName=name, areaId=self.area["id"], state=state, mobility=mobility, **extra)
@@ -61,6 +82,25 @@ class Ctx:
                           "asset_reference": a["file"], "position_m": [round(x, 3), round(y, 3), round(self.z0 + z, 3)],
                           "yaw_deg": round(float(yaw), 2) if rot is None else None, **extra})
         return prim
+
+    def plant(self, name, x, y, z=0.0, order=None, **kw):
+        """A component of the original plant. Its state follows the area's phase in the chosen stage.
+        A removed component stays in the model as an inactive prim, so the record of what stood there is kept."""
+        r = self.rng.random()                      # always drawn, so that every stage places the same plant
+        r = r if order is None else order
+        state = {"inactive": "inactive", "awaiting": "awaiting_dismantling", "cleared": "removed"}.get(self.phase)
+        if state is None:
+            state = "removed" if r < self.progress else "awaiting_dismantling"
+        kw.setdefault("mobility", "fixed")
+        prim = self.put(name, x, y, z, state=state, origin="plant", **kw)
+        if state == "removed":
+            prim.SetActive(False)
+        return prim
+
+    def intro(self, name, x, y, z=0.0, state="in_use", **kw):
+        """Equipment or material introduced by the dismantling project (robots, tents, containers, cut pieces)."""
+        kw.setdefault("mobility", "movable")
+        return self.put(name, x, y, z, state=state, origin="project", **kw)
 
     def n(self, count):
         return max(1, int(round(count * self.density)))
@@ -898,25 +938,30 @@ RECIPES = {
 
 
 # ----------------------------------------------------------------------------- files
-def build_area(area, cfg):
-    path = os.path.join(ROOT, "scenes", "areas", f"{area['id']}.usda")
+def build_area(area, cfg, plan=None):
+    path = os.path.join(OUT["areas"], f"{area['id']}.usda")
     stage, root = new_stage(path, "Area", kind="group")
     for scope in ("Architecture", "Architecture/Shell", "Roof"):
         UsdGeom.Xform.Define(stage, f"/Area/{scope}")
     UsdGeom.Scope.Define(stage, "/Area/Lights")
     set_meta(root, id=area["id"], name=area["name"], areaType=area["type"], hall=area.get("hall"), outdoor=bool(area.get("outdoor", False)),
-             level=float(area.get("level", 0.0)), rect=json.dumps(area["rect"]), height=float(area.get("height", 0)))
-    c = Ctx(stage, area, cfg["seed"], float(cfg.get("density", 1.0)))
+             level=float(area.get("level", 0.0)), rect=json.dumps(area["rect"]), height=float(area.get("height", 0)),
+             areaState=AREA_STATES[(plan or {}).get("phase", "inactive")] if OUT["staged"] else None)
+    c = Ctx(stage, area, cfg["seed"], float(cfg.get("density", 1.0)), plan)
+    c.cfg = cfg
     n0 = len(INVENTORY)
-    shell(c)
-    RECIPES[area["type"]](c)
+    recipe = RECIPES[area["type"]]
+    if not getattr(recipe, "own_shell", False):
+        shell(c)
+    recipe(c)
     for prim in stage.GetPrimAtPath("/Area/Architecture/Shell").GetChildren():      # floors and walls are static colliders
         if prim.IsA(UsdGeom.Cube):
             UsdPhysics.CollisionAPI.Apply(prim)
     stage.GetRootLayer().Save()
     return {"id": area["id"], "name": area["name"], "type": area["type"], "rect": area["rect"], "height": area.get("height", 0),
             "level": area.get("level", 0.0), "outdoor": bool(area.get("outdoor", False)), "hall": area.get("hall"),
-            "file": os.path.relpath(path, ROOT), "objects": len(INVENTORY) - n0, "shell_prims": c.shell.n + c.roof.n, "lights": c.nlights}
+            "file": os.path.relpath(path, ROOT), "objects": len(INVENTORY) - n0, "shell_prims": c.shell.n + c.roof.n, "lights": c.nlights,
+            **({"state": AREA_STATES[c.phase]} if OUT["staged"] else {})}
 
 
 def look_at(eye, target, up=(0, 0, 1)):
@@ -947,19 +992,25 @@ def build_workcell_scene(cfg):
             "robot_payload_present": os.path.exists(os.path.join(ROOT, robot_rel))}
 
 
-def build_facility(cfg, areas):
-    path = os.path.join(ROOT, "scenes", "facility", "facility.usda")
+def build_facility(cfg, areas, stage_name=None, buildings=()):
+    path = OUT["facility"]
     stage, root = new_stage(path, "Facility", kind="assembly")
     d = os.path.dirname(path)
-    set_meta(root, name=cfg["name"], areas=len(areas), generator="scripts/build_facility.py")
+    set_meta(root, name=cfg["name"], areas=len(areas), generator="scripts/build_facility.py", dismantlingStage=stage_name)
     UsdGeom.Xform.Define(stage, "/Facility/Areas")
     for a in areas:
         p = UsdGeom.Xform.Define(stage, f"/Facility/Areas/{a['id']}").GetPrim()
         p.GetReferences().AddReference(os.path.relpath(os.path.join(ROOT, a["file"]), d))
+    if buildings:                                     # building envelopes: outer walls and roofs around several areas
+        UsdGeom.Xform.Define(stage, "/Facility/Buildings")
+        for b in buildings:
+            p = UsdGeom.Xform.Define(stage, f"/Facility/Buildings/{b['id']}").GetPrim()
+            p.GetReferences().AddReference(os.path.relpath(os.path.join(ROOT, b["file"]), d))
     # ground and sky
     env = Builder(stage, "/Facility/Environment")
     UsdGeom.Xform.Define(stage, "/Facility/Environment")
-    env.box((520, 440, 0.2), (66, 46, -0.42), "asphalt", name="ground")
+    g = cfg.get("ground", {"size": [520, 440], "centre": [66, 46], "material": "asphalt"})
+    env.box((g["size"][0], g["size"][1], 0.2), (g["centre"][0], g["centre"][1], -0.42), g["material"], name="ground")
     dome = UsdLux.DomeLight.Define(stage, "/Facility/Environment/Sky")
     dome.CreateIntensityAttr(260.0); dome.CreateColorAttr(Gf.Vec3f(0.80, 0.88, 1.0))
     sun = UsdLux.DistantLight.Define(stage, "/Facility/Environment/Sun")
@@ -969,6 +1020,8 @@ def build_facility(cfg, areas):
     UsdGeom.Xform.Define(stage, "/Facility/Workcells")
     wcs = []
     for w in cfg.get("workcells", []):
+        if stage_name and w.get("stages") and stage_name not in w["stages"]:
+            continue
         p = UsdGeom.Xform.Define(stage, f"/Facility/Workcells/{w['id']}").GetPrim()
         p.GetReferences().AddReference(os.path.relpath(os.path.join(ROOT, w["scene"]), d))
         xf = UsdGeom.Xformable(p)
@@ -982,6 +1035,7 @@ def build_facility(cfg, areas):
         c.CreateFocalLengthAttr(float(cam.get("focal", 24))); c.CreateHorizontalApertureAttr(36.0); c.CreateVerticalApertureAttr(20.25)
         c.CreateClippingRangeAttr(Gf.Vec2f(0.1, 2000.0))
         UsdGeom.Xformable(c).AddTransformOp().Set(look_at(cam["eye"], cam["target"], cam.get("up", (0, 0, 1))))
+        set_meta(c.GetPrim(), view=cam.get("view"))
     # cutaway: a variant that hides every roof (and nothing else). The geometry itself is unchanged.
     vs = root.GetVariantSets().AddVariantSet("view")
     vs.AddVariant("full")
@@ -989,9 +1043,23 @@ def build_facility(cfg, areas):
     vs.SetVariantSelection("cutaway")
     with vs.GetVariantEditContext():
         for a in areas:
-            if not a["outdoor"] and not a["level"]:
+            if not a["outdoor"] and (OUT["staged"] or not a["level"]):
                 over = stage.OverridePrim(f"/Facility/Areas/{a['id']}/Roof")
                 UsdGeom.Imageable(over).CreateVisibilityAttr("invisible")
+        for b in buildings:
+            UsdGeom.Imageable(stage.OverridePrim(f"/Facility/Buildings/{b['id']}/Roof")).CreateVisibilityAttr("invisible")
+    if buildings:                                     # sectional view: roofs hidden, south and east outer walls taken out
+        vs.AddVariant("section")
+        vs.SetVariantSelection("section")
+        with vs.GetVariantEditContext():
+            for a in areas:
+                if not a["outdoor"]:
+                    UsdGeom.Imageable(stage.OverridePrim(f"/Facility/Areas/{a['id']}/Roof")).CreateVisibilityAttr("invisible")
+            for b in buildings:
+                UsdGeom.Imageable(stage.OverridePrim(f"/Facility/Buildings/{b['id']}/Roof")).CreateVisibilityAttr("invisible")
+                # The cut walls are deactivated, not hidden: Isaac Sim 6.0.1 stopped drawing every instance of the
+                # scene when only some instances of a shared model (the windows) were made invisible.
+                stage.OverridePrim(f"/Facility/Buildings/{b['id']}/Cut").SetActive(False)
     vs.SetVariantSelection("full")
     # physics scene for the two-level fidelity model: present, but only prims with a rigid body take part
     scene = UsdPhysics.Scene.Define(stage, "/Facility/PhysicsScene")
@@ -1000,25 +1068,31 @@ def build_facility(cfg, areas):
     return os.path.relpath(path, ROOT), wcs
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=os.path.join(ROOT, "configs", "facility.yaml"))
-    ap.add_argument("--density", type=float, default=None)
-    a = ap.parse_args()
+def generate(cfg, config_path, stage_name=None):
+    """One facility: the plain layout, or one dismantling stage of a staged project."""
     t0 = time.perf_counter()
-    cfg = yaml.safe_load(open(a.config))
-    if a.density:
-        cfg["density"] = a.density
-    areas = [build_area(ar, cfg) for ar in cfg["areas"]]
+    INVENTORY.clear()
+    for k in COUNTER:
+        COUNTER[k] = 0
+    st = {}
+    if stage_name:
+        st = cfg["stages"][stage_name]
+        base = os.path.join(ROOT, "scenes", cfg["output"], stage_name)
+        OUT.update(areas=os.path.join(base, "areas"), facility=os.path.join(base, "facility.usda"),
+                   results=os.path.join(ROOT, "results", cfg["output"], stage_name), staged=True)
+    plan = lambda aid: {**st.get("default", {}), **(st.get("areas", {}) or {}).get(aid, {})}
+    areas = [build_area(ar, cfg, plan(ar["id"])) for ar in cfg["areas"]]
+    buildings = [build_area({**b, "type": "building", "name": b["name"]}, cfg, st.get("default", {})) for b in cfg.get("buildings", [])]
     wc = build_workcell_scene(cfg)
-    fac, wcs = build_facility(cfg, areas)
+    fac, wcs = build_facility(cfg, areas, stage_name, buildings)
     gen_s = time.perf_counter() - t0
-    used = sorted({e["asset_name"] for e in INVENTORY})
+    used = sorted({e["asset_name"] for e in INVENTORY if e["asset_name"] in CATALOG})
     by = lambda key: {k: sum(1 for e in INVENTORY if e[key] == k) for k in sorted({e[key] for e in INVENTORY})}
-    geom = sum(CATALOG[e["asset_name"]]["geometry_prims"] for e in INVENTORY) + sum(ar["shell_prims"] for ar in areas)
+    present = [e for e in INVENTORY if e["state"] != "removed"]
+    geom = sum(CATALOG[e["asset_name"]]["geometry_prims"] for e in present if e["asset_name"] in CATALOG) + sum(ar["shell_prims"] for ar in areas + buildings)
     logical = [e for e in INVENTORY if e["category"] in ("components", "containers", "equipment", "robots")]
     summary = {
-        "name": cfg["name"], "config": os.path.relpath(a.config, ROOT), "seed": cfg["seed"], "density": cfg.get("density", 1.0),
+        "name": cfg["name"], "config": os.path.relpath(config_path, ROOT), "seed": cfg["seed"], "density": cfg.get("density", 1.0),
         "generation_time_s": round(gen_s, 2), "facility_file": fac,
         "areas": len(areas), "areas_by_type": {t: sum(1 for ar in areas if ar["type"] == t) for t in sorted({ar["type"] for ar in areas})},
         "asset_models_in_library": len(CATALOG), "unique_asset_models_used": len(used),
@@ -1026,26 +1100,59 @@ def main():
         "individually_represented_components": sum(1 for e in INVENTORY if e["category"] == "components"),
         "containers": sum(1 for e in INVENTORY if e["category"] == "containers"),
         "equipment_items": sum(1 for e in INVENTORY if e["category"] == "equipment"),
-        "robots_and_vehicles": by("asset_type") and {k: v for k, v in by("asset_type").items() if any(CATALOG[e["asset_name"]]["category"] == "robots" and e["asset_type"] == k for e in INVENTORY)},
+        "robots_and_vehicles": {k: v for k, v in by("asset_type").items() if any(e["category"] == "robots" and e["asset_type"] == k for e in INVENTORY)},
         "logical_inventory_entries": len(logical),
         "architecture_instances": sum(1 for e in INVENTORY if e["category"] == "architecture"),
-        "shell_primitives_floors_walls_roofs": sum(ar["shell_prims"] for ar in areas),
+        "shell_primitives_floors_walls_roofs": sum(ar["shell_prims"] for ar in areas + buildings),
         "geometry_instances_primitives_and_meshes": geom,
         "lights": sum(ar["lights"] for ar in areas) + 2,
         "objects_by_mobility": by("mobility"), "objects_by_state": by("state"),
         "static_objects": sum(1 for e in INVENTORY if e["mobility"] == "fixed"),
         "movable_objects_no_physics_by_default": sum(1 for e in INVENTORY if e["mobility"] != "fixed"),
-        "objects_with_dynamic_physics_enabled_in_the_facility_file": 4,
-        "dynamic_physics_note": "Only the four pipes of the WISEPACK reference cell carry a rigid body in the facility file. "
-                                "scripts/activate_area_physics.py gives the movable objects of one area rigid bodies in a separate layer.",
         "workcells": wcs, "wisepack_cell": wc, "cameras": list(cfg["cameras"]),
     }
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    json.dump({"facility": cfg["name"], "units": "metres", "areas": areas, "workcells": wcs, "objects": INVENTORY},
-              open(os.path.join(ROOT, "results", "facility-inventory.json"), "w"), indent=0)
-    json.dump(summary, open(os.path.join(ROOT, "results", "facility-summary.json"), "w"), indent=1)
-    print(json.dumps({k: v for k, v in summary.items() if k not in ("objects_by_state", "workcells", "wisepack_cell", "cameras", "areas_by_type", "dynamic_physics_note")}, indent=1))
+    if stage_name:
+        plant = [e for e in INVENTORY if e.get("origin") == "plant" and e["category"] in ("components", "equipment")]
+        summary.update({
+            "stage": stage_name, "stage_title": st.get("title", ""), "buildings": len(buildings),
+            "areas_by_state": {k: sum(1 for ar in areas if ar["state"] == k) for k in sorted({ar["state"] for ar in areas})},
+            "plant_components_and_equipment": len(plant),
+            "plant_items_by_state": {k: sum(1 for e in plant if e["state"] == k) for k in sorted({e["state"] for e in plant})},
+            "project_items_introduced": sum(1 for e in INVENTORY if e.get("origin") == "project"),
+            "objects_present_in_the_scene": len(present),
+            "state_note": "States are simulation abstractions for planning. They are not regulatory or radiological classifications. "
+                          "A removed item stays in the USD as an inactive prim with its identifier."})
+    else:
+        summary.update({
+            "objects_with_dynamic_physics_enabled_in_the_facility_file": 4,
+            "dynamic_physics_note": "Only the four pipes of the WISEPACK reference cell carry a rigid body in the facility file. "
+                                    "scripts/activate_area_physics.py gives the movable objects of one area rigid bodies in a separate layer."})
+    os.makedirs(os.path.dirname(OUT["results"]), exist_ok=True)
+    json.dump({"facility": cfg["name"], **({"stage": stage_name} if stage_name else {}), "units": "metres", "areas": areas,
+               **({"buildings": buildings} if buildings else {}), "workcells": wcs, "objects": INVENTORY},
+              open(OUT["results"] + "-inventory.json", "w"), indent=0)
+    json.dump(summary, open(OUT["results"] + "-summary.json", "w"), indent=1)
+    return summary
 
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=os.path.join(ROOT, "configs", "facility.yaml"))
+    ap.add_argument("--density", type=float, default=None)
+    ap.add_argument("--stage", default="all", help="for a staged project: one stage name, or all")
+    a = ap.parse_args()
+    cfg = yaml.safe_load(open(a.config))
+    if a.density:
+        cfg["density"] = a.density
+    hide = ("objects_by_state", "workcells", "wisepack_cell", "cameras", "areas_by_type", "dynamic_physics_note", "state_note", "robots_and_vehicles")
+    stages = [None] if "stages" not in cfg else (list(cfg["stages"]) if a.stage == "all" else [a.stage])
+    for st in stages:
+        summary = generate(cfg, a.config, st)
+        print(json.dumps({k: v for k, v in summary.items() if k not in hide}, indent=1))
+
+
+import recipes_npp  # noqa: E402,F401  (area recipes of the nuclear decommissioning reference facility; registers into RECIPES)
 
 if __name__ == "__main__":
-    main()
+    import build_facility as _gen      # run through the importable module, so the recipes share one inventory
+    _gen.main()

@@ -1,0 +1,161 @@
+#usda 1.0
+(
+    defaultPrim = "Area"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Area" (
+    kind = "group"
+)
+{
+    custom string rehearse:areaState = "inactive"
+    custom string rehearse:areaType = "heavy_lift_hardstand"
+    custom double rehearse:height = 0
+    custom string rehearse:id = "npp_047"
+    custom double rehearse:level = 0
+    custom string rehearse:name = "Heavy lift hardstand"
+    custom bool rehearse:outdoor = 1
+    custom string rehearse:rect = "[-20, 48, -1, 90]"
+
+    def Xform "Architecture"
+    {
+        def Xform "Shell"
+        {
+            def Cube "apron_001" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding = </Area/Architecture/Shell/Looks/concrete_dark>
+                color3f[] primvars:displayColor = [(0.36, 0.37, 0.36)]
+                double size = 1
+                float3 xformOp:scale = (19, 42, 0.2)
+                double3 xformOp:translate = (-10.5, 69, -0.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Scope "Looks"
+            {
+                def Material "concrete_dark"
+                {
+                    token outputs:surface.connect = </Area/Architecture/Shell/Looks/concrete_dark/Surface.outputs:surface>
+
+                    def Shader "Surface"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.36, 0.37, 0.36)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.9
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "Roof"
+    {
+    }
+
+    def Scope "Lights"
+    {
+    }
+
+    def "Equipment"
+    {
+        def "Lifting"
+        {
+            def Xform "equipment_047_t0001" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/crawler_crane.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_047"
+                custom string rehearse:assetName = "crawler_crane"
+                custom string rehearse:assetType = "mobile_crane"
+                custom string rehearse:id = "equipment_047_t0001"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:role = "heavy lifts at the annex and the yard"
+                custom string rehearse:state = "in_use"
+                float xformOp:rotateZ = 75
+                double3 xformOp:translate = (-12.5, 60, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+
+        def "Temporary"
+        {
+            def Xform "equipment_047_t0002" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_barrier.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_047"
+                custom string rehearse:assetName = "safety_barrier"
+                custom string rehearse:assetType = "safety_barrier"
+                custom string rehearse:id = "equipment_047_t0002"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-18.5, 52, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_047_t0003" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_barrier.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_047"
+                custom string rehearse:assetName = "safety_barrier"
+                custom string rehearse:assetType = "safety_barrier"
+                custom string rehearse:id = "equipment_047_t0003"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-18.5, 54.2, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_047_t0004" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_barrier.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_047"
+                custom string rehearse:assetName = "safety_barrier"
+                custom string rehearse:assetType = "safety_barrier"
+                custom string rehearse:id = "equipment_047_t0004"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-18.5, 56.4, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Xform "equipment_047_t0005" (
+                instanceable = true
+                prepend references = @../../../../assets/equipment/safety_barrier.usda@
+            )
+            {
+                custom string rehearse:areaId = "npp_047"
+                custom string rehearse:assetName = "safety_barrier"
+                custom string rehearse:assetType = "safety_barrier"
+                custom string rehearse:id = "equipment_047_t0005"
+                custom string rehearse:mobility = "movable"
+                custom string rehearse:origin = "project"
+                custom string rehearse:state = "in_use"
+                float xformOp:rotateZ = 90
+                double3 xformOp:translate = (-18.5, 58.6, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+    }
+}
+

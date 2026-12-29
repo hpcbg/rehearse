@@ -1,0 +1,110 @@
+{
+ "name": "REHEARSE nuclear decommissioning reference facility",
+ "config": "configs/npp.yaml",
+ "seed": 4401,
+ "density": 1.0,
+ "generation_time_s": 6.51,
+ "facility_file": "scenes/npp/stage_0_shutdown/facility.usda",
+ "areas": 52,
+ "areas_by_type": {
+  "characterization": 1,
+  "clearance_building": 1,
+  "contractor_compound": 1,
+  "cooling_canal": 1,
+  "deaerator_deck": 2,
+  "decontamination": 1,
+  "diesel_station": 1,
+  "dismantled_material_yard": 1,
+  "hall_central": 1,
+  "heavy_lift_hardstand": 1,
+  "intervention_area": 1,
+  "pipe_gallery": 2,
+  "pump_house": 1,
+  "rail_spur": 1,
+  "reactor_hall": 2,
+  "scrap_dispatch": 1,
+  "segmentation_workshop": 1,
+  "service_rooms": 6,
+  "sg_compartment": 2,
+  "sorting_packaging": 1,
+  "stack_area": 1,
+  "switchgear": 2,
+  "switchyard": 1,
+  "tank_room": 1,
+  "th_gallery": 2,
+  "th_laydown": 1,
+  "transformer_yard": 1,
+  "transport_corridor": 1,
+  "turbine_bay": 4,
+  "unit_control_room": 2,
+  "upper_gallery": 2,
+  "ventilation_plant": 1,
+  "waste_store": 1,
+  "water_treatment": 1,
+  "yard_pipe_bridge": 2
+ },
+ "asset_models_in_library": 347,
+ "unique_asset_models_used": 176,
+ "placed_object_instances": 15212,
+ "instances_by_category": {
+  "architecture": 1049,
+  "components": 13249,
+  "equipment": 912,
+  "robots": 2
+ },
+ "individually_represented_components": 13249,
+ "containers": 0,
+ "equipment_items": 912,
+ "robots_and_vehicles": {
+  "material_handling_vehicle": 1,
+  "rail_wagon": 1
+ },
+ "logical_inventory_entries": 14163,
+ "architecture_instances": 1049,
+ "shell_primitives_floors_walls_roofs": 467,
+ "geometry_instances_primitives_and_meshes": 78992,
+ "lights": 251,
+ "objects_by_mobility": {
+  "fixed": 15210,
+  "mobile": 2
+ },
+ "objects_by_state": {
+  "inactive": 14043,
+  "installed": 1169
+ },
+ "static_objects": 15210,
+ "movable_objects_no_physics_by_default": 2,
+ "workcells": [],
+ "wisepack_cell": {
+  "file": "scenes/workcells/wisepack_cell.usda",
+  "cell_reference": "experiments/interoperability/models/panda_1bin/cell_only_neutral.usda",
+  "robot_payload": "experiments/interoperability/local_assets/panda_1bin/workcell_flat.usda",
+  "robot_payload_present": true
+ },
+ "cameras": [
+  "site_exterior",
+  "site_sectional",
+  "reactor_hall",
+  "primary_equipment",
+  "turbine_hall",
+  "dismantling_work_area",
+  "heavy_handling",
+  "packaging_area",
+  "intervention_area",
+  "intervention_detail"
+ ],
+ "stage": "stage_0_shutdown",
+ "stage_title": "Plant shut down, before dismantling",
+ "buildings": 10,
+ "areas_by_state": {
+  "inactive": 52
+ },
+ "plant_components_and_equipment": 14161,
+ "plant_items_by_state": {
+  "inactive": 13980,
+  "installed": 181
+ },
+ "project_items_introduced": 1,
+ "objects_present_in_the_scene": 15212,
+ "state_note": "States are simulation abstractions for planning. They are not regulatory or radiological classifications. A removed item stays in the USD as an inactive prim with its identifier."
+}

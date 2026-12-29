@@ -30,6 +30,8 @@ ap.add_argument("--stepping", choices=("physics", "app"), default="physics")
 ap.add_argument("--record", action="store_true", help="record the nominal run's joint targets and poses")
 ap.add_argument("--capture", default="", help="folder for PNG frames of the nominal run (DemoCamera, every 2nd frame); forces --stepping app")
 ap.add_argument("--tag", default="")
+ap.add_argument("--parts", default="", help="list of parts that replace the preset's pipes; the scene builder creates them from the list")
+ap.add_argument("--out", default="", help="result file (default results/raw/isaac_manip_<robot>_<tag>.json)")
 a = ap.parse_args()
 if a.capture:
     a.stepping, a.seeds, a.repeats = "app", 0, 0
@@ -45,7 +47,7 @@ from simulators.isaac.robot import PlacementSequence
 from simulators.isaac import grasp as wp_grasp
 
 PRESET, SEED = "isaac_cylinders_smoke", 42
-ctx = C.build(app, robot_id=a.robot, preset=PRESET, seed=SEED)
+ctx = C.build(app, robot_id=a.robot, preset=PRESET, seed=SEED, parts=os.path.abspath(a.parts) if a.parts else "")
 scene, robot, layout, motion, scenario, physics = (ctx[k] for k in ("scene", "robot", "layout", "motion", "scenario", "physics"))
 DT = physics.dt if hasattr(physics, "dt") else 1.0 / 60.0
 
@@ -235,9 +237,9 @@ summary = {
     "pipes_per_run": a.count, "runs": len(seeded),
     "success_pipes": int(sum(it["success"] for it in items)), "attempted_pipes": len(items),
     "success_rate": float(np.mean([it["success"] for it in items])) if items else None,
-    "runs_all_pipes_ok": int(sum(r["n_success"] == a.count for r in seeded)),
+    "runs_all_pipes_ok": int(sum(r["n_success"] == len(r["items"]) for r in seeded)),
     "wisepack_ok_pipes": int(sum(it["wisepack_ok"] for it in items)), "settled_pipes": int(sum(it["settled"] for it in items)),
-    "nominal_run_success": f"{nominal['n_success']}/{a.count}",
+    "nominal_run_success": f"{nominal['n_success']}/{len(nominal['items'])}",
     "position_error_mm": {"median": pct(perr, 50), "p10": pct(perr, 10), "p90": pct(perr, 90), "max": pct(perr, 100)},
     "axis_error_deg": {"median": pct(aerr, 50), "p10": pct(aerr, 10), "p90": pct(aerr, 90), "max": pct(aerr, 100)},
     "sim_s_per_pick": {"median": pct([it["sim_s"] for it in items], 50), "min": pct([it["sim_s"] for it in items], 0), "max": pct([it["sim_s"] for it in items], 100)},
@@ -251,7 +253,7 @@ summary = {
     "wall_s_total": time.time() - t0,
 }
 tag = a.tag or f"{a.grip}_{a.count}pipes_{a.stepping}"
-base = os.path.join(C.EXP, "results", "raw", f"isaac_manip_{a.robot}_{tag}")
+base = os.path.abspath(a.out)[:-5] if a.out.endswith(".json") else os.path.join(C.EXP, "results", "raw", f"isaac_manip_{a.robot}_{tag}")
 json.dump({"summary": summary, "nominal": nominal, "seeded": seeded, "repeats": reps}, open(base + ".json", "w"), indent=1)
 if a.record:
     np.savez_compressed(base + "_trajectory.npz", targets=np.array(rec["targets"]), q=np.array(rec["q"]), hand=np.array(rec["hand"]),

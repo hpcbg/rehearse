@@ -19,7 +19,7 @@ def start(headless=True, device=None):
     return app
 
 
-def build(app, robot_id="panda", preset="isaac_cylinders_smoke", seed=42, with_robot=True, device="cpu"):
+def build(app, robot_id="panda", preset="isaac_cylinders_smoke", seed=42, with_robot=True, device="cpu", parts=""):
     from isaacsim.core.simulation_manager import SimulationManager
     from wisepack_core.generator import build_scenario
     from wisepack_core.isaac_transform import layout_for_robot
@@ -32,6 +32,10 @@ def build(app, robot_id="panda", preset="isaac_cylinders_smoke", seed=42, with_r
     physics, motion = PhysicsConfig(device=device), MotionConfig()
     layout = layout_for_robot(profile)
     scenario = build_scenario(preset, seed=seed)
+    if parts:                                   # items are given parts (scripts/parts_scenario.py), not the preset's pipes
+        sys.path.insert(0, os.path.join(EXP, "scripts"))
+        from parts_scenario import scenario_from_parts
+        scenario = scenario_from_parts(parts, preset, seed)
     SimulationManager.set_physics_sim_device(physics.device)
     app.update()
     allowed = int(getattr(scenario, "max_containers", 2) or 2)
