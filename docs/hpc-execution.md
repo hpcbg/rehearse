@@ -64,7 +64,7 @@ Where a site limits array sizes, `hpc/slurm/scenarios_multinode.sbatch` does the
 | GPU batches | Newton, MuJoCo Warp, Warp, a CUDA driver | no ray tracing: MuJoCo Warp is a compute workload. Not yet run on A100, H100 or H200 |
 | Model preparation | Isaac Sim (rendering, scene export) and Newton (conversion) | stays on the RTX workstation; only converted models and part lists go to the cluster |
 
-## Projected execution time
+## Illustrative workload projections
 
 These are **projections, not measurements**. They are calculated by `scripts/make_hpc_tables.py` from one measured value and three assumptions:
 

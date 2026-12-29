@@ -69,7 +69,7 @@ Notes:
 - Requirements grow in proportion to the number of components, of rehearsals per plan and of plans. For another facility size or study size, multiply, or give the workloads to `scripts/make_hpc_tables.py --extra`.
 - Skill development and uncertainty analysis have the same structure as rehearsal: the same batch with other seeds and parameters. Their size is a choice of the study.
 
-## 5. Projected execution time
+## 5. Illustrative workload projections
 
 Calculated: T(N) = W / (N x 0.85) + 120 s for a workload of W core-seconds on N cores. Pure computing time of one job, without queue waiting.
 

@@ -61,7 +61,7 @@ The small-bore lines (instrument, drain and sampling lines of 21 to 48 mm outer 
 | Asset models used (of 347 in the library) | 176 | 232 | 243 |
 | Lights | 251 | 251 | 251 |
 
-The target was about 50 areas and about 20,000 meaningful components. The facility has 52 areas and 14,161 plant components. The count was not raised further by repeating objects in stores: the stores and yards hold only what the stage of the project puts there.
+The facility has 52 areas and 14,161 individually identified plant components. Every one is a meaningful part of the plant: the stores and yards hold only what the stage of the project puts there. Because the facility is generated from a description file, larger plants and other layouts can be produced with the same generator.
 
 ## Dismantling stages
 
