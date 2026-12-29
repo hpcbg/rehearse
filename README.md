@@ -23,6 +23,26 @@ The facility is generic. It does not reproduce any real plant. One robot cell wo
 
 REHEARSE builds on WISEPACK, an earlier robotic packing workcell by the same company ([hpcbg/wisepack](https://github.com/hpcbg/wisepack)). The workcell, its planner and its controller come from WISEPACK. The facility, the conversion workflow and the measurements are new.
 
+## From RTX workstations to supercomputers
+
+**The industrial problem.** Rehearsing a complete robotic dismantling operation means simulating many robots, thousands of components and many variants of each task, over and over. That takes far more computation than a single workstation offers.
+
+**The technical problem.** NVIDIA Isaac Sim provides a powerful environment for creating and interacting with complex robotic digital twins. However, its GPU requirements prevent its supported deployment on many supercomputing systems equipped with compute-oriented accelerators rather than RTX graphics hardware. The Isaac Sim 6.0.1 requirements state: "GPUs without RT Cores (A100, H100) are not supported."
+
+**Why this matters for European supercomputing.** The EuroHPC systems are built around such accelerators. The EuroHPC list gives NVIDIA A100 GPUs for MeluXina, Karolina, Vega and Deucalion, and NVIDIA H200 GPUs for Discoverer in Bulgaria (four DGX H200 systems with 32 GPUs). The H200 is a compute GPU of the same line as the H100. The Isaac Sim page does not name it.
+
+**The approach.** REHEARSE separates environment modelling and interactive visualization from large-scale physics simulation and robot learning. OpenUSD is the authoritative representation of the facility and its robotic systems. The same underlying model can be used:
+
+- in **Isaac Sim** on an RTX workstation, for interactive development and visualization;
+- in **MuJoCo**, for large-scale CPU simulations;
+- in **MuJoCo Warp**, for parallel GPU-based simulation and robot learning. MuJoCo Warp is an implementation of MuJoCo "optimized for NVIDIA hardware and parallel simulation", developed by NVIDIA and Google DeepMind.
+
+This architecture enables the development of complex robotic environments on conventional RTX workstations while targeting European supercomputing infrastructure for computationally demanding workloads.
+
+**What is shown so far.** The existing prototype demonstrates cross-simulator interoperability: one workcell, exported to OpenUSD and converted, runs the same unchanged controller in Isaac Sim and in MuJoCo, and steps in MuJoCo Warp ([results below](#experimental-results)). All of this was measured on one RTX workstation. Nothing has been run on an H200 or on any other supercomputer GPU. Execution on EuroHPC infrastructure and large-scale robot training remain objectives for subsequent development.
+
+References: [Isaac Sim 6.0.1 requirements](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/installation/requirements.html) · [EuroHPC supercomputers](https://www.eurohpc-ju.europa.eu/supercomputers/our-supercomputers_en) · [MuJoCo Warp](https://mujoco.readthedocs.io/en/latest/mjwarp/)
+
 ## Facility demonstrator
 
 | | |
@@ -170,7 +190,7 @@ All commands, with the benchmarks and the conversion to MuJoCo: [docs/installati
 | Cross-simulator interoperability | Done for one workcell: same controller in Isaac Sim and MuJoCo, differences documented. Friction grasp open. |
 | Complete industrial facility model | First version done: 50 areas, generated, static. Components are generic, not from as-built data. |
 | Facility-level planning | Not started. |
-| Large-scale computational rehearsal | Not started. First single-workstation measurements only. |
+| Large-scale computational rehearsal | Not started. First single-workstation measurements only. Nothing has been run on EuroHPC systems. |
 | Transferable robotic skills | Not started. One packing skill from WISEPACK runs in two simulators. |
 | GPU-accelerated training | Not started. GPU stepping of the workcell at rest is measured. |
 | Interactive XR supervision | Not started. |
